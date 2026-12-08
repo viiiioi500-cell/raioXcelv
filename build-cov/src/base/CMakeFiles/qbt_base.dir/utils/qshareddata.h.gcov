@@ -1,0 +1,416 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qshareddata.h
+        -:    0:Graph:net.cpp.gcno
+        -:    0:Data:net.cpp.gcda
+        -:    0:Runs:4
+        -:    1:// Copyright (C) 2020 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:significant reason:default
+        -:    4:
+        -:    5:#ifndef QSHAREDDATA_H
+        -:    6:#define QSHAREDDATA_H
+        -:    7:
+        -:    8:#include <QtCore/qatomic.h>
+        -:    9:#include <QtCore/qcompare.h>
+        -:   10:#include <QtCore/qhashfunctions.h>
+        -:   11:
+        -:   12:QT_BEGIN_NAMESPACE
+        -:   13:
+        -:   14:template <class T> class QSharedDataPointer;
+        -:   15:template <class T> class QExplicitlySharedDataPointer;
+        -:   16:
+        -:   17:namespace QtPrivate {
+        -:   18:template <template <typename> class P, typename T> struct QSharedDataPointerTraits;
+        -:   19:template <typename T> struct QSharedDataPointerTraits<QSharedDataPointer, T>
+        -:   20:{
+        -:   21:    static constexpr bool ImplicitlyDetaches = true;
+        -:   22:    using Type = T;
+        -:   23:    using pointer = T *;
+        -:   24:    // for const-qualified functions:
+        -:   25:    using constT = const T;
+        -:   26:};
+        -:   27:
+        -:   28:template <typename T> struct QSharedDataPointerTraits<QExplicitlySharedDataPointer, T>
+        -:   29:{
+        -:   30:    static constexpr bool ImplicitlyDetaches = false;
+        -:   31:    using Type = T;
+        -:   32:    using pointer = T *;
+        -:   33:    // for const-qualified functions:
+        -:   34:    using constT = T;
+        -:   35:};
+        -:   36:}
+        -:   37:
+        -:   38:class QSharedData
+        -:   39:{
+        -:   40:public:
+        -:   41:    mutable QAtomicInt ref;
+        -:   42:
+        -:   43:    QSharedData() noexcept : ref(0) { }
+        -:   44:    QSharedData(const QSharedData &) noexcept : ref(0) { }
+        -:   45:
+        -:   46:    // using the assignment operator would lead to corruption in the ref-counting
+        -:   47:    QSharedData &operator=(const QSharedData &) = delete;
+        -:   48:    ~QSharedData() = default;
+        -:   49:};
+        -:   50:
+        -:   51:struct QAdoptSharedDataTag { explicit constexpr QAdoptSharedDataTag() = default; };
+        -:   52:
+        -:   53:// CRTP common base class for both QSharedDataPointer and QExplicitlySharedDataPointer
+        -:   54:template <template <typename> class P, typename T> class QSharedDataPointerBase
+        -:   55:{
+        -:   56:#ifndef Q_QDOC
+        -:   57:    using Self = P<T>;
+        -:   58:    using Traits = QtPrivate::QSharedDataPointerTraits<P, T>;
+        -:   59:    using constT = typename Traits::constT;
+        -:   60:
+        -:   61:protected:
+      14*:   62:    constexpr QSharedDataPointerBase(T *ptr = nullptr) noexcept : d(ptr) {}
+call    0 never executed
+call    1 never executed
+call    2 returned 6
+        -:   63:    QT_DECLARE_RO5_SMF_AS_DEFAULTED(QSharedDataPointerBase)
+        -:   64:
+        -:   65:public:
+        -:   66:    // When adding anything public to this class, make sure to add the doc version to
+        -:   67:    // both QSharedDataPointer and QExplicitlySharedDataPointer.
+        -:   68:
+        -:   69:    using Type = T;
+        -:   70:    using pointer = T *;
+        -:   71:
+        -:   72:    void detach() { if (d && d->ref.loadRelaxed() != 1) detach_helper(); }
+        -:   73:    T &operator*() { detachIfImplicit(); return *(d.get()); }
+        -:   74:    constT &operator*() const { return *(d.get()); }
+        -:   75:    T *operator->() { detachIfImplicit(); return d.get(); }
+        -:   76:    constT *operator->() const noexcept { return d.get(); }
+        -:   77:    operator T *() { detachIfImplicit(); return d.get(); }
+        -:   78:    operator const T *() const noexcept { return d.get(); }
+        -:   79:    T *data() { detachIfImplicit(); return d.get(); }
+        -:   80:    T *get() { detachIfImplicit(); return d.get(); }
+        -:   81:    const T *data() const noexcept { return d.get(); }
+        -:   82:    const T *get() const noexcept { return d.get(); }
+        -:   83:    const T *constData() const noexcept { return d.get(); }
+        -:   84:    T *take() noexcept { return std::exchange(d, nullptr).get(); }
+        -:   85:
+        -:   86:    void reset(T *ptr = nullptr) noexcept
+        -:   87:    {
+        -:   88:        if (ptr != d.get()) {
+        -:   89:            if (ptr)
+        -:   90:                ptr->ref.ref();
+        -:   91:            T *old = std::exchange(d, Qt::totally_ordered_wrapper(ptr)).get();
+        -:   92:            if (old && !old->ref.deref())
+        -:   93:                destroy(old);
+        -:   94:        }
+        -:   95:    }
+        -:   96:
+        -:   97:    void clearPayload()
+        -:   98:    {
+        -:   99:        if (d && (d->ref.loadAcquire() == 1 || !d->ref.deref())) {
+        -:  100:            // reference was 1, so we can reuse the storage
+        -:  101:            d->ref.storeRelaxed(1);
+        -:  102:            d->clear();
+        -:  103:        } else {
+        -:  104:            // reference was >= 2 before we dropped the count
+        -:  105:            d.reset(nullptr);   // in case new or T::T() throws
+        -:  106:            T *x = create();
+        -:  107:            x->ref.ref();
+        -:  108:            d.reset(x);
+        -:  109:        }
+        -:  110:    }
+        -:  111:
+        -:  112:    operator bool () const noexcept { return d != nullptr; }
+        -:  113:    bool operator!() const noexcept { return d == nullptr; }
+        -:  114:
+      42*:  115:    void swap(Self &other) noexcept
+      42*:  116:    { qt_ptr_swap(d, other.d); }
+call    0 never executed
+call    1 never executed
+call    2 returned 30
+call    3 returned 12
+        -:  117:
+        -:  118:private:
+        -:  119:    // The concrete class MUST override these, otherwise we will be calling
+        -:  120:    // ourselves.
+        -:  121:    T *clone() { return static_cast<Self *>(this)->clone(); }
+        -:  122:    template <typename... Args> static T *create(Args &&... args)
+        -:  123:    { return Self::create(std::forward(args)...); }
+        -:  124:    static void destroy(T *ptr) { Self::destroy(ptr); }
+        -:  125:
+        -:  126:    void detachIfImplicit()
+        -:  127:    {
+        -:  128:        if constexpr (Traits::ImplicitlyDetaches)
+        -:  129:            static_cast<Self *>(this)->detach();
+        -:  130:    }
+        -:  131:
+        -:  132:    friend bool comparesEqual(const QSharedDataPointerBase &lhs, const QSharedDataPointerBase &rhs) noexcept
+        -:  133:    { return lhs.d == rhs.d; }
+        -:  134:    friend Qt::strong_ordering
+        -:  135:    compareThreeWay(const QSharedDataPointerBase &lhs, const QSharedDataPointerBase &rhs) noexcept
+        -:  136:    { return Qt::compareThreeWay(lhs.d, rhs.d); }
+        -:  137:
+        -:  138:    friend bool comparesEqual(const QSharedDataPointerBase &lhs, const T *rhs) noexcept
+        -:  139:    { return lhs.d == rhs; }
+        -:  140:    friend Qt::strong_ordering
+        -:  141:    compareThreeWay(const QSharedDataPointerBase &lhs, const T *rhs) noexcept
+        -:  142:    { return Qt::compareThreeWay(lhs.d, rhs); }
+        -:  143:
+        -:  144:    friend bool comparesEqual(const QSharedDataPointerBase &lhs, std::nullptr_t) noexcept
+        -:  145:    { return lhs.d == nullptr; }
+        -:  146:    friend Qt::strong_ordering
+        -:  147:    compareThreeWay(const QSharedDataPointerBase &lhs, std::nullptr_t) noexcept
+        -:  148:    { return Qt::compareThreeWay(lhs.d, nullptr); }
+        -:  149:
+        -:  150:    friend size_t qHash(const QSharedDataPointerBase &ptr, size_t seed = 0) noexcept
+        -:  151:    { return qHash(ptr.data(), seed); }
+        -:  152:
+        -:  153:protected:
+        -:  154:    void detach_helper();
+        -:  155:
+        -:  156:    Qt::totally_ordered_wrapper<T *> d;
+        -:  157:#endif // !Q_QDOC
+        -:  158:};
+        -:  159:
+        -:  160:template <typename T>
+        -:  161:class QSharedDataPointer : public QSharedDataPointerBase<QSharedDataPointer, T>
+        -:  162:{
+        -:  163:    using Base = QSharedDataPointerBase<QSharedDataPointer, T>;
+        -:  164:    friend Base;
+        -:  165:public:
+        -:  166:    typedef T Type;
+        -:  167:    typedef T *pointer;
+        -:  168:
+        -:  169:    void detach() { Base::detach(); }
+        -:  170:#ifdef Q_QDOC
+        -:  171:    T &operator*();
+        -:  172:    const T &operator*() const;
+        -:  173:    T *operator->();
+        -:  174:    const T *operator->() const noexcept;
+        -:  175:    operator T *();
+        -:  176:    operator const T *() const noexcept;
+        -:  177:    T *data();
+        -:  178:    T *get();
+        -:  179:    const T *data() const noexcept;
+        -:  180:    const T *get() const noexcept;
+        -:  181:    const T *constData() const noexcept;
+        -:  182:    T *take() noexcept;
+        -:  183:#endif
+        -:  184:
+        -:  185:    Q_NODISCARD_CTOR
+        -:  186:    QSharedDataPointer() noexcept : Base(nullptr) { }
+        -:  187:    ~QSharedDataPointer() { if (d && !d->ref.deref()) destroy(d.get()); }
+        -:  188:
+        -:  189:    Q_NODISCARD_CTOR
+        -:  190:    explicit QSharedDataPointer(T *data) noexcept : Base(data)
+        -:  191:    { if (d) d->ref.ref(); }
+        -:  192:    Q_NODISCARD_CTOR
+        -:  193:    QSharedDataPointer(T *data, QAdoptSharedDataTag) noexcept : Base(data)
+        -:  194:    {}
+        -:  195:    Q_NODISCARD_CTOR
+        -:  196:    QSharedDataPointer(const QSharedDataPointer &o) noexcept : Base(o.d.get())
+        -:  197:    { if (d) d->ref.ref(); }
+        -:  198:
+        -:  199:    QSharedDataPointer &operator=(const QSharedDataPointer &o) noexcept
+        -:  200:    {
+        -:  201:        reset(o.d.get());
+        -:  202:        return *this;
+        -:  203:    }
+        -:  204:    inline QSharedDataPointer &operator=(T *o) noexcept
+        -:  205:    {
+        -:  206:        reset(o);
+        -:  207:        return *this;
+        -:  208:    }
+        -:  209:    Q_NODISCARD_CTOR
+        -:  210:    QSharedDataPointer(QSharedDataPointer &&o) noexcept
+        -:  211:        : Base(std::exchange(o.d, nullptr).get())
+        -:  212:    {}
+        -:  213:    QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_MOVE_AND_SWAP(QSharedDataPointer)
+        -:  214:
+        -:  215:#ifdef Q_QDOC
+        -:  216:    void reset(T *ptr = nullptr) noexcept;
+        -:  217:    void clearPayload();
+        -:  218:
+        -:  219:    operator bool () const noexcept;
+        -:  220:    bool operator!() const noexcept;
+        -:  221:
+        -:  222:    void swap(QSharedDataPointer &other) noexcept;
+        -:  223:#else
+        -:  224:    using Base::reset;
+        -:  225:    using Base::swap;
+        -:  226:#endif
+        -:  227:
+        -:  228:protected:
+        -:  229:    T *clone();
+        -:  230:    template <typename... Args> static T *create(Args &&... args)
+        -:  231:    { return new T(std::forward(args)...); }
+        -:  232:    static void destroy(T *ptr) { delete ptr; }
+        -:  233:
+        -:  234:private:
+        -:  235:    Q_DECLARE_STRONGLY_ORDERED(QSharedDataPointer)
+        -:  236:    Q_DECLARE_STRONGLY_ORDERED(QSharedDataPointer, T*)
+        -:  237:    Q_DECLARE_STRONGLY_ORDERED(QSharedDataPointer, std::nullptr_t)
+        -:  238:
+        -:  239:    using Base::d;
+        -:  240:};
+        -:  241:
+        -:  242:template <typename T>
+        -:  243:class QExplicitlySharedDataPointer : public QSharedDataPointerBase<QExplicitlySharedDataPointer, T>
+        -:  244:{
+        -:  245:    using Base = QSharedDataPointerBase<QExplicitlySharedDataPointer, T>;
+        -:  246:    friend Base;
+        -:  247:public:
+        -:  248:    typedef T Type;
+        -:  249:    typedef T *pointer;
+        -:  250:
+        -:  251:    // override to make explicit. Can use explicit(!ImplicitlyShared) once we
+        -:  252:    // can depend on C++20.
+        -:  253:    explicit operator T *() { return d.get(); }
+        -:  254:    explicit operator const T *() const noexcept { return d.get(); }
+        -:  255:
+        -:  256:    // override to make const. There is no const(cond), but we could use
+        -:  257:    // requires(!ImplicitlyShared)
+        -:  258:    T *data() const noexcept { return d.get(); }
+        -:  259:    T *get() const noexcept { return d.get(); }
+        -:  260:
+        -:  261:#ifdef Q_QDOC
+        -:  262:    T &operator*() const;
+        -:  263:    T *operator->() noexcept;
+        -:  264:    T *operator->() const noexcept;
+        -:  265:    T *data() const noexcept;
+        -:  266:    T *get() const noexcept;
+        -:  267:    const T *constData() const noexcept;
+        -:  268:    T *take() noexcept;
+        -:  269:#endif
+        -:  270:
+        -:  271:    void detach() { Base::detach(); }
+        -:  272:
+        -:  273:    Q_NODISCARD_CTOR
+        -:  274:    QExplicitlySharedDataPointer() noexcept : Base(nullptr) { }
+        -:  275:    ~QExplicitlySharedDataPointer() { if (d && !d->ref.deref()) delete d.get(); }
+        -:  276:
+        -:  277:    Q_NODISCARD_CTOR
+        -:  278:    explicit QExplicitlySharedDataPointer(T *data) noexcept : Base(data)
+        -:  279:    { if (d) d->ref.ref(); }
+        -:  280:    Q_NODISCARD_CTOR
+        -:  281:    QExplicitlySharedDataPointer(T *data, QAdoptSharedDataTag) noexcept : Base(data)
+        -:  282:    {}
+        -:  283:    Q_NODISCARD_CTOR
+        -:  284:    QExplicitlySharedDataPointer(const QExplicitlySharedDataPointer &o) noexcept : Base(o.d.get())
+        -:  285:    { if (d) d->ref.ref(); }
+        -:  286:
+        -:  287:    template<typename X>
+        -:  288:    Q_NODISCARD_CTOR
+        -:  289:    QExplicitlySharedDataPointer(const QExplicitlySharedDataPointer<X> &o) noexcept
+        -:  290:#ifdef QT_ENABLE_QEXPLICITLYSHAREDDATAPOINTER_STATICCAST
+        -:  291:#error This macro has been removed in Qt 6.9.
+        -:  292:#endif
+        -:  293:        : Base(o.data())
+        -:  294:    { if (d) d->ref.ref(); }
+        -:  295:
+        -:  296:    QExplicitlySharedDataPointer &operator=(const QExplicitlySharedDataPointer &o) noexcept
+        -:  297:    {
+        -:  298:        reset(o.d.get());
+        -:  299:        return *this;
+        -:  300:    }
+        -:  301:    QExplicitlySharedDataPointer &operator=(T *o) noexcept
+        -:  302:    {
+        -:  303:        reset(o);
+        -:  304:        return *this;
+        -:  305:    }
+        -:  306:    Q_NODISCARD_CTOR
+      14*:  307:    QExplicitlySharedDataPointer(QExplicitlySharedDataPointer &&o) noexcept
+      14*:  308:        : Base(std::exchange(o.d, nullptr).get())
+call    0 never executed
+call    1 never executed
+call    2 returned 6
+        -:  309:    {}
+        -:  310:    QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_MOVE_AND_SWAP(QExplicitlySharedDataPointer)
+        -:  311:
+        -:  312:#ifdef Q_QDOC
+        -:  313:    void reset(T *ptr = nullptr) noexcept;
+        -:  314:    void clearPayload();
+        -:  315:
+        -:  316:    operator bool () const noexcept;
+        -:  317:    bool operator!() const noexcept;
+        -:  318:
+        -:  319:    void swap(QExplicitlySharedDataPointer &other) noexcept;
+        -:  320:#else
+        -:  321:    using Base::swap;
+        -:  322:    using Base::reset;
+        -:  323:#endif
+        -:  324:
+        -:  325:protected:
+        -:  326:    T *clone();
+        -:  327:    template <typename... Args> static T *create(Args &&... args)
+        -:  328:    { return new T(std::forward(args)...); }
+        -:  329:    static void destroy(T *ptr) { delete ptr; }
+        -:  330:
+        -:  331:private:
+        -:  332:    Q_DECLARE_STRONGLY_ORDERED(QExplicitlySharedDataPointer)
+        -:  333:    Q_DECLARE_STRONGLY_ORDERED(QExplicitlySharedDataPointer, const T*)
+        -:  334:    Q_DECLARE_STRONGLY_ORDERED(QExplicitlySharedDataPointer, std::nullptr_t)
+        -:  335:
+        -:  336:    using Base::d;
+        -:  337:};
+        -:  338:
+        -:  339:// Declared here and as Q_OUTOFLINE_TEMPLATE to work-around MSVC bug causing missing symbols at link time.
+        -:  340:template <typename T>
+        -:  341:Q_INLINE_TEMPLATE T *QSharedDataPointer<T>::clone()
+        -:  342:{
+        -:  343:    return new T(*this->d);
+        -:  344:}
+        -:  345:
+        -:  346:template <typename T>
+        -:  347:Q_INLINE_TEMPLATE T *QExplicitlySharedDataPointer<T>::clone()
+        -:  348:{
+        -:  349:    return new T(*this->d.get());
+        -:  350:}
+        -:  351:
+        -:  352:template <template <typename> class P, typename T> Q_OUTOFLINE_TEMPLATE void
+        -:  353:QSharedDataPointerBase<P, T>::detach_helper()
+        -:  354:{
+        -:  355:    T *x = clone();
+        -:  356:    x->ref.ref();
+        -:  357:    if (!d->ref.deref())
+        -:  358:        destroy(d.get());
+        -:  359:    d.reset(x);
+        -:  360:}
+        -:  361:
+        -:  362:template <typename T>
+        -:  363:void swap(QSharedDataPointer<T> &p1, QSharedDataPointer<T> &p2) noexcept
+        -:  364:{ p1.swap(p2); }
+        -:  365:
+        -:  366:template <typename T>
+        -:  367:void swap(QExplicitlySharedDataPointer<T> &p1, QExplicitlySharedDataPointer<T> &p2) noexcept
+        -:  368:{ p1.swap(p2); }
+        -:  369:
+        -:  370:template<typename T> Q_DECLARE_TYPEINFO_BODY(QSharedDataPointer<T>, Q_RELOCATABLE_TYPE);
+        -:  371:template<typename T> Q_DECLARE_TYPEINFO_BODY(QExplicitlySharedDataPointer<T>, Q_RELOCATABLE_TYPE);
+        -:  372:
+        -:  373:#define QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, ExportMacro) \
+        -:  374:    template<> ExportMacro Pointer<Class>::~Pointer();
+        -:  375:#define QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, Inline)       \
+        -:  376:    template<> Inline Pointer<Class>::~Pointer()                                \
+        -:  377:    { \
+        -:  378:        if (d && !d->ref.deref()) \
+        -:  379:            delete d.get(); \
+        -:  380:    }
+        -:  381:
+        -:  382:#define QT_DECLARE_QSDP_SPECIALIZATION_DTOR(Class) \
+        -:  383:    QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(QSharedDataPointer, Class, )
+        -:  384:
+        -:  385:#define QT_DECLARE_QSDP_SPECIALIZATION_DTOR_WITH_EXPORT(Class, ExportMacro) \
+        -:  386:    QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(QSharedDataPointer, Class, ExportMacro)
+        -:  387:
+        -:  388:#define QT_DEFINE_QSDP_SPECIALIZATION_DTOR(Class) \
+        -:  389:    QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(QSharedDataPointer, Class, )
+        -:  390:
+        -:  391:#define QT_DECLARE_QESDP_SPECIALIZATION_DTOR(Class) \
+        -:  392:    QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(QExplicitlySharedDataPointer, Class, )
+        -:  393:
+        -:  394:#define QT_DECLARE_QESDP_SPECIALIZATION_DTOR_WITH_EXPORT(Class, ExportMacro) \
+        -:  395:    QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(QExplicitlySharedDataPointer, Class, ExportMacro)
+        -:  396:
+        -:  397:#define QT_DEFINE_QESDP_SPECIALIZATION_DTOR(Class) \
+        -:  398:    QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(QExplicitlySharedDataPointer, Class, )
+        -:  399:
+        -:  400:QT_END_NAMESPACE
+        -:  401:
+        -:  402:#endif // QSHAREDDATA_H

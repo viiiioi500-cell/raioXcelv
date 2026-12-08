@@ -1,0 +1,1750 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "Q:/build-cov/src/base/qbt_base_autogen",
+	"CMAKE_BINARY_DIR" : "Q:/build-cov",
+	"CMAKE_CURRENT_BINARY_DIR" : "Q:/build-cov/src/base",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base",
+	"CMAKE_EXECUTABLE" : "C:/msys64/ucrt64/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/CMakeLists.txt"
+	],
+	"CMAKE_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1",
+	"CROSS_CONFIG" : false,
+	"CXX_MODULE_UNITS" : [],
+	"DEP_FILE" : "Q:/build-cov/src/base/qbt_base_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "qbt_base_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/expected.hpp",
+			"Mu",
+			"WWFCTI4UCT/moc_expected.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Any.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Any.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Array.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Array.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Deque.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Deque.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Dump.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Dump.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/FlatMap.h",
+			"Mu",
+			"C2C5C7KH2V/moc_FlatMap.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/FlatSet.h",
+			"Mu",
+			"C2C5C7KH2V/moc_FlatSet.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/ForwardList.h",
+			"Mu",
+			"C2C5C7KH2V/moc_ForwardList.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/List.h",
+			"Mu",
+			"C2C5C7KH2V/moc_List.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/LuaBridge.h",
+			"Mu",
+			"C2C5C7KH2V/moc_LuaBridge.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Map.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Map.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/MultiMap.h",
+			"Mu",
+			"C2C5C7KH2V/moc_MultiMap.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Set.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Set.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Span.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Span.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/StdExpected.h",
+			"Mu",
+			"C2C5C7KH2V/moc_StdExpected.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/UnorderedMap.h",
+			"Mu",
+			"C2C5C7KH2V/moc_UnorderedMap.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/UnorderedMultiMap.h",
+			"Mu",
+			"C2C5C7KH2V/moc_UnorderedMultiMap.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/UnorderedSet.h",
+			"Mu",
+			"C2C5C7KH2V/moc_UnorderedSet.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Variant.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Variant.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/Vector.h",
+			"Mu",
+			"C2C5C7KH2V/moc_Vector.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/CFunctions.h",
+			"Mu",
+			"J4NC7YGSLT/moc_CFunctions.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/ClassInfo.h",
+			"Mu",
+			"J4NC7YGSLT/moc_ClassInfo.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Config.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Config.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Converter.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Converter.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Coroutine.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Coroutine.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Enum.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Enum.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Errors.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Errors.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Expected.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Expected.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/FlagSet.h",
+			"Mu",
+			"J4NC7YGSLT/moc_FlagSet.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/FuncTraits.h",
+			"Mu",
+			"J4NC7YGSLT/moc_FuncTraits.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Globals.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Globals.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Invoke.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Invoke.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Iterator.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Iterator.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/LuaException.h",
+			"Mu",
+			"J4NC7YGSLT/moc_LuaException.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/LuaHelpers.h",
+			"Mu",
+			"J4NC7YGSLT/moc_LuaHelpers.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/LuaRef.h",
+			"Mu",
+			"J4NC7YGSLT/moc_LuaRef.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Namespace.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Namespace.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Options.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Options.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Overload.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Overload.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Result.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Result.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/ScopeGuard.h",
+			"Mu",
+			"J4NC7YGSLT/moc_ScopeGuard.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Stack.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Stack.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/TypeTraits.h",
+			"Mu",
+			"J4NC7YGSLT/moc_TypeTraits.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge/LuaBridge/detail/Userdata.h",
+			"Mu",
+			"J4NC7YGSLT/moc_Userdata.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/addtorrentmanager.h",
+			"Mu",
+			"EWIEGA46WW/moc_addtorrentmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/algorithm.h",
+			"Mu",
+			"EWIEGA46WW/moc_algorithm.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/applicationcomponent.h",
+			"Mu",
+			"EWIEGA46WW/moc_applicationcomponent.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/asyncfilestorage.h",
+			"Mu",
+			"EWIEGA46WW/moc_asyncfilestorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/addtorrentparams.h",
+			"Mu",
+			"VKOXE6AELE/moc_addtorrentparams.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/announcetimepoint.h",
+			"Mu",
+			"VKOXE6AELE/moc_announcetimepoint.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/bandwidthscheduler.h",
+			"Mu",
+			"VKOXE6AELE/moc_bandwidthscheduler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/bencoderesumedatastorage.h",
+			"Mu",
+			"VKOXE6AELE/moc_bencoderesumedatastorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/cachestatus.h",
+			"Mu",
+			"VKOXE6AELE/moc_cachestatus.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/categoryoptions.h",
+			"Mu",
+			"VKOXE6AELE/moc_categoryoptions.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/common.h",
+			"Mu",
+			"VKOXE6AELE/moc_common.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/customstorage.h",
+			"Mu",
+			"VKOXE6AELE/moc_customstorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/dbresumedatastorage.h",
+			"Mu",
+			"VKOXE6AELE/moc_dbresumedatastorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/downloadpathoption.h",
+			"Mu",
+			"VKOXE6AELE/moc_downloadpathoption.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/downloadpriority.h",
+			"Mu",
+			"VKOXE6AELE/moc_downloadpriority.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/extensiondata.h",
+			"Mu",
+			"VKOXE6AELE/moc_extensiondata.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/filesearcher.h",
+			"Mu",
+			"VKOXE6AELE/moc_filesearcher.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/filterparserthread.h",
+			"Mu",
+			"VKOXE6AELE/moc_filterparserthread.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/infohash.h",
+			"Mu",
+			"VKOXE6AELE/moc_infohash.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/loadtorrentparams.h",
+			"Mu",
+			"VKOXE6AELE/moc_loadtorrentparams.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/ltqbitarray.h",
+			"Mu",
+			"VKOXE6AELE/moc_ltqbitarray.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/lttypecast.h",
+			"Mu",
+			"VKOXE6AELE/moc_lttypecast.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/nativesessionextension.h",
+			"Mu",
+			"VKOXE6AELE/moc_nativesessionextension.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/nativetorrentextension.h",
+			"Mu",
+			"VKOXE6AELE/moc_nativetorrentextension.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/peeraddress.h",
+			"Mu",
+			"VKOXE6AELE/moc_peeraddress.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/peerinfo.h",
+			"Mu",
+			"VKOXE6AELE/moc_peerinfo.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/portforwarderimpl.h",
+			"Mu",
+			"VKOXE6AELE/moc_portforwarderimpl.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/resumedatastorage.h",
+			"Mu",
+			"VKOXE6AELE/moc_resumedatastorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/session.h",
+			"Mu",
+			"VKOXE6AELE/moc_session.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sessionimpl.h",
+			"Mu",
+			"VKOXE6AELE/moc_sessionimpl.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sessionstatus.h",
+			"Mu",
+			"VKOXE6AELE/moc_sessionstatus.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sharelimits.h",
+			"Mu",
+			"VKOXE6AELE/moc_sharelimits.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/speedmonitor.h",
+			"Mu",
+			"VKOXE6AELE/moc_speedmonitor.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sslparameters.h",
+			"Mu",
+			"VKOXE6AELE/moc_sslparameters.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrent.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrent.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentannouncestatus.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentannouncestatus.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontenthandler.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcontenthandler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontentlayout.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcontentlayout.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontentremoveoption.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcontentremoveoption.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontentremover.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcontentremover.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreationmanager.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcreationmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreationtask.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcreationtask.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreator.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentcreator.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentdescriptor.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentdescriptor.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentimpl.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentimpl.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentinfo.h",
+			"Mu",
+			"VKOXE6AELE/moc_torrentinfo.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/tracker.h",
+			"Mu",
+			"VKOXE6AELE/moc_tracker.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/trackerentry.h",
+			"Mu",
+			"VKOXE6AELE/moc_trackerentry.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/trackerentrystatus.h",
+			"Mu",
+			"VKOXE6AELE/moc_trackerentrystatus.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/concepts/explicitlyconvertibleto.h",
+			"Mu",
+			"YJBRIMTAWZ/moc_explicitlyconvertibleto.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/concepts/stringable.h",
+			"Mu",
+			"YJBRIMTAWZ/moc_stringable.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/digest32.h",
+			"Mu",
+			"EWIEGA46WW/moc_digest32.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/exceptions.h",
+			"Mu",
+			"EWIEGA46WW/moc_exceptions.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/freediskspacechecker.h",
+			"Mu",
+			"EWIEGA46WW/moc_freediskspacechecker.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/global.h",
+			"Mu",
+			"EWIEGA46WW/moc_global.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/asyncfilesender.h",
+			"Mu",
+			"N5CYPY6UQL/moc_asyncfilesender.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/connection.h",
+			"Mu",
+			"N5CYPY6UQL/moc_connection.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/constants.h",
+			"Mu",
+			"N5CYPY6UQL/moc_constants.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/environment.h",
+			"Mu",
+			"N5CYPY6UQL/moc_environment.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/header.h",
+			"Mu",
+			"N5CYPY6UQL/moc_header.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/headermap.h",
+			"Mu",
+			"N5CYPY6UQL/moc_headermap.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/httperror.h",
+			"Mu",
+			"N5CYPY6UQL/moc_httperror.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/irequesthandler.h",
+			"Mu",
+			"N5CYPY6UQL/moc_irequesthandler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/rangerequest.h",
+			"Mu",
+			"N5CYPY6UQL/moc_rangerequest.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/request.h",
+			"Mu",
+			"N5CYPY6UQL/moc_request.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/requestparser.h",
+			"Mu",
+			"N5CYPY6UQL/moc_requestparser.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/response.h",
+			"Mu",
+			"N5CYPY6UQL/moc_response.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/responseserialization.h",
+			"Mu",
+			"N5CYPY6UQL/moc_responseserialization.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/responsewriter.h",
+			"Mu",
+			"N5CYPY6UQL/moc_responsewriter.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/responsewriterimpl.h",
+			"Mu",
+			"N5CYPY6UQL/moc_responsewriterimpl.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/server.h",
+			"Mu",
+			"N5CYPY6UQL/moc_server.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/indexrange.h",
+			"Mu",
+			"EWIEGA46WW/moc_indexrange.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/interfaces/iapplication.h",
+			"Mu",
+			"5Z5WMX6UGY/moc_iapplication.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/keyvaluedatastorage.h",
+			"Mu",
+			"EWIEGA46WW/moc_keyvaluedatastorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/logger.h",
+			"Mu",
+			"EWIEGA46WW/moc_logger.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/dnsupdater.h",
+			"Mu",
+			"Q6KNN7S663/moc_dnsupdater.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/downloadhandlerimpl.h",
+			"Mu",
+			"Q6KNN7S663/moc_downloadhandlerimpl.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/downloadmanager.h",
+			"Mu",
+			"Q6KNN7S663/moc_downloadmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/geoipdatabase.h",
+			"Mu",
+			"Q6KNN7S663/moc_geoipdatabase.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/geoipmanager.h",
+			"Mu",
+			"Q6KNN7S663/moc_geoipmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/portforwarder.h",
+			"Mu",
+			"Q6KNN7S663/moc_portforwarder.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/proxyconfigurationmanager.h",
+			"Mu",
+			"Q6KNN7S663/moc_proxyconfigurationmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/proxytype.h",
+			"Mu",
+			"Q6KNN7S663/moc_proxytype.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/reverseresolution.h",
+			"Mu",
+			"Q6KNN7S663/moc_reverseresolution.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/smtpclient.h",
+			"Mu",
+			"Q6KNN7S663/moc_smtpclient.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/smtpencryptiontype.h",
+			"Mu",
+			"Q6KNN7S663/moc_smtpencryptiontype.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/orderedset.h",
+			"Mu",
+			"EWIEGA46WW/moc_orderedset.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/path.h",
+			"Mu",
+			"EWIEGA46WW/moc_path.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/pathfwd.h",
+			"Mu",
+			"EWIEGA46WW/moc_pathfwd.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luaclasses.h",
+			"Mu",
+			"WETUBSRGIL/moc_luaclasses.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luafunctions.h",
+			"Mu",
+			"WETUBSRGIL/moc_luafunctions.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luanamespace.h",
+			"Mu",
+			"WETUBSRGIL/moc_luanamespace.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luastack.h",
+			"Mu",
+			"WETUBSRGIL/moc_luastack.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/plugin.h",
+			"Mu",
+			"WETUBSRGIL/moc_plugin.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/pluginsengine.h",
+			"Mu",
+			"WETUBSRGIL/moc_pluginsengine.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/pluginversion.h",
+			"Mu",
+			"WETUBSRGIL/moc_pluginversion.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/preferences.h",
+			"Mu",
+			"EWIEGA46WW/moc_preferences.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/profile.h",
+			"Mu",
+			"EWIEGA46WW/moc_profile.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/profile_p.h",
+			"Mu",
+			"EWIEGA46WW/moc_profile_p.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/feed_serializer.h",
+			"Mu",
+			"RW55AED63F/moc_feed_serializer.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_article.h",
+			"Mu",
+			"RW55AED63F/moc_rss_article.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_autodownloader.h",
+			"Mu",
+			"RW55AED63F/moc_rss_autodownloader.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_autodownloadrule.h",
+			"Mu",
+			"RW55AED63F/moc_rss_autodownloadrule.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_feed.h",
+			"Mu",
+			"RW55AED63F/moc_rss_feed.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_folder.h",
+			"Mu",
+			"RW55AED63F/moc_rss_folder.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_item.h",
+			"Mu",
+			"RW55AED63F/moc_rss_item.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_parser.h",
+			"Mu",
+			"RW55AED63F/moc_rss_parser.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_session.h",
+			"Mu",
+			"RW55AED63F/moc_rss_session.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchdownloadhandler.h",
+			"Mu",
+			"O2QWORDHJD/moc_searchdownloadhandler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchhandler.h",
+			"Mu",
+			"O2QWORDHJD/moc_searchhandler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchpluginmanager.h",
+			"Mu",
+			"O2QWORDHJD/moc_searchpluginmanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/settingsstorage.h",
+			"Mu",
+			"EWIEGA46WW/moc_settingsstorage.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/tag.h",
+			"Mu",
+			"EWIEGA46WW/moc_tag.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/tagset.h",
+			"Mu",
+			"EWIEGA46WW/moc_tagset.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfileguard.h",
+			"Mu",
+			"EWIEGA46WW/moc_torrentfileguard.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfileswatcher.h",
+			"Mu",
+			"EWIEGA46WW/moc_torrentfileswatcher.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfilter.h",
+			"Mu",
+			"EWIEGA46WW/moc_torrentfilter.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/types.h",
+			"Mu",
+			"EWIEGA46WW/moc_types.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/unicodestrings.h",
+			"Mu",
+			"EWIEGA46WW/moc_unicodestrings.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/apikey.h",
+			"Mu",
+			"7HEHEGDA3T/moc_apikey.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/bytearray.h",
+			"Mu",
+			"7HEHEGDA3T/moc_bytearray.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/compare.h",
+			"Mu",
+			"7HEHEGDA3T/moc_compare.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/datetime.h",
+			"Mu",
+			"7HEHEGDA3T/moc_datetime.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/dict.h",
+			"Mu",
+			"7HEHEGDA3T/moc_dict.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/foreignapps.h",
+			"Mu",
+			"7HEHEGDA3T/moc_foreignapps.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/fs.h",
+			"Mu",
+			"7HEHEGDA3T/moc_fs.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/gzip.h",
+			"Mu",
+			"7HEHEGDA3T/moc_gzip.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/hashvalue.h",
+			"Mu",
+			"7HEHEGDA3T/moc_hashvalue.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/io.h",
+			"Mu",
+			"7HEHEGDA3T/moc_io.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/misc.h",
+			"Mu",
+			"7HEHEGDA3T/moc_misc.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/net.h",
+			"Mu",
+			"7HEHEGDA3T/moc_net.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/number.h",
+			"Mu",
+			"7HEHEGDA3T/moc_number.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/os.h",
+			"Mu",
+			"7HEHEGDA3T/moc_os.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/password.h",
+			"Mu",
+			"7HEHEGDA3T/moc_password.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/random.h",
+			"Mu",
+			"7HEHEGDA3T/moc_random.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/reg.h",
+			"Mu",
+			"7HEHEGDA3T/moc_reg.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/sslkey.h",
+			"Mu",
+			"7HEHEGDA3T/moc_sslkey.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/string.h",
+			"Mu",
+			"7HEHEGDA3T/moc_string.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/thread.h",
+			"Mu",
+			"7HEHEGDA3T/moc_thread.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/version.h",
+			"Mu",
+			"7HEHEGDA3T/moc_version.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/version.h",
+			"Mu",
+			"EWIEGA46WW/moc_version.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "Q:/build-cov/src/base/qbt_base_autogen/include",
+	"MOC_COMPILATION_FILE" : "Q:/build-cov/src/base/qbt_base_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"BOOST_ASIO_ENABLE_CANCELIO",
+		"BOOST_ASIO_NO_DEPRECATED",
+		"BOOST_SYSTEM_USE_UTF8",
+		"ENABLE_PLUGINS",
+		"MINGW_HAS_SECURE_API=1",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A000006",
+		"OPENSSL_NO_DTLS1",
+		"OPENSSL_NO_SSL2",
+		"OPENSSL_NO_SSL3",
+		"OPENSSL_NO_TLS1",
+		"OPENSSL_NO_TLS1_1",
+		"QBT_USES_LIBTORRENT2",
+		"QT_CORE_LIB",
+		"QT_DISABLE_DEPRECATED_UP_TO=0x060500",
+		"QT_NETWORK_LIB",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_DEBUG",
+		"QT_NO_DEBUG_OUTPUT",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_SQL_LIB",
+		"QT_STRICT_ITERATORS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_XML_LIB",
+		"TORRENT_ABI_VERSION=2",
+		"TORRENT_LINKING_SHARED",
+		"TORRENT_SSL_PEERS",
+		"TORRENT_USE_LIBCRYPTO",
+		"TORRENT_USE_OPENSSL",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_LARGEFILE64_SOURCE=1",
+		"_UNICODE",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src",
+		"C:/msys64/ucrt64/include/qt6/QtCore",
+		"C:/msys64/ucrt64/include/qt6",
+		"C:/msys64/ucrt64/share/qt6/mkspecs/win32-g++",
+		"C:/msys64/ucrt64/include/qt6/QtCore/6.12.1",
+		"C:/msys64/ucrt64/include/qt6/QtCore/6.12.1/QtCore",
+		"C:/msys64/ucrt64/include/qt6/QtNetwork",
+		"C:/msys64/ucrt64/include/qt6/QtSql",
+		"C:/msys64/ucrt64/include/qt6/QtXml",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/lua/include",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/3rdparty/luabridge",
+		"C:/msys64/ucrt64/include",
+		"C:/msys64/ucrt64/include/c++/16.2.0",
+		"C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32",
+		"C:/msys64/ucrt64/include/c++/16.2.0/backward",
+		"C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include",
+		"C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include-fixed"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"C:/msys64/ucrt64/bin/c++.exe",
+		"-w",
+		"-dM",
+		"-E",
+		"C:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "Q:/build-cov/src/base/qbt_base_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 8,
+	"PARSE_CACHE_FILE" : "Q:/build-cov/src/base/CMakeFiles/qbt_base_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "C:/msys64/ucrt64/share/qt6/bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 12,
+	"SETTINGS_FILE" : "Q:/build-cov/src/base/CMakeFiles/qbt_base_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/addtorrentmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/applicationcomponent.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/asyncfilestorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/addtorrentparams.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/bandwidthscheduler.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/bencoderesumedatastorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/categoryoptions.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/customstorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/dbresumedatastorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/downloadpathoption.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/downloadpriority.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/filesearcher.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/filterparserthread.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/infohash.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/ltqbitarray.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/nativesessionextension.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/nativetorrentextension.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/peeraddress.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/peerinfo.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/portforwarderimpl.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/resumedatastorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sessionimpl.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/speedmonitor.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/sslparameters.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrent.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontenthandler.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcontentremover.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreationmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreationtask.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentcreator.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentdescriptor.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentimpl.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/torrentinfo.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/tracker.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/trackerentry.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/bittorrent/trackerentrystatus.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/exceptions.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/freediskspacechecker.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/asyncfilesender.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/connection.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/httperror.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/rangerequest.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/requestparser.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/responseserialization.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/responsewriterimpl.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/http/server.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/keyvaluedatastorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/logger.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/dnsupdater.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/downloadhandlerimpl.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/downloadmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/geoipdatabase.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/geoipmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/portforwarder.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/proxyconfigurationmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/reverseresolution.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/net/smtpclient.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/path.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luaclasses.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/luafunctions.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/plugin.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/plugins/pluginsengine.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/preferences.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/profile.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/profile_p.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/feed_serializer.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_article.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_autodownloader.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_autodownloadrule.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_feed.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_folder.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_item.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_parser.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/rss/rss_session.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchdownloadhandler.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchhandler.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/search/searchpluginmanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/settingsstorage.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/tag.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/tagset.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfileguard.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfileswatcher.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/torrentfilter.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/apikey.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/bytearray.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/compare.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/datetime.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/foreignapps.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/fs.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/gzip.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/io.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/misc.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/net.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/number.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/os.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/password.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/random.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/reg.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/sslkey.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/string.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/thread.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/base/utils/version.cpp",
+			"Mu",
+			null
+		]
+	],
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

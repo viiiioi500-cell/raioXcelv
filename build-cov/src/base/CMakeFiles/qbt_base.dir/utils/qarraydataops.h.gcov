@@ -1,0 +1,1154 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qarraydataops.h
+        -:    0:Graph:net.cpp.gcno
+        -:    0:Data:net.cpp.gcda
+        -:    0:Runs:4
+        -:    1:// Copyright (C) 2020 The Qt Company Ltd.
+        -:    2:// Copyright (C) 2016 Intel Corporation.
+        -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    4:// Qt-Security score:significant reason:default
+        -:    5:
+        -:    6:#ifndef QARRAYDATAOPS_H
+        -:    7:#define QARRAYDATAOPS_H
+        -:    8:
+        -:    9:#include <QtCore/qarraydata.h>
+        -:   10:#include <QtCore/qcontainertools_impl.h>
+        -:   11:#include <QtCore/qnamespace.h>
+        -:   12:
+        -:   13:#include <QtCore/q20functional.h>
+        -:   14:#include <QtCore/q20memory.h>
+        -:   15:#include <new>
+        -:   16:#include <string.h>
+        -:   17:#include <utility>
+        -:   18:#include <iterator>
+        -:   19:#include <type_traits>
+        -:   20:
+        -:   21:QT_BEGIN_NAMESPACE
+        -:   22:
+        -:   23:template <class T> struct QArrayDataPointer;
+        -:   24:
+        -:   25:namespace QtPrivate {
+        -:   26:
+        -:   27:template <class T>
+        -:   28:struct QPodArrayOps
+        -:   29:{
+        -:   30:    static_assert (std::is_nothrow_destructible_v<T>, "Types with throwing destructors are not supported in Qt containers.");
+        -:   31:
+        -:   32:protected:
+        -:   33:    typedef QTypedArrayData<T> Data;
+        -:   34:    using DataPointer = QArrayDataPointer<T>;
+        -:   35:
+        -:   36:private:
+        -:   37:    DataPointer *m_ptr;
+        -:   38:
+        -:   39:public:
+      26*:   40:    explicit QPodArrayOps(DataPointer &dp) : m_ptr{&dp} {}
+        -:   41:
+    #####:   42:    DataPointer *that()
+    #####:   43:    { return m_ptr; }
+        -:   44:    const DataPointer *that() const
+        -:   45:    { return m_ptr; }
+        -:   46:
+        -:   47:    typedef typename QArrayDataPointer<T>::parameter_type parameter_type;
+        -:   48:
+function _ZN9QtPrivate12QPodArrayOpsI11QStringViewE10copyAppendEPKS1_S4_ called 0 returned 0% blocks executed 0%
+    #####:   49:    void copyAppend(const T *b, const T *e) noexcept
+        -:   50:    {
+        -:   51:        Q_ASSERT(that()->isMutable() || b == e);
+        -:   52:        Q_ASSERT(!that()->isShared() || b == e);
+        -:   53:        Q_ASSERT(b <= e);
+        -:   54:        Q_ASSERT((e - b) <= that()->freeSpaceAtEnd());
+        -:   55:
+    #####:   56:        if (b == e)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:   57:            return;
+        -:   58:
+    #####:   59:        ::memcpy(static_cast<void *>(that()->end()), static_cast<const void *>(b), (e - b) * sizeof(T));
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   60:        that()->size += (e - b);
+        -:   61:    }
+        -:   62:
+        -:   63:    void copyAppend(qsizetype n, parameter_type t) noexcept
+        -:   64:    {
+        -:   65:        Q_ASSERT(!that()->isShared() || n == 0);
+        -:   66:        Q_ASSERT(that()->freeSpaceAtEnd() >= n);
+        -:   67:        if (!n)
+        -:   68:            return;
+        -:   69:
+        -:   70:        T *where = that()->end();
+        -:   71:        that()->size += qsizetype(n);
+        -:   72:        while (n--)
+        -:   73:            *where++ = t;
+        -:   74:    }
+        -:   75:
+    #####:   76:    void moveAppend(T *b, T *e) noexcept
+        -:   77:    {
+    #####:   78:        copyAppend(b, e);
+call    0 never executed
+        -:   79:    }
+        -:   80:
+        -:   81:    void truncate(size_t newSize) noexcept
+        -:   82:    {
+        -:   83:        Q_ASSERT(that()->isMutable());
+        -:   84:        Q_ASSERT(!that()->isShared());
+        -:   85:        Q_ASSERT(newSize <= size_t(that()->size));
+        -:   86:
+        -:   87:        that()->size = qsizetype(newSize);
+        -:   88:    }
+        -:   89:
+       26:   90:    void destroyAll() noexcept // Call from destructors, ONLY!
+        -:   91:    {
+        -:   92:        Q_ASSERT(that()->d);
+        -:   93:        Q_ASSERT(that()->d->ref_.loadRelaxed() == 0);
+        -:   94:
+        -:   95:        // As this is to be called only from destructor, it doesn't need to be
+        -:   96:        // exception safe; size not updated.
+        -:   97:    }
+        -:   98:
+        -:   99:    T *createHole(QArrayData::GrowthPosition pos, qsizetype where, qsizetype n)
+        -:  100:    {
+        -:  101:        Q_ASSERT((pos == QArrayData::GrowsAtBeginning && n <= that()->freeSpaceAtBegin()) ||
+        -:  102:                 (pos == QArrayData::GrowsAtEnd && n <= that()->freeSpaceAtEnd()));
+        -:  103:
+        -:  104:        T *insertionPoint = that()->ptr + where;
+        -:  105:        if (pos == QArrayData::GrowsAtEnd) {
+        -:  106:            if (where < that()->size)
+        -:  107:                ::memmove(static_cast<void *>(insertionPoint + n), static_cast<void *>(insertionPoint), (that()->size - where) * sizeof(T));
+        -:  108:        } else {
+        -:  109:            Q_ASSERT(where == 0);
+        -:  110:            that()->ptr -= n;
+        -:  111:            insertionPoint -= n;
+        -:  112:        }
+        -:  113:        that()->size += n;
+        -:  114:        return insertionPoint;
+        -:  115:    }
+        -:  116:
+        -:  117:    void insert(qsizetype i, const T *data, qsizetype n)
+        -:  118:    {
+        -:  119:        typename Data::GrowthPosition pos = Data::GrowsAtEnd;
+        -:  120:        if (that()->size != 0 && i == 0)
+        -:  121:            pos = Data::GrowsAtBeginning;
+        -:  122:
+        -:  123:        DataPointer oldData;
+        -:  124:        that()->detachAndGrow(pos, n, &data, &oldData);
+        -:  125:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  126:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  127:
+        -:  128:        T *where = createHole(pos, i, n);
+        -:  129:        ::memcpy(static_cast<void *>(where), static_cast<const void *>(data), n * sizeof(T));
+        -:  130:    }
+        -:  131:
+        -:  132:    void insert(qsizetype i, qsizetype n, parameter_type t)
+        -:  133:    {
+        -:  134:        T copy(t);
+        -:  135:
+        -:  136:        typename Data::GrowthPosition pos = Data::GrowsAtEnd;
+        -:  137:        if (that()->size != 0 && i == 0)
+        -:  138:            pos = Data::GrowsAtBeginning;
+        -:  139:
+        -:  140:        that()->detachAndGrow(pos, n, nullptr, nullptr);
+        -:  141:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  142:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  143:
+        -:  144:        T *where = createHole(pos, i, n);
+        -:  145:        while (n--)
+        -:  146:            *where++ = copy;
+        -:  147:    }
+        -:  148:
+        -:  149:    template<typename... Args>
+        -:  150:    void emplace(qsizetype i, Args &&... args)
+        -:  151:    {
+        -:  152:        bool detach = that()->needsDetach();
+        -:  153:        if (!detach) {
+        -:  154:            if (i == that()->size && that()->freeSpaceAtEnd()) {
+        -:  155:                new (that()->end()) T(std::forward<Args>(args)...);
+        -:  156:                ++that()->size;
+        -:  157:                return;
+        -:  158:            }
+        -:  159:            if (i == 0 && that()->freeSpaceAtBegin()) {
+        -:  160:                new (that()->begin() - 1) T(std::forward<Args>(args)...);
+        -:  161:                --that()->ptr;
+        -:  162:                ++that()->size;
+        -:  163:                return;
+        -:  164:            }
+        -:  165:        }
+        -:  166:        T tmp(std::forward<Args>(args)...);
+        -:  167:        typename QArrayData::GrowthPosition pos = QArrayData::GrowsAtEnd;
+        -:  168:        if (that()->size != 0 && i == 0)
+        -:  169:            pos = QArrayData::GrowsAtBeginning;
+        -:  170:
+        -:  171:        that()->detachAndGrow(pos, 1, nullptr, nullptr);
+        -:  172:
+        -:  173:        T *where = createHole(pos, i, 1);
+        -:  174:        new (where) T(std::move(tmp));
+        -:  175:    }
+        -:  176:
+        -:  177:    void erase(T *b, qsizetype n)
+        -:  178:    {
+        -:  179:        T *e = b + n;
+        -:  180:        Q_ASSERT(that()->isMutable());
+        -:  181:        Q_ASSERT(b < e);
+        -:  182:        Q_ASSERT(b >= that()->begin() && b < that()->end());
+        -:  183:        Q_ASSERT(e > that()->begin() && e <= that()->end());
+        -:  184:
+        -:  185:        // Comply with std::vector::erase(): erased elements and all after them
+        -:  186:        // are invalidated. However, erasing from the beginning effectively
+        -:  187:        // means that all iterators are invalidated. We can use this freedom to
+        -:  188:        // erase by moving towards the end.
+        -:  189:        if (b == that()->begin() && e != that()->end()) {
+        -:  190:            that()->ptr = e;
+        -:  191:        } else if (e != that()->end()) {
+        -:  192:            ::memmove(static_cast<void *>(b), static_cast<void *>(e),
+        -:  193:                      (static_cast<T *>(that()->end()) - e) * sizeof(T));
+        -:  194:        }
+        -:  195:        that()->size -= n;
+        -:  196:    }
+        -:  197:
+        -:  198:    void eraseFirst() noexcept
+        -:  199:    {
+        -:  200:        Q_ASSERT(that()->isMutable());
+        -:  201:        Q_ASSERT(that()->size);
+        -:  202:        ++that()->ptr;
+        -:  203:        --that()->size;
+        -:  204:    }
+        -:  205:
+        -:  206:    void eraseLast() noexcept
+        -:  207:    {
+        -:  208:        Q_ASSERT(that()->isMutable());
+        -:  209:        Q_ASSERT(that()->size);
+        -:  210:        --that()->size;
+        -:  211:    }
+        -:  212:
+        -:  213:    template <typename Predicate>
+        -:  214:    qsizetype eraseIf(Predicate pred)
+        -:  215:    {
+        -:  216:        qsizetype result = 0;
+        -:  217:        if (that()->size == 0)
+        -:  218:            return result;
+        -:  219:
+        -:  220:        if (!that()->needsDetach()) {
+        -:  221:            auto end = that()->end();
+        -:  222:            auto it = std::remove_if(that()->begin(), end, pred);
+        -:  223:            if (it != end) {
+        -:  224:                result = std::distance(it, end);
+        -:  225:                erase(it, result);
+        -:  226:            }
+        -:  227:        } else {
+        -:  228:            const auto begin = that()->begin();
+        -:  229:            const auto end = that()->end();
+        -:  230:            auto it = std::find_if(begin, end, pred);
+        -:  231:            if (it == end)
+        -:  232:                return result;
+        -:  233:
+        -:  234:            QArrayDataPointer<T> other(that()->size);
+        -:  235:            Q_CHECK_PTR(other.data());
+        -:  236:            auto dest = other.begin();
+        -:  237:            // std::uninitialized_copy will fallback to ::memcpy/memmove()
+        -:  238:            dest = std::uninitialized_copy(begin, it, dest);
+        -:  239:            dest = q_uninitialized_remove_copy_if(std::next(it), end, dest, pred);
+        -:  240:            other.size = std::distance(other.data(), dest);
+        -:  241:            result = that()->size - other.size;
+        -:  242:            that()->swap(other);
+        -:  243:        }
+        -:  244:        return result;
+        -:  245:    }
+        -:  246:
+        -:  247:    struct Span { T *begin; T *end; };
+        -:  248:
+        -:  249:    void copyRanges(std::initializer_list<Span> ranges)
+        -:  250:    {
+        -:  251:        auto it = that()->begin();
+        -:  252:        std::for_each(ranges.begin(), ranges.end(), [&it](const auto &span) {
+        -:  253:            it = std::copy(span.begin, span.end, it);
+        -:  254:        });
+        -:  255:        that()->size = std::distance(that()->begin(), it);
+        -:  256:    }
+        -:  257:
+        -:  258:    void assign(T *b, T *e, parameter_type t) noexcept
+        -:  259:    {
+        -:  260:        Q_ASSERT(b <= e);
+        -:  261:        Q_ASSERT(b >= that()->begin() && e <= that()->end());
+        -:  262:
+        -:  263:        while (b != e)
+        -:  264:            ::memcpy(static_cast<void *>(b++), static_cast<const void *>(&t), sizeof(T));
+        -:  265:    }
+        -:  266:
+function _ZN9QtPrivate12QPodArrayOpsI11QStringViewE10reallocateExN10QArrayData16AllocationOptionE called 0 returned 0% blocks executed 0%
+    #####:  267:    void reallocate(qsizetype alloc, QArrayData::AllocationOption option)
+        -:  268:    {
+    #####:  269:        auto pair = Data::reallocateUnaligned(that()->d, that()->ptr, alloc, option);
+call    0 never executed
+    #####:  270:        Q_CHECK_PTR(pair.ptr);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+        -:  271:        Q_ASSERT(pair.header != nullptr);
+    #####:  272:        that()->d = pair.header;
+    #####:  273:        that()->ptr = pair.ptr;
+    #####:  274:    }
+        -:  275:};
+        -:  276:
+        -:  277:template <class T>
+        -:  278:struct QGenericArrayOps
+        -:  279:{
+        -:  280:    static_assert (std::is_nothrow_destructible_v<T>, "Types with throwing destructors are not supported in Qt containers.");
+        -:  281:
+        -:  282:protected:
+        -:  283:    typedef QTypedArrayData<T> Data;
+        -:  284:    using DataPointer = QArrayDataPointer<T>;
+        -:  285:
+        -:  286:private:
+        -:  287:    DataPointer *m_ptr;
+        -:  288:
+        -:  289:public:
+    #####:  290:    explicit QGenericArrayOps(DataPointer &dp) : m_ptr{&dp} {}
+        -:  291:
+    #####:  292:    DataPointer *that()
+    #####:  293:    { return m_ptr; }
+        -:  294:    const DataPointer *that() const
+        -:  295:    { return m_ptr; }
+        -:  296:
+        -:  297:    typedef typename QArrayDataPointer<T>::parameter_type parameter_type;
+        -:  298:
+        -:  299:    void copyAppend(const T *b, const T *e)
+        -:  300:    {
+        -:  301:        Q_ASSERT(that()->isMutable() || b == e);
+        -:  302:        Q_ASSERT(!that()->isShared() || b == e);
+        -:  303:        Q_ASSERT(b <= e);
+        -:  304:        Q_ASSERT((e - b) <= that()->freeSpaceAtEnd());
+        -:  305:
+        -:  306:        if (b == e) // short-cut and handling the case b and e == nullptr
+        -:  307:            return;
+        -:  308:
+        -:  309:        T *data = that()->begin();
+        -:  310:        while (b < e) {
+        -:  311:            new (data + that()->size) T(*b);
+        -:  312:            ++b;
+        -:  313:            ++that()->size;
+        -:  314:        }
+        -:  315:    }
+        -:  316:
+        -:  317:    void copyAppend(qsizetype n, parameter_type t)
+        -:  318:    {
+        -:  319:        Q_ASSERT(!that()->isShared() || n == 0);
+        -:  320:        Q_ASSERT(that()->freeSpaceAtEnd() >= n);
+        -:  321:        if (!n)
+        -:  322:            return;
+        -:  323:
+        -:  324:        T *data = that()->begin();
+        -:  325:        while (n--) {
+        -:  326:            new (data + that()->size) T(t);
+        -:  327:            ++that()->size;
+        -:  328:        }
+        -:  329:    }
+        -:  330:
+        -:  331:    void moveAppend(T *b, T *e)
+        -:  332:    {
+        -:  333:        Q_ASSERT(that()->isMutable() || b == e);
+        -:  334:        Q_ASSERT(!that()->isShared() || b == e);
+        -:  335:        Q_ASSERT(b <= e);
+        -:  336:        Q_ASSERT((e - b) <= that()->freeSpaceAtEnd());
+        -:  337:
+        -:  338:        if (b == e)
+        -:  339:            return;
+        -:  340:
+        -:  341:        T *data = that()->begin();
+        -:  342:        while (b < e) {
+        -:  343:            new (data + that()->size) T(std::move(*b));
+        -:  344:            ++b;
+        -:  345:            ++that()->size;
+        -:  346:        }
+        -:  347:    }
+        -:  348:
+        -:  349:    void truncate(size_t newSize)
+        -:  350:    {
+        -:  351:        Q_ASSERT(that()->isMutable());
+        -:  352:        Q_ASSERT(!that()->isShared());
+        -:  353:        Q_ASSERT(newSize <= size_t(that()->size));
+        -:  354:
+        -:  355:        std::destroy(that()->begin() + newSize, that()->end());
+        -:  356:        that()->size = newSize;
+        -:  357:    }
+        -:  358:
+function _ZN9QtPrivate16QGenericArrayOpsI15QSslCertificateE10destroyAllEv called 0 returned 0% blocks executed 0%
+    #####:  359:    void destroyAll() // Call from destructors, ONLY
+        -:  360:    {
+        -:  361:        Q_ASSERT(that()->d);
+        -:  362:        // As this is to be called only from destructor, it doesn't need to be
+        -:  363:        // exception safe; size not updated.
+        -:  364:
+        -:  365:        Q_ASSERT(that()->d->ref_.loadRelaxed() == 0);
+        -:  366:
+    #####:  367:        std::destroy(that()->begin(), that()->end());
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed
+branch  5 never executed (fallthrough)
+    #####:  368:    }
+        -:  369:
+        -:  370:    struct Inserter
+        -:  371:    {
+        -:  372:        QArrayDataPointer<T> *data;
+        -:  373:        T *begin;
+        -:  374:        qsizetype size;
+        -:  375:
+        -:  376:        qsizetype sourceCopyConstruct = 0, nSource = 0, move = 0, sourceCopyAssign = 0;
+        -:  377:        T *end = nullptr, *last = nullptr, *where = nullptr;
+        -:  378:
+        -:  379:        Inserter(QArrayDataPointer<T> *d) : data(d)
+        -:  380:        {
+        -:  381:            begin = d->ptr;
+        -:  382:            size = d->size;
+        -:  383:        }
+        -:  384:        ~Inserter() {
+        -:  385:            data->ptr = begin;
+        -:  386:            data->size = size;
+        -:  387:        }
+        -:  388:        Q_DISABLE_COPY(Inserter)
+        -:  389:
+        -:  390:        void setup(qsizetype pos, qsizetype n)
+        -:  391:        {
+        -:  392:            end = begin + size;
+        -:  393:            last = end - 1;
+        -:  394:            where = begin + pos;
+        -:  395:            qsizetype dist = size - pos;
+        -:  396:            sourceCopyConstruct = 0;
+        -:  397:            nSource = n;
+        -:  398:            move = n - dist; // smaller 0
+        -:  399:            sourceCopyAssign = n;
+        -:  400:            if (n > dist) {
+        -:  401:                sourceCopyConstruct = n - dist;
+        -:  402:                move = 0;
+        -:  403:                sourceCopyAssign -= sourceCopyConstruct;
+        -:  404:            }
+        -:  405:        }
+        -:  406:
+        -:  407:        void insert(qsizetype pos, const T *source, qsizetype n)
+        -:  408:        {
+        -:  409:            qsizetype oldSize = size;
+        -:  410:            Q_UNUSED(oldSize);
+        -:  411:
+        -:  412:            setup(pos, n);
+        -:  413:
+        -:  414:            // first create new elements at the end, by copying from elements
+        -:  415:            // to be inserted (if they extend past the current end of the array)
+        -:  416:            for (qsizetype i = 0; i != sourceCopyConstruct; ++i) {
+        -:  417:                new (end + i) T(source[nSource - sourceCopyConstruct + i]);
+        -:  418:                ++size;
+        -:  419:            }
+        -:  420:            Q_ASSERT(size <= oldSize + n);
+        -:  421:
+        -:  422:            // now move construct new elements at the end from existing elements inside
+        -:  423:            // the array.
+        -:  424:            for (qsizetype i = sourceCopyConstruct; i != nSource; ++i) {
+        -:  425:                new (end + i) T(std::move(*(end + i - nSource)));
+        -:  426:                ++size;
+        -:  427:            }
+        -:  428:            // array has the new size now!
+        -:  429:            Q_ASSERT(size == oldSize + n);
+        -:  430:
+        -:  431:            // now move assign existing elements towards the end
+        -:  432:            for (qsizetype i = 0; i != move; --i)
+        -:  433:                last[i] = std::move(last[i - nSource]);
+        -:  434:
+        -:  435:            // finally copy the remaining elements from source over
+        -:  436:            for (qsizetype i = 0; i != sourceCopyAssign; ++i)
+        -:  437:                where[i] = source[i];
+        -:  438:        }
+        -:  439:
+        -:  440:        void insert(qsizetype pos, const T &t, qsizetype n)
+        -:  441:        {
+        -:  442:            const qsizetype oldSize = size;
+        -:  443:            Q_UNUSED(oldSize);
+        -:  444:
+        -:  445:            setup(pos, n);
+        -:  446:
+        -:  447:            // first create new elements at the end, by copying from elements
+        -:  448:            // to be inserted (if they extend past the current end of the array)
+        -:  449:            for (qsizetype i = 0; i != sourceCopyConstruct; ++i) {
+        -:  450:                new (end + i) T(t);
+        -:  451:                ++size;
+        -:  452:            }
+        -:  453:            Q_ASSERT(size <= oldSize + n);
+        -:  454:
+        -:  455:            // now move construct new elements at the end from existing elements inside
+        -:  456:            // the array.
+        -:  457:            for (qsizetype i = sourceCopyConstruct; i != nSource; ++i) {
+        -:  458:                new (end + i) T(std::move(*(end + i - nSource)));
+        -:  459:                ++size;
+        -:  460:            }
+        -:  461:            // array has the new size now!
+        -:  462:            Q_ASSERT(size == oldSize + n);
+        -:  463:
+        -:  464:            // now move assign existing elements towards the end
+        -:  465:            for (qsizetype i = 0; i != move; --i)
+        -:  466:                last[i] = std::move(last[i - nSource]);
+        -:  467:
+        -:  468:            // finally copy the remaining elements from source over
+        -:  469:            for (qsizetype i = 0; i != sourceCopyAssign; ++i)
+        -:  470:                where[i] = t;
+        -:  471:        }
+        -:  472:
+        -:  473:        void insertOne(qsizetype pos, T &&t)
+        -:  474:        {
+        -:  475:            setup(pos, 1);
+        -:  476:
+        -:  477:            if (sourceCopyConstruct) {
+        -:  478:                Q_ASSERT(sourceCopyConstruct == 1);
+        -:  479:                new (end) T(std::move(t));
+        -:  480:                ++size;
+        -:  481:            } else {
+        -:  482:                // create a new element at the end by move constructing one existing element
+        -:  483:                // inside the array.
+        -:  484:                new (end) T(std::move(*(end - 1)));
+        -:  485:                ++size;
+        -:  486:
+        -:  487:                // now move assign existing elements towards the end
+        -:  488:                for (qsizetype i = 0; i != move; --i)
+        -:  489:                    last[i] = std::move(last[i - 1]);
+        -:  490:
+        -:  491:                // and move the new item into place
+        -:  492:                *where = std::move(t);
+        -:  493:            }
+        -:  494:        }
+        -:  495:    };
+        -:  496:
+        -:  497:    void insert(qsizetype i, const T *data, qsizetype n)
+        -:  498:    {
+        -:  499:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  500:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  501:
+        -:  502:        DataPointer oldData;
+        -:  503:        that()->detachAndGrow(pos, n, &data, &oldData);
+        -:  504:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  505:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  506:
+        -:  507:        if (growsAtBegin) {
+        -:  508:            // copy construct items in reverse order at the begin
+        -:  509:            Q_ASSERT(that()->freeSpaceAtBegin() >= n);
+        -:  510:            while (n) {
+        -:  511:                --n;
+        -:  512:                new (that()->begin() - 1) T(data[n]);
+        -:  513:                --that()->ptr;
+        -:  514:                ++that()->size;
+        -:  515:            }
+        -:  516:        } else {
+        -:  517:            Inserter{that()}.insert(i, data, n);
+        -:  518:        }
+        -:  519:    }
+        -:  520:
+        -:  521:    void insert(qsizetype i, qsizetype n, parameter_type t)
+        -:  522:    {
+        -:  523:        Q_DECL_UNINITIALIZED
+        -:  524:        T copy(t);
+        -:  525:
+        -:  526:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  527:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  528:
+        -:  529:        that()->detachAndGrow(pos, n, nullptr, nullptr);
+        -:  530:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  531:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  532:
+        -:  533:        if (growsAtBegin) {
+        -:  534:            // copy construct items in reverse order at the begin
+        -:  535:            Q_ASSERT(that()->freeSpaceAtBegin() >= n);
+        -:  536:            while (n--) {
+        -:  537:                new (that()->begin() - 1) T(copy);
+        -:  538:                --that()->ptr;
+        -:  539:                ++that()->size;
+        -:  540:            }
+        -:  541:        } else {
+        -:  542:            Inserter{that()}.insert(i, copy, n);
+        -:  543:        }
+        -:  544:    }
+        -:  545:
+        -:  546:    template<typename... Args>
+        -:  547:    void emplace(qsizetype i, Args &&... args)
+        -:  548:    {
+        -:  549:        bool detach = that()->needsDetach();
+        -:  550:        if (!detach) {
+        -:  551:            if (i == that()->size && that()->freeSpaceAtEnd()) {
+        -:  552:                new (that()->end()) T(std::forward<Args>(args)...);
+        -:  553:                ++that()->size;
+        -:  554:                return;
+        -:  555:            }
+        -:  556:            if (i == 0 && that()->freeSpaceAtBegin()) {
+        -:  557:                new (that()->begin() - 1) T(std::forward<Args>(args)...);
+        -:  558:                --that()->ptr;
+        -:  559:                ++that()->size;
+        -:  560:                return;
+        -:  561:            }
+        -:  562:        }
+        -:  563:        Q_DECL_UNINITIALIZED
+        -:  564:        T tmp(std::forward<Args>(args)...);
+        -:  565:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  566:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  567:
+        -:  568:        that()->detachAndGrow(pos, 1, nullptr, nullptr);
+        -:  569:
+        -:  570:        if (growsAtBegin) {
+        -:  571:            Q_ASSERT(that()->freeSpaceAtBegin());
+        -:  572:            new (that()->begin() - 1) T(std::move(tmp));
+        -:  573:            --that()->ptr;
+        -:  574:            ++that()->size;
+        -:  575:        } else {
+        -:  576:            Inserter{that()}.insertOne(i, std::move(tmp));
+        -:  577:        }
+        -:  578:    }
+        -:  579:
+        -:  580:    void erase(T *b, qsizetype n)
+        -:  581:    {
+        -:  582:        T *e = b + n;
+        -:  583:        Q_ASSERT(that()->isMutable());
+        -:  584:        Q_ASSERT(b < e);
+        -:  585:        Q_ASSERT(b >= that()->begin() && b < that()->end());
+        -:  586:        Q_ASSERT(e > that()->begin() && e <= that()->end());
+        -:  587:
+        -:  588:        // Comply with std::vector::erase(): erased elements and all after them
+        -:  589:        // are invalidated. However, erasing from the beginning effectively
+        -:  590:        // means that all iterators are invalidated. We can use this freedom to
+        -:  591:        // erase by moving towards the end.
+        -:  592:        if (b == that()->begin() && e != that()->end()) {
+        -:  593:            that()->ptr = e;
+        -:  594:        } else {
+        -:  595:            const T *const end = that()->end();
+        -:  596:
+        -:  597:            // move (by assignment) the elements from e to end
+        -:  598:            // onto b to the new end
+        -:  599:            while (e != end) {
+        -:  600:                *b = std::move(*e);
+        -:  601:                ++b;
+        -:  602:                ++e;
+        -:  603:            }
+        -:  604:        }
+        -:  605:        that()->size -= n;
+        -:  606:        std::destroy(b, e);
+        -:  607:    }
+        -:  608:
+        -:  609:    void eraseFirst() noexcept
+        -:  610:    {
+        -:  611:        Q_ASSERT(that()->isMutable());
+        -:  612:        Q_ASSERT(that()->size);
+        -:  613:        that()->begin()->~T();
+        -:  614:        ++that()->ptr;
+        -:  615:        --that()->size;
+        -:  616:    }
+        -:  617:
+        -:  618:    void eraseLast() noexcept
+        -:  619:    {
+        -:  620:        Q_ASSERT(that()->isMutable());
+        -:  621:        Q_ASSERT(that()->size);
+        -:  622:        (that()->end() - 1)->~T();
+        -:  623:        --that()->size;
+        -:  624:    }
+        -:  625:
+        -:  626:
+        -:  627:    void assign(T *b, T *e, parameter_type t)
+        -:  628:    {
+        -:  629:        Q_ASSERT(b <= e);
+        -:  630:        Q_ASSERT(b >= that()->begin() && e <= that()->end());
+        -:  631:
+        -:  632:        while (b != e)
+        -:  633:            *b++ = t;
+        -:  634:    }
+        -:  635:};
+        -:  636:
+        -:  637:template <class T>
+        -:  638:struct QMovableArrayOps
+        -:  639:    : QGenericArrayOps<T>
+        -:  640:{
+        -:  641:    using Base = QGenericArrayOps<T>;
+        -:  642:    static_assert (std::is_nothrow_destructible_v<T>, "Types with throwing destructors are not supported in Qt containers.");
+        -:  643:
+        -:  644:protected:
+        -:  645:    typedef QTypedArrayData<T> Data;
+        -:  646:    using DataPointer = QArrayDataPointer<T>;
+        -:  647:
+        -:  648:public:
+    #####:  649:    explicit QMovableArrayOps(DataPointer &dp) : Base(dp) {}
+        -:  650:
+        -:  651:    DataPointer *that()
+        -:  652:    { return Base::that(); }
+        -:  653:    const DataPointer *that() const
+        -:  654:    { return Base::that(); }
+        -:  655:
+        -:  656:    // using QGenericArrayOps<T>::copyAppend;
+        -:  657:    // using QGenericArrayOps<T>::moveAppend;
+        -:  658:    // using QGenericArrayOps<T>::truncate;
+        -:  659:    // using QGenericArrayOps<T>::destroyAll;
+        -:  660:    typedef typename QGenericArrayOps<T>::parameter_type parameter_type;
+        -:  661:
+        -:  662:    struct Inserter
+        -:  663:    {
+        -:  664:        QArrayDataPointer<T> * const data;
+        -:  665:        T *displaceFrom;
+        -:  666:        T * const displaceTo;
+        -:  667:        const qsizetype nInserts = 0;
+        -:  668:        const size_t bytes;
+        -:  669:
+        -:  670:        void verifyPost()
+        -:  671:        { Q_ASSERT(displaceFrom == displaceTo); }
+        -:  672:
+        -:  673:        explicit Inserter(QArrayDataPointer<T> *d, qsizetype pos, qsizetype n)
+        -:  674:            : data{d},
+        -:  675:              displaceFrom{d->ptr + pos},
+        -:  676:              displaceTo{displaceFrom + n},
+        -:  677:              nInserts{n},
+        -:  678:              bytes{(data->size - pos) * sizeof(T)}
+        -:  679:        {
+        -:  680:            ::memmove(static_cast<void *>(displaceTo), static_cast<void *>(displaceFrom), bytes);
+        -:  681:        }
+        -:  682:        ~Inserter() {
+        -:  683:            auto inserts = nInserts;
+        -:  684:            if constexpr (!std::is_nothrow_copy_constructible_v<T>) {
+        -:  685:                if (displaceFrom != displaceTo) {
+        -:  686:                    ::memmove(static_cast<void *>(displaceFrom), static_cast<void *>(displaceTo), bytes);
+        -:  687:                    inserts -= qAbs(displaceFrom - displaceTo);
+        -:  688:                }
+        -:  689:            }
+        -:  690:            data->size += inserts;
+        -:  691:        }
+        -:  692:        Q_DISABLE_COPY(Inserter)
+        -:  693:
+        -:  694:        void insertRange(const T *source, qsizetype n)
+        -:  695:        {
+        -:  696:            while (n--) {
+        -:  697:                new (displaceFrom) T(*source);
+        -:  698:                ++source;
+        -:  699:                ++displaceFrom;
+        -:  700:            }
+        -:  701:            verifyPost();
+        -:  702:        }
+        -:  703:
+        -:  704:        void insertFill(const T &t, qsizetype n)
+        -:  705:        {
+        -:  706:            while (n--) {
+        -:  707:                new (displaceFrom) T(t);
+        -:  708:                ++displaceFrom;
+        -:  709:            }
+        -:  710:            verifyPost();
+        -:  711:        }
+        -:  712:
+        -:  713:        void insertOne(T &&t)
+        -:  714:        {
+        -:  715:            new (displaceFrom) T(std::move(t));
+        -:  716:            ++displaceFrom;
+        -:  717:            verifyPost();
+        -:  718:        }
+        -:  719:
+        -:  720:    };
+        -:  721:
+        -:  722:
+        -:  723:    void insert(qsizetype i, const T *data, qsizetype n)
+        -:  724:    {
+        -:  725:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  726:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  727:
+        -:  728:        DataPointer oldData;
+        -:  729:        that()->detachAndGrow(pos, n, &data, &oldData);
+        -:  730:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  731:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  732:
+        -:  733:        if (growsAtBegin) {
+        -:  734:            // copy construct items in reverse order at the begin
+        -:  735:            Q_ASSERT(that()->freeSpaceAtBegin() >= n);
+        -:  736:            while (n) {
+        -:  737:                --n;
+        -:  738:                new (that()->begin() - 1) T(data[n]);
+        -:  739:                --that()->ptr;
+        -:  740:                ++that()->size;
+        -:  741:            }
+        -:  742:        } else {
+        -:  743:            Inserter{that(), i, n}.insertRange(data, n);
+        -:  744:        }
+        -:  745:    }
+        -:  746:
+        -:  747:    void insert(qsizetype i, qsizetype n, parameter_type t)
+        -:  748:    {
+        -:  749:        Q_DECL_UNINITIALIZED
+        -:  750:        T copy(t);
+        -:  751:
+        -:  752:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  753:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  754:
+        -:  755:        that()->detachAndGrow(pos, n, nullptr, nullptr);
+        -:  756:        Q_ASSERT((pos == Data::GrowsAtBeginning && that()->freeSpaceAtBegin() >= n) ||
+        -:  757:                 (pos == Data::GrowsAtEnd && that()->freeSpaceAtEnd() >= n));
+        -:  758:
+        -:  759:        if (growsAtBegin) {
+        -:  760:            // copy construct items in reverse order at the begin
+        -:  761:            Q_ASSERT(that()->freeSpaceAtBegin() >= n);
+        -:  762:            while (n--) {
+        -:  763:                new (that()->begin() - 1) T(copy);
+        -:  764:                --that()->ptr;
+        -:  765:                ++that()->size;
+        -:  766:            }
+        -:  767:        } else {
+        -:  768:            Inserter{that(), i, n}.insertFill(copy, n);
+        -:  769:        }
+        -:  770:    }
+        -:  771:
+        -:  772:    template<typename... Args>
+        -:  773:    void emplace(qsizetype i, Args &&... args)
+        -:  774:    {
+        -:  775:        bool detach = that()->needsDetach();
+        -:  776:        if (!detach) {
+        -:  777:            if (i == that()->size && that()->freeSpaceAtEnd()) {
+        -:  778:                new (that()->end()) T(std::forward<Args>(args)...);
+        -:  779:                ++that()->size;
+        -:  780:                return;
+        -:  781:            }
+        -:  782:            if (i == 0 && that()->freeSpaceAtBegin()) {
+        -:  783:                new (that()->begin() - 1) T(std::forward<Args>(args)...);
+        -:  784:                --that()->ptr;
+        -:  785:                ++that()->size;
+        -:  786:                return;
+        -:  787:            }
+        -:  788:        }
+        -:  789:        Q_DECL_UNINITIALIZED
+        -:  790:        T tmp(std::forward<Args>(args)...);
+        -:  791:        const bool growsAtBegin = that()->size != 0 && i == 0;
+        -:  792:        const auto pos = growsAtBegin ? Data::GrowsAtBeginning : Data::GrowsAtEnd;
+        -:  793:
+        -:  794:        that()->detachAndGrow(pos, 1, nullptr, nullptr);
+        -:  795:        if (growsAtBegin) {
+        -:  796:            Q_ASSERT(that()->freeSpaceAtBegin());
+        -:  797:            new (that()->begin() - 1) T(std::move(tmp));
+        -:  798:            --that()->ptr;
+        -:  799:            ++that()->size;
+        -:  800:        } else {
+        -:  801:            Inserter{that(), i, 1}.insertOne(std::move(tmp));
+        -:  802:        }
+        -:  803:    }
+        -:  804:
+        -:  805:    void erase(T *b, qsizetype n)
+        -:  806:    {
+        -:  807:        T *e = b + n;
+        -:  808:
+        -:  809:        Q_ASSERT(that()->isMutable());
+        -:  810:        Q_ASSERT(b < e);
+        -:  811:        Q_ASSERT(b >= that()->begin() && b < that()->end());
+        -:  812:        Q_ASSERT(e > that()->begin() && e <= that()->end());
+        -:  813:
+        -:  814:        // Comply with std::vector::erase(): erased elements and all after them
+        -:  815:        // are invalidated. However, erasing from the beginning effectively
+        -:  816:        // means that all iterators are invalidated. We can use this freedom to
+        -:  817:        // erase by moving towards the end.
+        -:  818:
+        -:  819:        std::destroy(b, e);
+        -:  820:        if (b == that()->begin() && e != that()->end()) {
+        -:  821:            that()->ptr = e;
+        -:  822:        } else if (e != that()->end()) {
+        -:  823:            memmove(static_cast<void *>(b), static_cast<const void *>(e), (static_cast<const T *>(that()->end()) - e)*sizeof(T));
+        -:  824:        }
+        -:  825:        that()->size -= n;
+        -:  826:    }
+        -:  827:
+        -:  828:    void reallocate(qsizetype alloc, QArrayData::AllocationOption option)
+        -:  829:    {
+        -:  830:        auto pair = Data::reallocateUnaligned(that()->d, that()->ptr, alloc, option);
+        -:  831:        Q_CHECK_PTR(pair.ptr);
+        -:  832:        Q_ASSERT(pair.header != nullptr);
+        -:  833:        that()->d = pair.header;
+        -:  834:        that()->ptr = pair.ptr;
+        -:  835:    }
+        -:  836:};
+        -:  837:
+        -:  838:template <class T, class = void>
+        -:  839:struct QArrayOpsSelector
+        -:  840:{
+        -:  841:    typedef QGenericArrayOps<T> Type;
+        -:  842:};
+        -:  843:
+        -:  844:template <class T>
+        -:  845:struct QArrayOpsSelector<T,
+        -:  846:    typename std::enable_if<
+        -:  847:        !QTypeInfo<T>::isComplex && QTypeInfo<T>::isRelocatable
+        -:  848:    >::type>
+        -:  849:{
+        -:  850:    typedef QPodArrayOps<T> Type;
+        -:  851:};
+        -:  852:
+        -:  853:template <class T>
+        -:  854:struct QArrayOpsSelector<T,
+        -:  855:    typename std::enable_if<
+        -:  856:        QTypeInfo<T>::isComplex && QTypeInfo<T>::isRelocatable
+        -:  857:    >::type>
+        -:  858:{
+        -:  859:    typedef QMovableArrayOps<T> Type;
+        -:  860:};
+        -:  861:
+        -:  862:template <class T>
+        -:  863:struct QCommonArrayOps : QArrayOpsSelector<T>::Type
+        -:  864:{
+        -:  865:    using Base = typename QArrayOpsSelector<T>::Type;
+        -:  866:    using Data = QTypedArrayData<T>;
+        -:  867:    using DataPointer = QArrayDataPointer<T>;
+        -:  868:    using parameter_type = typename Base::parameter_type;
+        -:  869:
+        -:  870:protected:
+        -:  871:    using Self = QCommonArrayOps<T>;
+        -:  872:
+        -:  873:public:
+      26*:  874:    using Base::Base;
+        -:  875:
+        -:  876:    DataPointer *that()
+        -:  877:    { return Base::that(); }
+        -:  878:    const DataPointer *that() const
+        -:  879:    { return Base::that(); }
+        -:  880:
+        -:  881:    // using Base::truncate;
+        -:  882:    // using Base::destroyAll;
+        -:  883:
+        -:  884:    template<typename It>
+        -:  885:    void appendIteratorRange(It b, It e, QtPrivate::IfIsForwardIterator<It> = true)
+        -:  886:    {
+        -:  887:        Q_ASSERT(that()->isMutable() || b == e);
+        -:  888:        Q_ASSERT(!that()->isShared() || b == e);
+        -:  889:        const qsizetype distance = std::distance(b, e);
+        -:  890:        Q_ASSERT(distance >= 0 && distance <= that()->allocatedCapacity() - that()->size);
+        -:  891:        Q_UNUSED(distance);
+        -:  892:
+        -:  893:#if __cplusplus >= 202002L && defined(__cpp_concepts) && defined(__cpp_lib_concepts)
+        -:  894:        constexpr bool canUseCopyAppend =
+        -:  895:                std::contiguous_iterator<It> &&
+        -:  896:                std::is_same_v<
+        -:  897:                    std::remove_cv_t<typename std::iterator_traits<It>::value_type>,
+        -:  898:                    T
+        -:  899:                >;
+        -:  900:        if constexpr (canUseCopyAppend) {
+        -:  901:            Base::copyAppend(std::to_address(b), std::to_address(e));
+        -:  902:        } else
+        -:  903:#endif
+        -:  904:        {
+        -:  905:            T *iter = that()->end();
+        -:  906:            for (; b != e; ++iter, ++b) {
+        -:  907:                new (iter) T(*b);
+        -:  908:                ++that()->size;
+        -:  909:            }
+        -:  910:        }
+        -:  911:    }
+        -:  912:
+        -:  913:    // slightly higher level API than copyAppend() that also preallocates space
+        -:  914:    void growAppend(const T *b, const T *e)
+        -:  915:    {
+        -:  916:        if (b == e)
+        -:  917:            return;
+        -:  918:        Q_ASSERT(b < e);
+        -:  919:        const qsizetype n = e - b;
+        -:  920:        DataPointer old;
+        -:  921:
+        -:  922:        // points into range:
+        -:  923:        if (QtPrivate::q_points_into_range(b, *that()))
+        -:  924:            that()->detachAndGrow(QArrayData::GrowsAtEnd, n, &b, &old);
+        -:  925:        else
+        -:  926:            that()->detachAndGrow(QArrayData::GrowsAtEnd, n, nullptr, nullptr);
+        -:  927:        Q_ASSERT(that()->freeSpaceAtEnd() >= n);
+        -:  928:        // b might be updated so use [b, n)
+        -:  929:        Base::copyAppend(b, b + n);
+        -:  930:    }
+        -:  931:
+        -:  932:    void appendUninitialized(qsizetype newSize)
+        -:  933:    {
+        -:  934:        Q_ASSERT(that()->isMutable());
+        -:  935:        Q_ASSERT(!that()->isShared());
+        -:  936:        Q_ASSERT(newSize > that()->size);
+        -:  937:        Q_ASSERT(newSize - that()->size <= that()->freeSpaceAtEnd());
+        -:  938:
+        -:  939:
+        -:  940:        T *const b = that()->begin() + that()->size;
+        -:  941:        T *const e = that()->begin() + newSize;
+        -:  942:        if constexpr (std::is_constructible_v<T, Qt::Initialization>)
+        -:  943:            std::uninitialized_fill(b, e, Qt::Uninitialized);
+        -:  944:        else
+        -:  945:            std::uninitialized_default_construct(b, e);
+        -:  946:        that()->size = newSize;
+        -:  947:    }
+        -:  948:
+        -:  949:    using Base::assign;
+        -:  950:
+        -:  951:    template <typename InputIterator, typename Projection = q20::identity>
+        -:  952:    void assign(InputIterator first, InputIterator last, Projection proj = {})
+        -:  953:    {
+        -:  954:        // This function only provides the basic exception guarantee.
+        -:  955:        using Category = typename std::iterator_traits<InputIterator>::iterator_category;
+        -:  956:        constexpr bool IsFwdIt = std::is_convertible_v<Category, std::forward_iterator_tag>;
+        -:  957:
+        -:  958:        const qsizetype n = IsFwdIt ? std::distance(first, last) : 0;
+        -:  959:        bool undoPrependOptimization = true;
+        -:  960:        bool needCapacity = n > that()->constAllocatedCapacity();
+        -:  961:        if (needCapacity || that()->needsDetach()) {
+        -:  962:            qsizetype newCapacity = that()->detachCapacity(n);
+        -:  963:            bool wasLastRef = !that()->deref();
+        -:  964:            if (wasLastRef && needCapacity) {
+        -:  965:                // free memory we can't reuse
+        -:  966:                Base::destroyAll();
+        -:  967:                Data::deallocate(that()->d);
+        -:  968:            }
+        -:  969:            if (!needCapacity && wasLastRef) {
+        -:  970:                // we were the last reference and can reuse the storage
+        -:  971:                that()->d->ref_.storeRelaxed(1);
+        -:  972:            } else {
+        -:  973:                // we must allocate new memory
+        -:  974:                auto [hdr, p] = Data::allocate(newCapacity);
+        -:  975:                that()->d = hdr;
+        -:  976:                that()->ptr = p;
+        -:  977:                that()->size = 0;
+        -:  978:                undoPrependOptimization = false;
+        -:  979:            }
+        -:  980:        }
+        -:  981:
+        -:  982:        if constexpr (!std::is_nothrow_constructible_v<T, decltype(std::invoke(proj, *first))>
+        -:  983:                      || !std::is_nothrow_invocable_v<Projection, decltype(*first)>)
+        -:  984:        {
+        -:  985:            // If construction can throw, and we have freeSpaceAtBegin(),
+        -:  986:            // it's easiest to just clear the container and start fresh.
+        -:  987:            // The alternative would be to keep track of two active, disjoint ranges.
+        -:  988:            if (undoPrependOptimization) {
+        -:  989:                Base::truncate(0);
+        -:  990:                that()->setBegin(Data::dataStart(that()->d, alignof(typename Data::AlignmentDummy)));
+        -:  991:                undoPrependOptimization = false;
+        -:  992:            }
+        -:  993:        }
+        -:  994:
+        -:  995:        const auto dend = that()->end();
+        -:  996:        T *dst = that()->begin();
+        -:  997:        T *capacityBegin = dst;
+        -:  998:        if (undoPrependOptimization) {
+        -:  999:            capacityBegin = Data::dataStart(that()->d, alignof(typename Data::AlignmentDummy));
+        -: 1000:            that()->setBegin(capacityBegin); // undo prepend optimization
+        -: 1001:        }
+        -: 1002:
+        -: 1003:        assign_impl(first, last, capacityBegin, dst, dend, proj, Category{});
+        -: 1004:    }
+        -: 1005:
+        -: 1006:    template <typename InputIterator, typename Projection>
+        -: 1007:    void assign_impl(InputIterator first, InputIterator last, T *capacityBegin, T *dst, T *dend,
+        -: 1008:                     Projection proj, std::input_iterator_tag)
+        -: 1009:    {
+        -: 1010:        if (qsizetype offset = dst - capacityBegin) {
+        -: 1011:            T *prependBufferEnd = dst;
+        -: 1012:            dst = capacityBegin;
+        -: 1013:
+        -: 1014:            // By construction, the following loop is nothrow!
+        -: 1015:            // (otherwise, we can't reach here)
+        -: 1016:            // Assumes InputIterator operations don't throw.
+        -: 1017:            // (but we can't statically assert that, as these operations
+        -: 1018:            //  have preconditons, so typically aren't noexcept)
+        -: 1019:            while (true) {
+        -: 1020:                if (dst == prependBufferEnd) {  // ran out of prepend buffer space
+        -: 1021:                    that()->size += offset;
+        -: 1022:                    // we now have a contiguous buffer, continue with the main loop:
+        -: 1023:                    break;
+        -: 1024:                }
+        -: 1025:                if (first == last) {            // ran out of elements to assign
+        -: 1026:                    std::destroy(prependBufferEnd, dend);
+        -: 1027:                    that()->size = dst - that()->begin();
+        -: 1028:                    return;
+        -: 1029:                }
+        -: 1030:                // construct element in prepend buffer
+        -: 1031:                q20::construct_at(dst, std::invoke(proj, *first));
+        -: 1032:                ++dst;
+        -: 1033:                ++first;
+        -: 1034:            }
+        -: 1035:        }
+        -: 1036:        while (true) {
+        -: 1037:            if (first == last) {    // ran out of elements to assign
+        -: 1038:                std::destroy(dst, dend);
+        -: 1039:                break;
+        -: 1040:            }
+        -: 1041:            if (dst == dend) {      // ran out of existing elements to overwrite
+        -: 1042:                do {
+        -: 1043:                    Base::emplace(that()->size, std::invoke(proj, *first));
+        -: 1044:                } while (++first != last);
+        -: 1045:                return;         // size() is already correct (and dst invalidated)!
+        -: 1046:            }
+        -: 1047:            *dst = std::invoke(proj, *first);    // overwrite existing element
+        -: 1048:            ++dst;
+        -: 1049:            ++first;
+        -: 1050:        }
+        -: 1051:        that()->size = dst - that()->begin();
+        -: 1052:    }
+        -: 1053:
+        -: 1054:    template <typename InputIterator, typename Projection>
+        -: 1055:    void assign_impl(InputIterator first, InputIterator last, T *capacityBegin, T *dst, T *dend,
+        -: 1056:                     Projection proj, std::forward_iterator_tag)
+        -: 1057:    {
+        -: 1058:        constexpr bool IsIdentity = std::is_same_v<Projection, q20::identity>;
+        -: 1059:        const qsizetype n = std::distance(first, last);
+        -: 1060:        if constexpr (IsIdentity && !QTypeInfo<T>::isComplex) {
+        -: 1061:            // For non-complex types, we prefer a single std::copy() -> memcpy()
+        -: 1062:            // call. We can do that because either the default constructor is
+        -: 1063:            // trivial (so the lifetime has started) or the copy constructor is
+        -: 1064:            // (and won't care what the stored value is).
+        -: 1065:            std::copy(first, last, capacityBegin);
+        -: 1066:        } else {
+        -: 1067:            // There are two possibilities:
+        -: 1068:            // 1) fewer elements than the current allocated space
+        -: 1069:            //    | prepend buffer | array |  destroy  |
+        -: 1070:            // 2) more elements than the current allocated space
+        -: 1071:            //    | prepend buffer | array | construct |
+        -: 1072:            //
+        -: 1073:            // Both the prepend buffer and the current array may be empty.
+        -: 1074:
+        -: 1075:            // construct elements in the prepend buffer
+        -: 1076:            while (first != last && capacityBegin != dst) {
+        -: 1077:                q20::construct_at(capacityBegin, std::invoke(proj, *first));
+        -: 1078:                ++first;
+        -: 1079:                ++capacityBegin;
+        -: 1080:            }
+        -: 1081:
+        -: 1082:            // overwrite elements in the existing array
+        -: 1083:            while (first != last && dst != dend) {
+        -: 1084:                *dst = std::invoke(proj, *first);    // overwrite existing element
+        -: 1085:                ++first;
+        -: 1086:                ++dst;
+        -: 1087:            }
+        -: 1088:
+        -: 1089:            // construct new elements in the append buffer
+        -: 1090:            while (first != last) {
+        -: 1091:                q20::construct_at(dst, std::invoke(proj, *first));
+        -: 1092:                ++first;
+        -: 1093:                ++dst;
+        -: 1094:            }
+        -: 1095:            // or destroy elements from the existing array
+        -: 1096:            if (dst < dend)
+        -: 1097:                std::destroy(dst, dend);
+        -: 1098:        }
+        -: 1099:        that()->size = n;
+        -: 1100:    }
+        -: 1101:};
+        -: 1102:
+        -: 1103:} // namespace QtPrivate
+        -: 1104:
+        -: 1105:template <class T>
+        -: 1106:struct QArrayDataOps
+        -: 1107:    : QtPrivate::QCommonArrayOps<T>
+        -: 1108:{
+        -: 1109:private:
+        -: 1110:    using Base = QtPrivate::QCommonArrayOps<T>;
+        -: 1111:public:
+      26*: 1112:    using Base::Base;
+branch  0 never executed
+branch  1 never executed
+branch  2 never executed
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+call    6 never executed
+call    7 returned 11
+call    8 returned 15
+        -: 1113:
+      26*: 1114:    QArrayDataOps *operator->() noexcept { return this; }
+call    0 never executed
+call    1 returned 11
+call    2 returned 15
+        -: 1115:    const QArrayDataOps *operator->() const noexcept { return this; }
+        -: 1116:};
+        -: 1117:
+        -: 1118:QT_END_NAMESPACE
+        -: 1119:
+        -: 1120:#endif // include guard
