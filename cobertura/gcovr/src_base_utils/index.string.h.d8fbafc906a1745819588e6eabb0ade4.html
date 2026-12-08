@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>string.h - src/base/utils</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+    <script src="index.js" charset="UTF-8"></script>
+  </head>
+
+  <body>
+    <div class="Layout-main">
+      <div class="Layout-main-centered-lg" style="max-width: 1280px;">
+        <div class="d-flex flex-justify-center">
+          <h1>
+            <a href="index.html" style="cursor: default; text-decoration: none">
+              src/base/utils
+            </a>
+          </h1>
+        </div>
+        <hr class="block-separator"/>
+        <header>
+<div id="summary-index.string.h.d8fbafc906a1745819588e6eabb0ade4.html">
+  <div class="containter-xl clearfix">
+    <div class="col-sm-12 col-lg-9 float-left d-flex flex-column pl-3">
+      <div class="d-flex">
+        <div class="mr-2 color-fg-accent transy-2">
+          <svg aria-label="Directory" aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-file-directory-fill hx_color-icon-directory">
+            <path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path>
+          </svg>
+        </div>
+        <span>src/base/utils/</span>
+      </div>
+      <div class="d-flex flex-wrap" style="margin-bottom: 2px;">
+        <div class="mr-2" style="min-width: 70px;">Coverage:</div>
+        <div class="IssueLabel coverage-low color-fg-on-emphasis mr-1">low: &ge; 0%</div>
+        <div class="IssueLabel coverage-medium color-fg-on-emphasis mr-1">medium: &ge; 75.0%</div>
+        <div class="IssueLabel coverage-high color-fg-on-emphasis mr-1">high: &ge; 90.0%</div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-3 float-left d-flex flex-column text-right flex-justify-end pr-3">
+      <div class="d-flex">
+        <div class="mr-2">Lines:</div>
+        <div class="mr-2" style="margin: auto;">48 / 281</div>
+        <div class="Label--minw"><span class="coverage-low IssueLabel color-fg-on-emphasis mr-1">17.1%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Branches:</div>
+        <div class="mr-2" style="margin: auto;">30 / 286</div>
+        <div class="Label--minw"><span class="coverage-low IssueLabel color-fg-on-emphasis mr-1">10.5%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Functions:</div>
+        <div class="mr-2" style="margin: auto;">6 / 60</div>
+        <div class="Label--minw"><span class="coverage-low IssueLabel color-fg-on-emphasis mr-1">10.0%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+        </header>
+        <hr/>
+        <nav>
+<div class="m-3">
+  <details>
+    <summary>List of functions</summary>
+<div class="Box m-3 functionslist">
+  <div class="Box-header py-2 d-flex sticky">
+    <div role="rowheader" class="color-fg-muted flex-auto min-width-0 col-md-2 sortable sorted-ascending">Function (File:Line)</div>
+    <div role="rowheader" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline sortable">Calls</div>
+    <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 sortable">Lines</div>
+    <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 sortable">Branches</div>
+    <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 sortable">Blocks</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">ApplicationSettingsEnums::MemoryPriority Utils::String::toEnum&lt;ApplicationSettingsEnums::MemoryPriority&gt;(QString const&amp;, ApplicationSettingsEnums::MemoryPriority const&amp;) requires is_enum_v&lt;ApplicationSettingsEnums::MemoryPriority&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::BTProtocol Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::BTProtocol const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::ChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::DiskIOReadMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOReadMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::DiskIOType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::DiskIOWriteMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOWriteMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::MixedModeAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::MixedModeAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::ResumeDataStorageType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ResumeDataStorageType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::ShareLimitsNS::ShareLimitAction Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitAction const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::ShareLimitsNS::ShareLimitsMode Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitsMode const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::Torrent::StopCondition Utils::String::toEnum&lt;BitTorrent::Torrent::StopCondition&gt;(QString const&amp;, BitTorrent::Torrent::StopCondition const&amp;) requires is_enum_v&lt;BitTorrent::Torrent::StopCondition&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::TorrentContentLayoutNS::TorrentContentLayout Utils::String::toEnum&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;(QString const&amp;, BitTorrent::TorrentContentLayoutNS::TorrentContentLayout const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption Utils::String::toEnum&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;(QString const&amp;, BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode Utils::String::toEnum&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;(QString const&amp;, BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode const&amp;) requires is_enum_v&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">ColorSchemeNS::ColorScheme Utils::String::toEnum&lt;ColorSchemeNS::ColorScheme&gt;(QString const&amp;, ColorSchemeNS::ColorScheme const&amp;) requires is_enum_v&lt;ColorSchemeNS::ColorScheme&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">DNS::Service Utils::String::toEnum&lt;DNS::Service&gt;(QString const&amp;, DNS::Service const&amp;) requires is_enum_v&lt;DNS::Service&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">FilterPatternFormatNS::FilterPatternFormat Utils::String::toEnum&lt;FilterPatternFormatNS::FilterPatternFormat&gt;(QString const&amp;, FilterPatternFormatNS::FilterPatternFormat const&amp;) requires is_enum_v&lt;FilterPatternFormatNS::FilterPatternFormat&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">Net::ProxyTypeNS::ProxyType Utils::String::toEnum&lt;Net::ProxyTypeNS::ProxyType&gt;(QString const&amp;, Net::ProxyTypeNS::ProxyType const&amp;) requires is_enum_v&lt;Net::ProxyTypeNS::ProxyType&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">Net::SMTPEncryptionNS::SMTPEncryptionType Utils::String::toEnum&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;(QString const&amp;, Net::SMTPEncryptionNS::SMTPEncryptionType const&amp;) requires is_enum_v&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;ApplicationSettingsEnums::MemoryPriority&gt;(ApplicationSettingsEnums::MemoryPriority const&amp;) requires is_enum_v&lt;ApplicationSettingsEnums::MemoryPriority&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;(BitTorrent::SessionSettingsEnums::BTProtocol const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;(BitTorrent::SessionSettingsEnums::ChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;(BitTorrent::SessionSettingsEnums::DiskIOReadMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;(BitTorrent::SessionSettingsEnums::DiskIOType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;(BitTorrent::SessionSettingsEnums::DiskIOWriteMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;(BitTorrent::SessionSettingsEnums::MixedModeAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;(BitTorrent::SessionSettingsEnums::ResumeDataStorageType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;(BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;(BitTorrent::ShareLimitsNS::ShareLimitAction const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;(BitTorrent::ShareLimitsNS::ShareLimitsMode const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::Torrent::StopCondition&gt;(BitTorrent::Torrent::StopCondition const&amp;) requires is_enum_v&lt;BitTorrent::Torrent::StopCondition&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;(BitTorrent::TorrentContentLayoutNS::TorrentContentLayout const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;(BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;(BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode const&amp;) requires is_enum_v&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;ColorSchemeNS::ColorScheme&gt;(ColorSchemeNS::ColorScheme const&amp;) requires is_enum_v&lt;ColorSchemeNS::ColorScheme&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;DNS::Service&gt;(DNS::Service const&amp;) requires is_enum_v&lt;DNS::Service&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;FilterPatternFormatNS::FilterPatternFormat&gt;(FilterPatternFormatNS::FilterPatternFormat const&amp;) requires is_enum_v&lt;FilterPatternFormatNS::FilterPatternFormat&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;Net::ProxyTypeNS::ProxyType&gt;(Net::ProxyTypeNS::ProxyType const&amp;) requires is_enum_v&lt;Net::ProxyTypeNS::ProxyType&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;(Net::SMTPEncryptionNS::SMTPEncryptionType const&amp;) requires is_enum_v&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;Scheduler::Days&gt;(Scheduler::Days const&amp;) requires is_enum_v&lt;Scheduler::Days&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;SearchJobWidget::NameFilteringMode&gt;(SearchJobWidget::NameFilteringMode const&amp;) requires is_enum_v&lt;SearchJobWidget::NameFilteringMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;TorrentFileGuard::AutoDeleteMode&gt;(TorrentFileGuard::AutoDeleteMode const&amp;) requires is_enum_v&lt;TorrentFileGuard::AutoDeleteMode&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;TrayIconStyleNS::TrayIconStyle&gt;(TrayIconStyleNS::TrayIconStyle const&amp;) requires is_enum_v&lt;TrayIconStyleNS::TrayIconStyle&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L104">QString Utils::String::fromEnum&lt;WindowStateNS::WindowState&gt;(WindowStateNS::WindowState const&amp;) requires is_enum_v&lt;WindowStateNS::WindowState&gt; (src/base/utils/string.h:104)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L75">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt; (src/base/utils/string.h:75)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="36">called 36 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">66.7%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L84">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;::{lambda(long long, QString const&amp;)#1}::operator()(long long, QString const&amp;) const (src/base/utils/string.h:84)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="141">called 141 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L75">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt; (src/base/utils/string.h:75)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L84">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;::{lambda(long long, Tag const&amp;)#1}::operator()(long long, Tag const&amp;) const (src/base/utils/string.h:84)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L75">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt; (src/base/utils/string.h:75)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="3">called 3 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">70.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L84">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;::{lambda(long long, (anonymous namespace)::MyString const&amp;)#1}::operator()(long long, (anonymous namespace)::MyString const&amp;) const (src/base/utils/string.h:84)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="9">called 9 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L75">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt; (src/base/utils/string.h:75)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="9">called 9 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">72.5%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L84">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;::{lambda(long long, QString const&amp;)#1}::operator()(long long, QString const&amp;) const (src/base/utils/string.h:84)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="9">called 9 times</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L50">QString Utils::String::unquote&lt;QString&gt;(QString const&amp;, QString const&amp;) (src/base/utils/string.h:50)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L50">QStringView Utils::String::unquote&lt;QStringView&gt;(QStringView const&amp;, QString const&amp;) (src/base/utils/string.h:50)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">Scheduler::Days Utils::String::toEnum&lt;Scheduler::Days&gt;(QString const&amp;, Scheduler::Days const&amp;) requires is_enum_v&lt;Scheduler::Days&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">SearchJobWidget::NameFilteringMode Utils::String::toEnum&lt;SearchJobWidget::NameFilteringMode&gt;(QString const&amp;, SearchJobWidget::NameFilteringMode const&amp;) requires is_enum_v&lt;SearchJobWidget::NameFilteringMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">TorrentFileGuard::AutoDeleteMode Utils::String::toEnum&lt;TorrentFileGuard::AutoDeleteMode&gt;(QString const&amp;, TorrentFileGuard::AutoDeleteMode const&amp;) requires is_enum_v&lt;TorrentFileGuard::AutoDeleteMode&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">TrayIconStyleNS::TrayIconStyle Utils::String::toEnum&lt;TrayIconStyleNS::TrayIconStyle&gt;(QString const&amp;, TrayIconStyleNS::TrayIconStyle const&amp;) requires is_enum_v&lt;TrayIconStyleNS::TrayIconStyle&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#L115">WindowStateNS::WindowState Utils::String::toEnum&lt;WindowStateNS::WindowState&gt;(QString const&amp;, WindowStateNS::WindowState const&amp;) requires is_enum_v&lt;WindowStateNS::WindowState&gt; (src/base/utils/string.h:115)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="0">not called</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">0.0%</div>
+  </div>
+</div>  </details>
+</div>
+
+        </nav>
+        <main>
+<div class="Box m-3">
+  <div class="Box-header d-flex flex-space-between sticky">
+    string.h
+    <div class="toggle-buttons">
+      <button type="button" class="button_toggle_coveredLine show_coveredLine" value="coveredLine" title="Toggle covered lines">41 covered</button>
+      <button type="button" class="button_toggle_uncoveredLine show_uncoveredLine" value="uncoveredLine" title="Toggle uncovered lines">15 uncovered</button>
+      <button type="button" class="button_toggle_partialCoveredLine show_partialCoveredLine" value="partialCoveredLine" title="Toggle partial covered lines">7 partial covered</button>
+    </div>
+    <div class="nav">
+      <a class="nav prev" href="index.string.cpp.329b8fe4b6f5314767534e4e90a469ab.html"></a>
+      <a class="nav index" href="index.html"></a>
+      <a class="nav next" href="index.thread.cpp.40b172e85cc7f5cdb24f891ea5b4aef0.html"></a>
+    </div>
+  </div>
+  <div class="source-table-container">
+    <table class="text-mono text-small" style="width:100%;">
+      <tr>
+        <th class="p-2">Line</th>
+        <th class="p-2">Branch</th>
+        <th class="p-2">Exec</th>
+        <th class="p-2 text-left" style="width: 100%;">Source</th>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L1" href="#L1">1</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm">/*</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L2" href="#L2">2</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Bittorrent Client using Qt and libtorrent.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L3" href="#L3">3</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2023  Mike Tzou (Chocobo1)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L4" href="#L4">4</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2015  Vladimir Golovnev &lt;glassez@yandex.ru&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L5" href="#L5">5</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2006  Christophe Dumez &lt;chris@qbittorrent.org&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L6" href="#L6">6</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L7" href="#L7">7</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is free software; you can redistribute it and/or</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L8" href="#L8">8</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify it under the terms of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L9" href="#L9">9</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * as published by the Free Software Foundation; either version 2</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L10" href="#L10">10</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * of the License, or (at your option) any later version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L11" href="#L11">11</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L12" href="#L12">12</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is distributed in the hope that it will be useful,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L13" href="#L13">13</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but WITHOUT ANY WARRANTY; without even the implied warranty of</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L14" href="#L14">14</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L15" href="#L15">15</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * GNU General Public License for more details.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L16" href="#L16">16</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L17" href="#L17">17</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * You should have received a copy of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L18" href="#L18">18</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * along with this program; if not, write to the Free Software</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L19" href="#L19">19</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L20" href="#L20">20</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L21" href="#L21">21</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * In addition, as a special exception, the copyright holders give permission to</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L22" href="#L22">22</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * link this program with the OpenSSL project&#39;s &quot;OpenSSL&quot; library (or with</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L23" href="#L23">23</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modified versions of it that use the same license as the &quot;OpenSSL&quot; library),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L24" href="#L24">24</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * and distribute the linked executables. You must obey the GNU General Public</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L25" href="#L25">25</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * License in all respects for all of the code used other than &quot;OpenSSL&quot;.  If you</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L26" href="#L26">26</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify file(s), you may extend this exception to your version of the file(s),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L27" href="#L27">27</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but you are not obligated to do so. If you do not wish to do so, delete this</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L28" href="#L28">28</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * exception statement from your version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L29" href="#L29">29</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> */</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L30" href="#L30">30</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L31" href="#L31">31</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#pragma once</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L32" href="#L32">32</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L33" href="#L33">33</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;numeric&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L34" href="#L34">34</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;optional&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L35" href="#L35">35</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L36" href="#L36">36</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L37" href="#L37">37</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QChar&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L38" href="#L38">38</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QMetaEnum&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L39" href="#L39">39</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QString&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L40" href="#L40">40</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QtContainerFwd&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L41" href="#L41">41</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L42" href="#L42">42</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;base/concepts/explicitlyconvertibleto.h&quot;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L43" href="#L43">43</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;base/global.h&quot;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L44" href="#L44">44</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L45" href="#L45">45</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">namespace</span><span class="w"> </span><span class="n">Utils</span><span class="o">::</span><span class="n">String</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L46" href="#L46">46</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L47" href="#L47">47</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="nf">wildcardToRegexPattern</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pattern</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L48" href="#L48">48</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L49" href="#L49">49</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L50" href="#L50">50</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">unquote</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">quotes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">&quot;</span><span class="se">\&quot;</span><span class="s">&quot;</span><span class="n">_s</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L51" href="#L51">51</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L52" href="#L52">52</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/4</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QStringView Utils::String::unquote&lt;QStringView&gt;(QStringView const&amp;, QString const&amp;):</div>
+              <div class="color-fg-danger">&cross; Branch  3 &rightarrow; 4 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  3 &rightarrow; 5 not taken.</div>
+              <div class="style-function-name">QString Utils::String::unquote&lt;QString&gt;(QString const&amp;, QString const&amp;):</div>
+              <div class="color-fg-danger">&cross; Branch  3 &rightarrow; 4 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  3 &rightarrow; 6 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">str</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L53" href="#L53">53</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">str</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L54" href="#L54">54</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L55" href="#L55">55</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/12</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QStringView Utils::String::unquote&lt;QStringView&gt;(QStringView const&amp;, QString const&amp;):</div>
+              <div class="color-fg-danger">&cross; Branch  5 &rightarrow; 6 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  5 &rightarrow; 8 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 9 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 11 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  19 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  19 &rightarrow; 20 not taken.</div>
+              <div class="style-function-name">QString Utils::String::unquote&lt;QString&gt;(QString const&amp;, QString const&amp;):</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 9 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  24 &rightarrow; 13 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  24 &rightarrow; 25 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QChar</span><span class="w"> </span><span class="n">quote</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">quotes</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L56" href="#L56">56</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L57" href="#L57">57</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/4</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 15 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 19 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 17 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 19 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">str</span><span class="p">.</span><span class="n">startsWith</span><span class="p">(</span><span class="n">quote</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">str</span><span class="p">.</span><span class="n">endsWith</span><span class="p">(</span><span class="n">quote</span><span class="p">))</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L58" href="#L58">58</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/2</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 20 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 22 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">str</span><span class="p">.</span><span class="n">sliced</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">str</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L59" href="#L59">59</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L60" href="#L60">60</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L61" href="#L61">61</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">str</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L62" href="#L62">62</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L63" href="#L63">63</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L64" href="#L64">64</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parseBool</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">string</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L65" href="#L65">65</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parseInt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">string</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L66" href="#L66">66</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parseDouble</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">string</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L67" href="#L67">67</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L68" href="#L68">68</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QStringList</span><span class="w"> </span><span class="nf">splitCommand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L69" href="#L69">69</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L70" href="#L70">70</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="nf">fromDouble</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">precision</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L71" href="#L71">71</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="nf">fromLatin1</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">string</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L72" href="#L72">72</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="nf">fromLocal8Bit</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">string</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L73" href="#L73">73</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L74" href="#L74">74</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">Container</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L75" href="#L75">75</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">48</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">joinIntoString</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Container</span><span class="w"> </span><span class="o">&amp;</span><span class="n">container</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">separator</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L76" href="#L76">76</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">requires</span><span class="w"> </span><span class="n">ExplicitlyConvertibleTo</span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">Container</span><span class="o">::</span><span class="n">value_type</span><span class="p">,</span><span class="w"> </span><span class="n">QString</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L77" href="#L77">77</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L78" href="#L78">78</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>4/8</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 4 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 4 taken 36 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 3 taken 6 times.</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 5 taken 3 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 3 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 5 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">48</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">container</span><span class="p">.</span><span class="n">cbegin</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L79" href="#L79">79</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>7/12</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 4 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 4 taken 36 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  5 &rightarrow; 6 taken 6 times.</div>
+              <div class="color-taken-branch">&check; Branch  5 &rightarrow; 8 taken 3 times.</div>
+              <div class="color-taken-branch">&check; Branch  8 &rightarrow; 9 taken 3 times.</div>
+              <div class="color-taken-branch">&check; Branch  8 &rightarrow; 10 taken 6 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  5 &rightarrow; 6 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  5 &rightarrow; 8 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 9 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  8 &rightarrow; 10 taken 3 times.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">57</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">container</span><span class="p">.</span><span class="n">cend</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L80" href="#L80">80</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>1/4</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 4 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  2 &rightarrow; 3 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  2 &rightarrow; 4 taken 36 times.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">iter</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">end</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L81" href="#L81">81</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">3</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">{};</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L82" href="#L82">82</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L83" href="#L83">83</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">totalLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">accumulate</span><span class="p">(</span><span class="n">iter</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">separator</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">container</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L84" href="#L84">84</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">159</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">            </span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">typename</span><span class="w"> </span><span class="n">Container</span><span class="o">::</span><span class="n">value_type</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L85" href="#L85">85</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L86" href="#L86">86</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">159</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="n">value</span><span class="p">).</span><span class="n">size</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L87" href="#L87">87</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">});</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L88" href="#L88">88</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L89" href="#L89">89</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">        </span><span class="n">QString</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L90" href="#L90">90</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>3/8</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 30 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  6 &rightarrow; 7 taken 36 times.</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 30 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  14 &rightarrow; 17 taken 6 times.</div>
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 40 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  14 &rightarrow; 17 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 40 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="n">ret</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">totalLength</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L91" href="#L91">91</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>3/8</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 9 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 22 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  8 &rightarrow; 9 taken 36 times.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 22 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  18 &rightarrow; 19 taken 6 times.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 32 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  18 &rightarrow; 19 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 32 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">90</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="n">ret</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">QString</span><span class="p">(</span><span class="o">*</span><span class="n">iter</span><span class="p">));</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L92" href="#L92">92</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">        </span><span class="o">++</span><span class="n">iter</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L93" href="#L93">93</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L94" href="#L94">94</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>6/8</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 11 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 19 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  18 &rightarrow; 11 taken 105 times.</div>
+              <div class="color-taken-branch">&check; Branch  18 &rightarrow; 19 taken 36 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  26 &rightarrow; 27 taken 3 times.</div>
+              <div class="color-taken-branch">&check; Branch  26 &rightarrow; 29 taken 6 times.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  26 &rightarrow; 27 taken 6 times.</div>
+              <div class="color-taken-branch">&check; Branch  26 &rightarrow; 29 taken 3 times.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">159</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">iter</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">end</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L95" href="#L95">95</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L96" href="#L96">96</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>6/16</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;Tag, TagLessThan&gt; &gt;(OrderedSet&lt;Tag, TagLessThan&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;Tag, TagLessThan&gt;::value_type, QString&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 13 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 26 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  13 &rightarrow; 14 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  13 &rightarrow; 24 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; &gt;(OrderedSet&lt;QString, std::less&lt;QString&gt; &gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;OrderedSet&lt;QString, std::less&lt;QString&gt; &gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  12 &rightarrow; 13 taken 105 times.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 26 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  13 &rightarrow; 14 taken 105 times.</div>
+              <div class="color-fg-danger">&cross; Branch  13 &rightarrow; 24 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;QString&gt; &gt;(QList&lt;QString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;QString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  21 &rightarrow; 22 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  21 &rightarrow; 34 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  28 &rightarrow; 21 taken 3 times.</div>
+              <div class="color-fg-danger">&cross; Branch  28 &rightarrow; 36 not taken.</div>
+              <div class="style-function-name">QString Utils::String::joinIntoString&lt;QList&lt;(anonymous namespace)::MyString&gt; &gt;(QList&lt;(anonymous namespace)::MyString&gt; const&amp;, QString const&amp;) requires ExplicitlyConvertibleTo&lt;QList&lt;(anonymous namespace)::MyString&gt;::value_type, QString&gt;:</div>
+              <div class="color-taken-branch">&check; Branch  21 &rightarrow; 22 taken 6 times.</div>
+              <div class="color-fg-danger">&cross; Branch  21 &rightarrow; 34 not taken.</div>
+              <div class="color-taken-branch">&check; Branch  28 &rightarrow; 21 taken 6 times.</div>
+              <div class="color-fg-danger">&cross; Branch  28 &rightarrow; 36 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine pr-2 pl-2 color-fg-muted text-right">228</td>
+        <td class="src partialCoveredLine show_partialCoveredLine"><span class="w">            </span><span class="n">ret</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">separator</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="o">*</span><span class="n">iter</span><span class="p">));</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L97" href="#L97">97</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">114</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">            </span><span class="o">++</span><span class="n">iter</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L98" href="#L98">98</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L99" href="#L99">99</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L100" href="#L100">100</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L101" href="#L101">101</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount coveredLine show_coveredLine pr-2 pl-2 color-fg-muted text-right">45</td>
+        <td class="src coveredLine show_coveredLine"><span class="w">    </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L102" href="#L102">102</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L103" href="#L103">103</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L104" href="#L104">104</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">fromEnum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L105" href="#L105">105</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">requires</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_enum_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L106" href="#L106">106</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L107" href="#L107">107</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">typename</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">underlying_type_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L108" href="#L108">108</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">                      </span><span class="s">&quot;Enumeration underlying type has to be int.&quot;</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L109" href="#L109">109</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L110" href="#L110">110</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">metaEnum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QMetaEnum</span><span class="o">::</span><span class="n">fromType</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L111" href="#L111">111</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/50</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;(BitTorrent::ShareLimitsNS::ShareLimitsMode const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;(BitTorrent::ShareLimitsNS::ShareLimitAction const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;(BitTorrent::SessionSettingsEnums::BTProtocol const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;(BitTorrent::SessionSettingsEnums::DiskIOType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;(BitTorrent::SessionSettingsEnums::DiskIOReadMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;(BitTorrent::SessionSettingsEnums::DiskIOWriteMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;(BitTorrent::SessionSettingsEnums::ChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;(BitTorrent::SessionSettingsEnums::MixedModeAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;(BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;(BitTorrent::SessionSettingsEnums::ResumeDataStorageType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;(BitTorrent::TorrentContentLayoutNS::TorrentContentLayout const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;(BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode const&amp;) requires is_enum_v&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;(BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;BitTorrent::Torrent::StopCondition&gt;(BitTorrent::Torrent::StopCondition const&amp;) requires is_enum_v&lt;BitTorrent::Torrent::StopCondition&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;ColorSchemeNS::ColorScheme&gt;(ColorSchemeNS::ColorScheme const&amp;) requires is_enum_v&lt;ColorSchemeNS::ColorScheme&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;WindowStateNS::WindowState&gt;(WindowStateNS::WindowState const&amp;) requires is_enum_v&lt;WindowStateNS::WindowState&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;SearchJobWidget::NameFilteringMode&gt;(SearchJobWidget::NameFilteringMode const&amp;) requires is_enum_v&lt;SearchJobWidget::NameFilteringMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;TrayIconStyleNS::TrayIconStyle&gt;(TrayIconStyleNS::TrayIconStyle const&amp;) requires is_enum_v&lt;TrayIconStyleNS::TrayIconStyle&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;TorrentFileGuard::AutoDeleteMode&gt;(TorrentFileGuard::AutoDeleteMode const&amp;) requires is_enum_v&lt;TorrentFileGuard::AutoDeleteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;FilterPatternFormatNS::FilterPatternFormat&gt;(FilterPatternFormatNS::FilterPatternFormat const&amp;) requires is_enum_v&lt;FilterPatternFormatNS::FilterPatternFormat&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;ApplicationSettingsEnums::MemoryPriority&gt;(ApplicationSettingsEnums::MemoryPriority const&amp;) requires is_enum_v&lt;ApplicationSettingsEnums::MemoryPriority&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;DNS::Service&gt;(DNS::Service const&amp;) requires is_enum_v&lt;DNS::Service&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;Net::ProxyTypeNS::ProxyType&gt;(Net::ProxyTypeNS::ProxyType const&amp;) requires is_enum_v&lt;Net::ProxyTypeNS::ProxyType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;(Net::SMTPEncryptionNS::SMTPEncryptionType const&amp;) requires is_enum_v&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+              <div class="style-function-name">QString Utils::String::fromEnum&lt;Scheduler::Days&gt;(Scheduler::Days const&amp;) requires is_enum_v&lt;Scheduler::Days&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 8 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">QString</span><span class="o">::</span><span class="n">fromLatin1</span><span class="p">(</span><span class="n">metaEnum</span><span class="p">.</span><span class="n">valueToKey</span><span class="p">(</span><span class="n">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">value</span><span class="p">)));</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L112" href="#L112">112</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L113" href="#L113">113</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L114" href="#L114">114</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L115" href="#L115">115</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">toEnum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">serializedValue</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">defaultValue</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L116" href="#L116">116</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">requires</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_enum_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L117" href="#L117">117</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L118" href="#L118">118</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">typename</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">underlying_type_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L119" href="#L119">119</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">                      </span><span class="s">&quot;Enumeration underlying type has to be int.&quot;</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L120" href="#L120">120</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L121" href="#L121">121</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">metaEnum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QMetaEnum</span><span class="o">::</span><span class="n">fromType</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L122" href="#L122">122</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L123" href="#L123">123</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/100</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">BitTorrent::ShareLimitsNS::ShareLimitsMode Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitsMode const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::ShareLimitsNS::ShareLimitAction Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitAction const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::BTProtocol Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::BTProtocol const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOReadMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOReadMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOWriteMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOWriteMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::ChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::MixedModeAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::MixedModeAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::ResumeDataStorageType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ResumeDataStorageType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentContentLayoutNS::TorrentContentLayout Utils::String::toEnum&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;(QString const&amp;, BitTorrent::TorrentContentLayoutNS::TorrentContentLayout const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode Utils::String::toEnum&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;(QString const&amp;, BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode const&amp;) requires is_enum_v&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption Utils::String::toEnum&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;(QString const&amp;, BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">BitTorrent::Torrent::StopCondition Utils::String::toEnum&lt;BitTorrent::Torrent::StopCondition&gt;(QString const&amp;, BitTorrent::Torrent::StopCondition const&amp;) requires is_enum_v&lt;BitTorrent::Torrent::StopCondition&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">ColorSchemeNS::ColorScheme Utils::String::toEnum&lt;ColorSchemeNS::ColorScheme&gt;(QString const&amp;, ColorSchemeNS::ColorScheme const&amp;) requires is_enum_v&lt;ColorSchemeNS::ColorScheme&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">WindowStateNS::WindowState Utils::String::toEnum&lt;WindowStateNS::WindowState&gt;(QString const&amp;, WindowStateNS::WindowState const&amp;) requires is_enum_v&lt;WindowStateNS::WindowState&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">SearchJobWidget::NameFilteringMode Utils::String::toEnum&lt;SearchJobWidget::NameFilteringMode&gt;(QString const&amp;, SearchJobWidget::NameFilteringMode const&amp;) requires is_enum_v&lt;SearchJobWidget::NameFilteringMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">TrayIconStyleNS::TrayIconStyle Utils::String::toEnum&lt;TrayIconStyleNS::TrayIconStyle&gt;(QString const&amp;, TrayIconStyleNS::TrayIconStyle const&amp;) requires is_enum_v&lt;TrayIconStyleNS::TrayIconStyle&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">TorrentFileGuard::AutoDeleteMode Utils::String::toEnum&lt;TorrentFileGuard::AutoDeleteMode&gt;(QString const&amp;, TorrentFileGuard::AutoDeleteMode const&amp;) requires is_enum_v&lt;TorrentFileGuard::AutoDeleteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">FilterPatternFormatNS::FilterPatternFormat Utils::String::toEnum&lt;FilterPatternFormatNS::FilterPatternFormat&gt;(QString const&amp;, FilterPatternFormatNS::FilterPatternFormat const&amp;) requires is_enum_v&lt;FilterPatternFormatNS::FilterPatternFormat&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">ApplicationSettingsEnums::MemoryPriority Utils::String::toEnum&lt;ApplicationSettingsEnums::MemoryPriority&gt;(QString const&amp;, ApplicationSettingsEnums::MemoryPriority const&amp;) requires is_enum_v&lt;ApplicationSettingsEnums::MemoryPriority&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">DNS::Service Utils::String::toEnum&lt;DNS::Service&gt;(QString const&amp;, DNS::Service const&amp;) requires is_enum_v&lt;DNS::Service&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">Net::ProxyTypeNS::ProxyType Utils::String::toEnum&lt;Net::ProxyTypeNS::ProxyType&gt;(QString const&amp;, Net::ProxyTypeNS::ProxyType const&amp;) requires is_enum_v&lt;Net::ProxyTypeNS::ProxyType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">Net::SMTPEncryptionNS::SMTPEncryptionType Utils::String::toEnum&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;(QString const&amp;, Net::SMTPEncryptionNS::SMTPEncryptionType const&amp;) requires is_enum_v&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+              <div class="style-function-name">Scheduler::Days Utils::String::toEnum&lt;Scheduler::Days&gt;(QString const&amp;, Scheduler::Days const&amp;) requires is_enum_v&lt;Scheduler::Days&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 10 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  9 &rightarrow; 14 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">metaEnum</span><span class="p">.</span><span class="n">keyToValue</span><span class="p">(</span><span class="n">serializedValue</span><span class="p">.</span><span class="n">toLatin1</span><span class="p">().</span><span class="n">constData</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ok</span><span class="p">));</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L124" href="#L124">124</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/50</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="style-function-name">BitTorrent::ShareLimitsNS::ShareLimitsMode Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitsMode const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitsMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::ShareLimitsNS::ShareLimitAction Utils::String::toEnum&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;(QString const&amp;, BitTorrent::ShareLimitsNS::ShareLimitAction const&amp;) requires is_enum_v&lt;BitTorrent::ShareLimitsNS::ShareLimitAction&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::BTProtocol Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::BTProtocol const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::BTProtocol&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOReadMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOReadMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOReadMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::DiskIOWriteMode Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::DiskIOWriteMode const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::DiskIOWriteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::ChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::MixedModeAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::MixedModeAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::MixedModeAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::SeedChokingAlgorithm&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::SessionSettingsEnums::ResumeDataStorageType Utils::String::toEnum&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;(QString const&amp;, BitTorrent::SessionSettingsEnums::ResumeDataStorageType const&amp;) requires is_enum_v&lt;BitTorrent::SessionSettingsEnums::ResumeDataStorageType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentContentLayoutNS::TorrentContentLayout Utils::String::toEnum&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;(QString const&amp;, BitTorrent::TorrentContentLayoutNS::TorrentContentLayout const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentLayoutNS::TorrentContentLayout&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode Utils::String::toEnum&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;(QString const&amp;, BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode const&amp;) requires is_enum_v&lt;BitTorrent::TorrentOperatingModeNS::TorrentOperatingMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption Utils::String::toEnum&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;(QString const&amp;, BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption const&amp;) requires is_enum_v&lt;BitTorrent::TorrentContentRemoveOptionNS::TorrentContentRemoveOption&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">BitTorrent::Torrent::StopCondition Utils::String::toEnum&lt;BitTorrent::Torrent::StopCondition&gt;(QString const&amp;, BitTorrent::Torrent::StopCondition const&amp;) requires is_enum_v&lt;BitTorrent::Torrent::StopCondition&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">ColorSchemeNS::ColorScheme Utils::String::toEnum&lt;ColorSchemeNS::ColorScheme&gt;(QString const&amp;, ColorSchemeNS::ColorScheme const&amp;) requires is_enum_v&lt;ColorSchemeNS::ColorScheme&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">WindowStateNS::WindowState Utils::String::toEnum&lt;WindowStateNS::WindowState&gt;(QString const&amp;, WindowStateNS::WindowState const&amp;) requires is_enum_v&lt;WindowStateNS::WindowState&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">SearchJobWidget::NameFilteringMode Utils::String::toEnum&lt;SearchJobWidget::NameFilteringMode&gt;(QString const&amp;, SearchJobWidget::NameFilteringMode const&amp;) requires is_enum_v&lt;SearchJobWidget::NameFilteringMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">TrayIconStyleNS::TrayIconStyle Utils::String::toEnum&lt;TrayIconStyleNS::TrayIconStyle&gt;(QString const&amp;, TrayIconStyleNS::TrayIconStyle const&amp;) requires is_enum_v&lt;TrayIconStyleNS::TrayIconStyle&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">TorrentFileGuard::AutoDeleteMode Utils::String::toEnum&lt;TorrentFileGuard::AutoDeleteMode&gt;(QString const&amp;, TorrentFileGuard::AutoDeleteMode const&amp;) requires is_enum_v&lt;TorrentFileGuard::AutoDeleteMode&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">FilterPatternFormatNS::FilterPatternFormat Utils::String::toEnum&lt;FilterPatternFormatNS::FilterPatternFormat&gt;(QString const&amp;, FilterPatternFormatNS::FilterPatternFormat const&amp;) requires is_enum_v&lt;FilterPatternFormatNS::FilterPatternFormat&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">ApplicationSettingsEnums::MemoryPriority Utils::String::toEnum&lt;ApplicationSettingsEnums::MemoryPriority&gt;(QString const&amp;, ApplicationSettingsEnums::MemoryPriority const&amp;) requires is_enum_v&lt;ApplicationSettingsEnums::MemoryPriority&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">DNS::Service Utils::String::toEnum&lt;DNS::Service&gt;(QString const&amp;, DNS::Service const&amp;) requires is_enum_v&lt;DNS::Service&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">Net::ProxyTypeNS::ProxyType Utils::String::toEnum&lt;Net::ProxyTypeNS::ProxyType&gt;(QString const&amp;, Net::ProxyTypeNS::ProxyType const&amp;) requires is_enum_v&lt;Net::ProxyTypeNS::ProxyType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">Net::SMTPEncryptionNS::SMTPEncryptionType Utils::String::toEnum&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;(QString const&amp;, Net::SMTPEncryptionNS::SMTPEncryptionType const&amp;) requires is_enum_v&lt;Net::SMTPEncryptionNS::SMTPEncryptionType&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+              <div class="style-function-name">Scheduler::Days Utils::String::toEnum&lt;Scheduler::Days&gt;(QString const&amp;, Scheduler::Days const&amp;) requires is_enum_v&lt;Scheduler::Days&gt;:</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 13 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">defaultValue</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L125" href="#L125">125</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L126" href="#L126">126</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L127" href="#L127">127</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+        </main>
+        <hr class="block-separator"/>
+        <footer class="text-center">
+          Created using <a href="http://gcovr.com/en/8.9">GCOVR (Version 8.9)</a>
+          at 2026-12-04 17:26:15+00:00
+        </footer>
+      </div>
+    </div>
+  </body>
+
+</html>
