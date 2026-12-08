@@ -1,0 +1,10 @@
+classe,categoria,metodos,metodos_total,atributos,P,Q,LCOM1,LCOM2,LCOM4,maior_componente
+BitTorrent::TorrentDescriptor,Gerenciamento de torrents,13,16,6,48,30,18,80.77%,5,9
+BitTorrent::TorrentInfo,Gerenciamento de torrents,21,21,2,94,116,0,47.62%,1,21
+Preferences,Configuracoes,311,314,0,48205,0,48205,n/d,160,4
+SettingsStorage,Configuracoes,10,13,5,19,26,0,58.00%,1,10
+Application,Configuracoes,53,53,27,1313,65,1248,95.04%,2,52
+TransferListModel,Interface,17,17,15,117,19,98,87.06%,3,15
+MainWindow,Interface,97,97,42,4220,436,3784,96.71%,22,75
+TorrentsController,Comunicacao/integracao,67,67,4,2179,32,2147,92.91%,59,9
+Net::DownloadManager,Comunicacao/integracao,10,14,6,30,15,15,75.00%,2,5

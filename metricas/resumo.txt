@@ -1,0 +1,9 @@
+BitTorrent::TorrentDescriptor: LCOM1=18 (P=48, Q=30, m=13, a=6, LCOM2=80.77%, LCOM4=5); CBO=4 projeto + 8 externas; metodos com corpo=16; nao analisados=2
+BitTorrent::TorrentInfo: LCOM1=0 (P=94, Q=116, m=21, a=2, LCOM2=47.62%, LCOM4=1); CBO=5 projeto + 6 externas; metodos com corpo=21; nao analisados=4
+Preferences: LCOM1=48205 (P=48205, Q=0, m=311, a=0, LCOM2=n/d, LCOM4=160); CBO=7 projeto + 13 externas; metodos com corpo=314; nao analisados=2
+SettingsStorage: LCOM1=0 (P=19, Q=26, m=10, a=5, LCOM2=58.00%, LCOM4=1); CBO=3 projeto + 10 externas; metodos com corpo=13; nao analisados=2
+Application: LCOM1=1248 (P=1313, Q=65, m=53, a=27, LCOM2=95.04%, LCOM4=2); CBO=34 projeto + 20 externas; metodos com corpo=53; nao analisados=2
+TransferListModel: LCOM1=98 (P=117, Q=19, m=17, a=15, LCOM2=87.06%, LCOM4=3); CBO=6 projeto + 12 externas; metodos com corpo=17; nao analisados=1
+MainWindow: LCOM1=3784 (P=4220, Q=436, m=97, a=42, LCOM2=96.71%, LCOM4=22); CBO=35 projeto + 34 externas; metodos com corpo=97; nao analisados=2
+TorrentsController: LCOM1=2147 (P=2179, Q=32, m=67, a=4, LCOM2=92.91%, LCOM4=59); CBO=28 projeto + 14 externas; metodos com corpo=67; nao analisados=1
+Net::DownloadManager: LCOM1=15 (P=30, Q=15, m=10, a=6, LCOM2=75.00%, LCOM4=2); CBO=6 projeto + 17 externas; metodos com corpo=14; nao analisados=1

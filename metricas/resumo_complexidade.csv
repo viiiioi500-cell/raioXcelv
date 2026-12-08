@@ -1,0 +1,10 @@
+classe,metodos,total_V,media_V,max_V,metodo_max,total_lizard
+BitTorrent::TorrentDescriptor,16,24,1.50,3,trackers,26
+BitTorrent::TorrentInfo,21,54,2.57,6,matchesInfoHash,70
+Preferences,314,477,1.52,3,getWebUIAuthSubnetWhitelist,485
+SettingsStorage,13,38,2.92,7,writeNativeSettings,39
+Application,53,171,3.23,26,runExternalProgram,192
+TransferListModel,17,265,15.59,66,headerData,281
+MainWindow,97,226,2.33,9,closeEvent,266
+TorrentsController,67,286,4.27,28,addAction,303
+Net::DownloadManager,14,31,2.21,11,applyProxySettings,39
