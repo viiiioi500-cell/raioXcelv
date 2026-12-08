@@ -1,0 +1,27 @@
+{
+	"BUILD_DIR" : "Q:/build-cov/src/app/qbt_app_autogen",
+	"CMAKE_BINARY_DIR" : "Q:/build-cov",
+	"CMAKE_CURRENT_BINARY_DIR" : "Q:/build-cov/src/app",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app",
+	"CMAKE_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "Q:/build-cov/src/app/qbt_app_autogen/include",
+	"INPUTS" : 
+	[
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/gui/gpl.html",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/gui/translators.html",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/gui/thanks.html"
+	],
+	"LOCK_FILE" : "Q:/build-cov/src/app/CMakeFiles/qbt_app_autogen.dir/AutoRcc_about_TUYZJ7PCOQ_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--compress-algo", "best", "--threshold", "5", "-name", "about" ],
+	"OUTPUT_CHECKSUM" : "TUYZJ7PCOQ",
+	"OUTPUT_NAME" : "qrc_about.cpp",
+	"RCC_EXECUTABLE" : "C:/msys64/ucrt64/share/qt6/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "Q:/build-cov/src/app/CMakeFiles/qbt_app_autogen.dir/AutoRcc_about_TUYZJ7PCOQ_Used.txt",
+	"SOURCE" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/gui/about.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}
