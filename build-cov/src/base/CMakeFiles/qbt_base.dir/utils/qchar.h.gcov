@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qchar.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 The Qt Company Ltd.
         -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
         -:    3:// Qt-Security score:critical reason:data-parser
@@ -133,9 +133,7 @@
         -:  129:#endif
         -:  130:#endif // QT_CORE_REMOVED_SINCE(6, 9)
         -:  131:    template <typename Char, if_implicit_conversion_char<Char> = true>
-    #####:  132:    constexpr Q_IMPLICIT QChar(const Char ch) noexcept : ucs(char16_t(ch)) {}
-call    0 never executed
-call    1 never executed
+       14:  132:    constexpr Q_IMPLICIT QChar(const Char ch) noexcept : ucs(char16_t(ch)) {}
         -:  133:    template <typename Char, if_explicit_conversion_char<Char> = true>
         -:  134:    constexpr explicit QChar(const Char ch) noexcept
         -:  135:        : ucs((Q_ASSERT(char32_t(ch) <= 0xffff), char16_t(ch))) {}
@@ -561,9 +559,7 @@ call    1 never executed
         -:  555:    constexpr bool isLetter() const noexcept { return QChar::isLetter(char32_t(ucs)); }
         -:  556:    constexpr bool isNumber() const noexcept { return QChar::isNumber(char32_t(ucs)); }
         -:  557:    constexpr bool isLetterOrNumber() const noexcept { return QChar::isLetterOrNumber(char32_t(ucs)); }
-    #####:  558:    constexpr bool isDigit() const noexcept { return QChar::isDigit(char32_t(ucs)); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  558:    constexpr bool isDigit() const noexcept { return QChar::isDigit(char32_t(ucs)); }
         -:  559:    constexpr bool isLower() const noexcept { return QChar::isLower(char32_t(ucs)); }
         -:  560:    constexpr bool isUpper() const noexcept { return QChar::isUpper(char32_t(ucs)); }
         -:  561:    constexpr bool isTitleCase() const noexcept { return QChar::isTitleCase(char32_t(ucs)); }
@@ -663,15 +659,8 @@ branch  1 never executed
         -:  655:                || (ucs4 >= '0' && ucs4 <= '9')
         -:  656:                || (ucs4 > 127 && QChar::isLetterOrNumber_helper(ucs4));
         -:  657:    }
-function _ZN5QChar7isDigitEDi called 0 returned 0% blocks executed 0%
-    #####:  658:    Q_DECL_CONST_FUNCTION static constexpr inline bool isDigit(char32_t ucs4) noexcept
-    #####:  659:    { return (ucs4 <= '9' && ucs4 >= '0') || (ucs4 > 127 && QChar::category(ucs4) == Number_DecimalDigit); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed
+        -:  658:    Q_DECL_CONST_FUNCTION static constexpr inline bool isDigit(char32_t ucs4) noexcept
+        -:  659:    { return (ucs4 <= '9' && ucs4 >= '0') || (ucs4 > 127 && QChar::category(ucs4) == Number_DecimalDigit); }
         -:  660:    Q_DECL_CONST_FUNCTION static constexpr inline bool isLower(char32_t ucs4) noexcept
         -:  661:    { return (ucs4 <= 'z' && ucs4 >= 'a') || (ucs4 > 127 && QChar::category(ucs4) == Letter_Lowercase); }
         -:  662:    Q_DECL_CONST_FUNCTION static constexpr inline bool isUpper(char32_t ucs4) noexcept
@@ -684,9 +673,7 @@ branch  5 never executed
         -:  669:    friend constexpr Qt::strong_ordering
         -:  670:    compareThreeWay(const QChar &lhs, const QChar &rhs) noexcept
         -:  671:    { return Qt::compareThreeWay(lhs.ucs, rhs.ucs); }
-    #####:  672:    Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QChar)
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  672:    Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QChar)
         -:  673:
         -:  674:    friend constexpr bool comparesEqual(const QChar &lhs, std::nullptr_t) noexcept
         -:  675:    { return lhs.isNull(); }

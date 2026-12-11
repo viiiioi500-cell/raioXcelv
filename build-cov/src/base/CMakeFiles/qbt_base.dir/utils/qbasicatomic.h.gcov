@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qbasicatomic.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2011 Thiago Macieira <thiago@kde.org>
         -:    2:// Copyright (C) 2018 Intel Corporation.
         -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
@@ -49,9 +49,17 @@
         -:   45:
         -:   46:    // Everything below is either implemented in ../arch/qatomic_XXX.h or (as
         -:   47:    // fallback) in qgenericatomic.h
-    #####:   48:    T loadRelaxed() const noexcept { return Ops::loadRelaxed(_q_value); }
+      14*:   48:    T loadRelaxed() const noexcept { return Ops::loadRelaxed(_q_value); }
 branch  0 never executed (fallthrough)
 branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 taken 0 (fallthrough)
+branch  5 taken 14
+branch  6 never executed (fallthrough)
+branch  7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed
         -:   49:    void storeRelaxed(T newValue) noexcept { Ops::storeRelaxed(_q_value, newValue); }
         -:   50:
         -:   51:    T loadAcquire() const noexcept { return Ops::loadAcquire(_q_value); }
@@ -62,15 +70,12 @@ branch  1 never executed
         -:   56:    static constexpr bool isReferenceCountingNative() noexcept { return Ops::isReferenceCountingNative(); }
         -:   57:    static constexpr bool isReferenceCountingWaitFree() noexcept { return Ops::isReferenceCountingWaitFree(); }
         -:   58:
-        -:   59:    bool ref() noexcept { return Ops::ref(_q_value); }
+function _ZN19QBasicAtomicIntegerIiE3refEv called 0 returned 0% blocks executed 0%
+    #####:   59:    bool ref() noexcept { return Ops::ref(_q_value); }
     #####:   60:    void refRelaxed() noexcept { Ops::fetchAndAddRelaxed(_q_value, 1); }
-      26*:   61:    bool deref() noexcept { return Ops::deref(_q_value); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 taken 0 (fallthrough)
-branch  3 taken 11
-branch  4 taken 0 (fallthrough)
-branch  5 taken 15
+      28*:   61:    bool deref() noexcept { return Ops::deref(_q_value); }
+branch  0 taken 0 (fallthrough)
+branch  1 taken 28
         -:   62:
         -:   63:    static constexpr bool isTestAndSetNative() noexcept { return Ops::isTestAndSetNative(); }
         -:   64:    static constexpr bool isTestAndSetWaitFree() noexcept { return Ops::isTestAndSetWaitFree(); }

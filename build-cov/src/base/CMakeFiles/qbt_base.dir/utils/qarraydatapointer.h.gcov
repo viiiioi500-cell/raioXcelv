@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qarraydatapointer.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 The Qt Company Ltd.
         -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
         -:    3:// Qt-Security score:significant reason:default
@@ -36,25 +36,145 @@
         -:   32:    constexpr QArrayDataPointer() = default;
         -:   33:
         -:   34:    Q_NODISCARD_CTOR
-    #####:   35:    QArrayDataPointer(const QArrayDataPointer &other) noexcept
-    #####:   36:        : QArrayDataPointer(other.d, other.ptr, other.size)
+       3*:   35:    QArrayDataPointer(const QArrayDataPointer &other) noexcept
+       3*:   36:        : QArrayDataPointer(other.d, other.ptr, other.size)
         -:   37:    {
-    #####:   38:        ref();
+       3*:   38:        ref();
         -:   39:    }
         -:   40:
         -:   41:    Q_NODISCARD_CTOR
-    #####:   42:    constexpr QArrayDataPointer(Data *header, T *adata, qsizetype n = 0) noexcept
+      18*:   42:    constexpr QArrayDataPointer(Data *header, T *adata, qsizetype n = 0) noexcept
         -:   43:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
         -:   44:        : ptr(adata), size(n), d(header)
         -:   45:#else
-    #####:   46:        : d(header), ptr(adata), size(n)
+      18*:   46:        : d(header), ptr(adata), size(n)
 call    0 never executed
 call    1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed (throw)
+call    2 never executed
+call    3 never executed
 call    4 never executed
-branch  5 never executed (fallthrough)
-branch  6 never executed (throw)
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 never executed
+call   50 never executed
+call   51 never executed
+call   52 never executed
+call   53 never executed
+call   54 never executed
+call   55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+call   61 never executed
+call   62 never executed
+call   63 never executed
+call   64 never executed
+call   65 never executed
+call   66 never executed
+call   67 never executed
+call   68 never executed
+call   69 never executed
+call   70 never executed
+call   71 never executed
+call   72 never executed
+call   73 never executed
+call   74 never executed
+call   75 never executed
+call   76 never executed
+call   77 never executed
+call   78 returned 1
+call   79 returned 2
+call   80 returned 1
+call   81 never executed
+call   82 never executed
+call   83 never executed
+call   84 never executed
+call   85 never executed
+call   86 never executed
+call   87 never executed
+call   88 never executed
+call   89 never executed
+call   90 never executed
+call   91 never executed
+call   92 never executed
+call   93 never executed
+call   94 never executed
+call   95 never executed
+call   96 never executed
+call   97 never executed
+call   98 never executed
+call   99 never executed
+call   100 never executed
+call   101 never executed
+call   102 never executed
+call   103 never executed
+call   104 never executed
+call   105 never executed
+call   106 never executed
+call   107 never executed
+call   108 never executed
+call   109 never executed
+call   110 never executed
+call   111 never executed
+call   112 never executed
+call   113 never executed
+call   114 never executed
+call   115 never executed
+call   116 never executed
+call   117 never executed
+call   118 never executed
+call   119 never executed
+call   120 never executed
+call   121 never executed
+call   122 never executed
+call   123 returned 14
+call   124 never executed
+branch 125 never executed (fallthrough)
+branch 126 never executed (throw)
         -:   47:#endif
         -:   48:    {
         -:   49:    }
@@ -89,22 +209,116 @@ branch  6 never executed (throw)
         -:   78:    }
         -:   79:
         -:   80:    Q_NODISCARD_CTOR
-    #####:   81:    QArrayDataPointer(QArrayDataPointer &&other) noexcept
-    #####:   82:        : QArrayDataPointer(std::exchange(other.d, nullptr),
-    #####:   83:                            std::exchange(other.ptr, nullptr),
+      15*:   81:    QArrayDataPointer(QArrayDataPointer &&other) noexcept
+      15*:   82:        : QArrayDataPointer(std::exchange(other.d, nullptr),
+      15*:   83:                            std::exchange(other.ptr, nullptr),
 call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+call    1 never executed
+call    2 never executed
 call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
-    #####:   84:                            std::exchange(other.size, 0))
+call    4 never executed
+call    5 never executed
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
+      15*:   84:                            std::exchange(other.size, 0))
 call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+call    1 never executed
+call    2 never executed
 call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
+call    4 never executed
+call    5 never executed
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
         -:   85:    {
         -:   86:    }
         -:   87:
@@ -115,215 +329,141 @@ branch  5 never executed (throw)
         -:   92:        return DataOps(*this);
         -:   93:    }
         -:   94:
-      26*:   95:    DataOps operator->() noexcept
-branch  0 never executed
-branch  1 never executed
-branch  2 never executed
-branch  3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed
-call    6 never executed
-call    7 returned 11
-call    8 returned 15
+       28:   95:    DataOps operator->() noexcept
+call    0 returned 28
         -:   96:    {
-      26*:   97:        return DataOps(*this);
+       28:   97:        return DataOps(*this);
         -:   98:    }
         -:   99:
-      33*:  100:    ~QArrayDataPointer()
+function _ZN17QArrayDataPointerIDsED1Ev called 57 returned 100% blocks executed 100%
+       57:  100:    ~QArrayDataPointer()
         -:  101:    {
-      33*:  102:        if (!deref()) {
-      26*:  103:            (*this)->destroyAll();
-      26*:  104:            Data::deallocate(d);
+       57:  102:        if (!deref()) {
+call    0 returned 57
+branch  1 taken 28 (fallthrough)
+branch  2 taken 29
+       28:  103:            (*this)->destroyAll();
+call    0 returned 28
+       28:  104:            Data::deallocate(d);
+call    0 returned 28
         -:  105:        }
-      33*:  106:    }
-------------------
-_ZN17QArrayDataPointerI15QSslCertificateED1Ev:
-function _ZN17QArrayDataPointerI15QSslCertificateED1Ev called 0 returned 0% blocks executed 0%
-    #####:  100:    ~QArrayDataPointer()
-        -:  101:    {
-    #####:  102:        if (!deref()) {
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed
-    #####:  103:            (*this)->destroyAll();
-call    0 never executed
-    #####:  104:            Data::deallocate(d);
-call    0 never executed
-        -:  105:        }
-    #####:  106:    }
-------------------
-_ZN17QArrayDataPointerI11QStringViewED1Ev:
-function _ZN17QArrayDataPointerI11QStringViewED1Ev called 13 returned 100% blocks executed 100%
-       13:  100:    ~QArrayDataPointer()
-        -:  101:    {
-       13:  102:        if (!deref()) {
-call    0 returned 13
-branch  1 taken 11 (fallthrough)
-branch  2 taken 2
-       11:  103:            (*this)->destroyAll();
-call    0 returned 11
-       11:  104:            Data::deallocate(d);
-call    0 returned 11
-        -:  105:        }
-       13:  106:    }
-------------------
-_ZN17QArrayDataPointerIDsED1Ev:
-function _ZN17QArrayDataPointerIDsED1Ev called 20 returned 100% blocks executed 100%
-       20:  100:    ~QArrayDataPointer()
-        -:  101:    {
-       20:  102:        if (!deref()) {
-call    0 returned 20
-branch  1 taken 15 (fallthrough)
-branch  2 taken 5
-       15:  103:            (*this)->destroyAll();
-call    0 returned 15
-       15:  104:            Data::deallocate(d);
-call    0 returned 15
-        -:  105:        }
-       20:  106:    }
-------------------
+       57:  106:    }
         -:  107:
         -:  108:    constexpr bool isNull() const noexcept
         -:  109:    {
         -:  110:        return !ptr;
         -:  111:    }
         -:  112:
-    #####:  113:    T *data() noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
-branch  3 never executed (fallthrough)
-branch  4 never executed
-branch  5 never executed (fallthrough)
-branch  6 never executed
-call    7 never executed
-branch  8 never executed (fallthrough)
-branch  9 never executed
-call   10 never executed
-branch 11 never executed (fallthrough)
-branch 12 never executed
-call   13 never executed
-branch 14 never executed (fallthrough)
-branch 15 never executed
-call   16 never executed
-branch 17 never executed (fallthrough)
-branch 18 never executed
-call   19 never executed
-branch 20 never executed (fallthrough)
-branch 21 never executed
-branch 22 never executed (fallthrough)
-branch 23 never executed
-call   24 never executed
-branch 25 never executed (fallthrough)
-branch 26 never executed
-branch 27 never executed (fallthrough)
-branch 28 never executed
-call   29 never executed
-branch 30 never executed (fallthrough)
-branch 31 never executed
-call   32 never executed
-branch 33 never executed
-branch 34 never executed (fallthrough)
-call   35 never executed
-branch 36 never executed (fallthrough)
-branch 37 never executed
-call   38 never executed
-branch 39 never executed (fallthrough)
-branch 40 never executed
-call   41 never executed
-     106*:  114:    const T *data() const noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
-branch  0 taken 0 (fallthrough)
-branch  1 taken 41
-call    2 never executed
-branch  3 taken 0 (fallthrough)
-branch  4 taken 41
-call    5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed
-call    8 never executed
-branch  9 never executed (fallthrough)
-branch 10 never executed
-call   11 never executed
-branch 12 taken 0 (fallthrough)
-branch 13 taken 11
-call   14 never executed
-branch 15 taken 11
-branch 16 taken 0 (fallthrough)
-call   17 never executed
-call   18 never executed
-call   19 never executed
-branch 20 never executed (fallthrough)
-branch 21 never executed
-call   22 never executed
-branch 23 taken 0 (fallthrough)
-branch 24 taken 1
-branch 25 never executed (fallthrough)
-branch 26 never executed
-call   27 never executed
-branch 28 taken 0 (fallthrough)
-branch 29 taken 1
-branch 30 never executed (fallthrough)
-branch 31 never executed
-call   32 never executed
-        -:  115:
-    #####:  116:    T *begin() noexcept { return data(); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed
-branch  3 never executed (fallthrough)
-branch  4 never executed (fallthrough)
-branch  5 never executed
-    #####:  117:    T *end() noexcept { return data() + size; }
+      28*:  113:    T *data() noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
 branch  0 never executed (fallthrough)
 branch  1 never executed
 branch  2 never executed (fallthrough)
 branch  3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed
-        -:  118:    const T *begin() const noexcept { return data(); }
-        -:  119:    const T *end() const noexcept { return data() + size; }
-     111*:  120:    const T *constBegin() const noexcept { return data(); }
-branch  0 taken 41 (fallthrough)
-branch  1 taken 1
-branch  2 never executed (fallthrough)
-branch  3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed
-branch  6 taken 0 (fallthrough)
-branch  7 taken 11
-branch  8 taken 1 (fallthrough)
-branch  9 taken 16
+call    4 never executed
+branch  5 taken 14 (fallthrough)
+branch  6 taken 0
+branch  7 taken 0 (fallthrough)
+branch  8 taken 14
+call    9 never executed
 branch 10 never executed (fallthrough)
 branch 11 never executed
 branch 12 never executed (fallthrough)
 branch 13 never executed
-     105*:  121:    const T *constEnd() const noexcept { return data() + size; }
-branch  0 taken 41 (fallthrough)
-branch  1 taken 1
-branch  2 taken 41 (fallthrough)
-branch  3 taken 1
-branch  4 never executed (fallthrough)
-branch  5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed
-branch  8 taken 11 (fallthrough)
-branch  9 taken 0
-branch 10 taken 0 (fallthrough)
-branch 11 taken 11
+call   14 never executed
+branch 15 taken 14 (fallthrough)
+branch 16 taken 0
+branch 17 taken 0 (fallthrough)
+branch 18 taken 14
+call   19 never executed
+      37*:  114:    const T *data() const noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
 branch 12 never executed (fallthrough)
 branch 13 never executed
+call   14 never executed
+branch 15 never executed (fallthrough)
+branch 16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed
+call   19 never executed
+branch 20 taken 8 (fallthrough)
+branch 21 taken 0
+branch 22 taken 0 (fallthrough)
+branch 23 taken 8
+call   24 never executed
+branch 25 taken 8 (fallthrough)
+branch 26 taken 0
+branch 27 taken 0 (fallthrough)
+branch 28 taken 8
+call   29 never executed
+branch 30 taken 8 (fallthrough)
+branch 31 taken 0
+branch 32 taken 0 (fallthrough)
+branch 33 taken 8
+call   34 never executed
+branch 35 taken 7 (fallthrough)
+branch 36 taken 0
+branch 37 taken 0 (fallthrough)
+branch 38 taken 7
+call   39 never executed
+branch 40 never executed (fallthrough)
+branch 41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+call   44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+branch 47 never executed (fallthrough)
+branch 48 never executed
+call   49 never executed
+branch 50 never executed (fallthrough)
+branch 51 never executed
+branch 52 never executed (fallthrough)
+branch 53 never executed
+call   54 never executed
+branch 55 taken 0 (fallthrough)
+branch 56 taken 14
+call   57 never executed
+branch 58 never executed (fallthrough)
+branch 59 never executed
+branch 60 never executed (fallthrough)
+branch 61 never executed
+call   62 never executed
+branch 63 never executed (fallthrough)
+branch 64 never executed
+branch 65 never executed (fallthrough)
+branch 66 never executed
+call   67 never executed
+branch 68 never executed (fallthrough)
+branch 69 never executed
+branch 70 never executed (fallthrough)
+branch 71 never executed
+call   72 never executed
+        -:  115:
+        -:  116:    T *begin() noexcept { return data(); }
+        -:  117:    T *end() noexcept { return data() + size; }
+        -:  118:    const T *begin() const noexcept { return data(); }
+        -:  119:    const T *end() const noexcept { return data() + size; }
+        -:  120:    const T *constBegin() const noexcept { return data(); }
+        -:  121:    const T *constEnd() const noexcept { return data() + size; }
         -:  122:
     #####:  123:    void swap(QArrayDataPointer &other) noexcept
         -:  124:    {
     #####:  125:        qt_ptr_swap(d, other.d);
-branch  0 never executed (fallthrough)
-branch  1 never executed
+call    0 never executed
     #####:  126:        qt_ptr_swap(ptr, other.ptr);
     #####:  127:        std::swap(size, other.size);
-branch  0 never executed (fallthrough)
-branch  1 never executed
+call    0 never executed
         -:  128:    }
         -:  129:
         -:  130:    void clear() noexcept(std::is_nothrow_destructible<T>::value)
@@ -332,16 +472,11 @@ branch  1 never executed
         -:  133:        swap(tmp);
         -:  134:    }
         -:  135:
-function _ZN17QArrayDataPointerI11QStringViewE6detachEPS1_ called 0 returned 0% blocks executed 0%
-    #####:  136:    void detach(QArrayDataPointer *old = nullptr)
+        -:  136:    void detach(QArrayDataPointer *old = nullptr)
         -:  137:    {
-    #####:  138:        if (needsDetach())
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed
-    #####:  139:            reallocateAndGrow(QArrayData::GrowsAtEnd, 0, old);
-call    0 never executed
-    #####:  140:    }
+        -:  138:        if (needsDetach())
+        -:  139:            reallocateAndGrow(QArrayData::GrowsAtEnd, 0, old);
+        -:  140:    }
         -:  141:
         -:  142:    /*! \internal
         -:  143:
@@ -413,76 +548,39 @@ call    0 never executed
         -:  209:        required side. The side is determined from \a pos. Might also shrink
         -:  210:        when n < 0.
         -:  211:    */
-function _ZN17QArrayDataPointerI11QStringViewE17reallocateAndGrowEN10QArrayData14GrowthPositionExPS1_ called 0 returned 0% blocks executed 0%
-    #####:  212:    Q_NEVER_INLINE void reallocateAndGrow(QArrayData::GrowthPosition where, qsizetype n,
+        -:  212:    Q_NEVER_INLINE void reallocateAndGrow(QArrayData::GrowthPosition where, qsizetype n,
         -:  213:                                          QArrayDataPointer *old = nullptr)
         -:  214:    {
         -:  215:        if constexpr (QTypeInfo<T>::isRelocatable && alignof(T) <= alignof(std::max_align_t)) {
-    #####:  216:            if (where == QArrayData::GrowsAtEnd && !old && !needsDetach() && n > 0) {
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
-branch  3 never executed (fallthrough)
-branch  4 never executed
-branch  5 never executed (fallthrough)
-branch  6 never executed
-    #####:  217:                (*this)->reallocate(constAllocatedCapacity() - freeSpaceAtEnd() + n, QArrayData::Grow); // fast path
-    #####:  218:                return;
+        -:  216:            if (where == QArrayData::GrowsAtEnd && !old && !needsDetach() && n > 0) {
+        -:  217:                (*this)->reallocate(constAllocatedCapacity() - freeSpaceAtEnd() + n, QArrayData::Grow); // fast path
+        -:  218:                return;
         -:  219:            }
         -:  220:        }
         -:  221:
-    #####:  222:        QArrayDataPointer dp(allocateGrow(*this, n, where));
-call    0 never executed
-    #####:  223:        if (n > 0)
-branch  0 never executed
-branch  1 never executed
-    #####:  224:            Q_CHECK_PTR(dp.data());
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
+        -:  222:        QArrayDataPointer dp(allocateGrow(*this, n, where));
+        -:  223:        if (n > 0)
+        -:  224:            Q_CHECK_PTR(dp.data());
         -:  225:        if (where == QArrayData::GrowsAtBeginning) {
         -:  226:            Q_ASSERT(dp.freeSpaceAtBegin() >= n);
         -:  227:        } else {
         -:  228:            Q_ASSERT(dp.freeSpaceAtEnd() >= n);
         -:  229:        }
-    #####:  230:        if (size) {
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  231:            qsizetype toCopy = size;
-    #####:  232:            if (n < 0)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  233:                toCopy += n;
-    #####:  234:            if (needsDetach() || old)
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed
-branch  3 never executed (fallthrough)
-branch  4 never executed
-    #####:  235:                dp->copyAppend(begin(), begin() + toCopy);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-call    4 never executed
+        -:  230:        if (size) {
+        -:  231:            qsizetype toCopy = size;
+        -:  232:            if (n < 0)
+        -:  233:                toCopy += n;
+        -:  234:            if (needsDetach() || old)
+        -:  235:                dp->copyAppend(begin(), begin() + toCopy);
         -:  236:            else
-    #####:  237:                dp->moveAppend(begin(), begin() + toCopy);
-branch  0 never executed
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-call    4 never executed
+        -:  237:                dp->moveAppend(begin(), begin() + toCopy);
         -:  238:            Q_ASSERT(dp.size == toCopy);
         -:  239:        }
         -:  240:
-    #####:  241:        swap(dp);
-    #####:  242:        if (old)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  243:            old->swap(dp);
-    #####:  244:    }
-call    0 never executed
-call    1 never executed
+        -:  241:        swap(dp);
+        -:  242:        if (old)
+        -:  243:            old->swap(dp);
+        -:  244:    }
         -:  245:
         -:  246:    /*! \internal
         -:  247:
@@ -590,135 +688,73 @@ call    1 never executed
         -:  349:
         -:  350:    // forwards from QArrayData
         -:  351:    qsizetype allocatedCapacity() noexcept { return d ? d->allocatedCapacity() : 0; }
-    #####:  352:    qsizetype constAllocatedCapacity() const noexcept { return d ? d->constAllocatedCapacity() : 0; }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-branch  4 never executed
-branch  5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed
-call    8 never executed
-function _ZN17QArrayDataPointerI15QSslCertificateE3refEv called 0 returned 0% blocks executed 0%
-    #####:  353:    void ref() noexcept { if (d) d->ref(); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-      33*:  354:    bool deref() noexcept { return !d || d->deref(); }
-------------------
-_ZN17QArrayDataPointerI15QSslCertificateE5derefEv:
-function _ZN17QArrayDataPointerI15QSslCertificateE5derefEv called 0 returned 0% blocks executed 0%
-    #####:  354:    bool deref() noexcept { return !d || d->deref(); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-------------------
-_ZN17QArrayDataPointerI11QStringViewE5derefEv:
-function _ZN17QArrayDataPointerI11QStringViewE5derefEv called 13 returned 100% blocks executed 100%
-       13:  354:    bool deref() noexcept { return !d || d->deref(); }
-branch  0 taken 11 (fallthrough)
-branch  1 taken 2
+        -:  352:    qsizetype constAllocatedCapacity() const noexcept { return d ? d->constAllocatedCapacity() : 0; }
+function _ZN17QArrayDataPointerIDsE3refEv called 3 returned 100% blocks executed 67%
+       3*:  353:    void ref() noexcept { if (d) d->ref(); }
+branch  0 taken 0 (fallthrough)
+branch  1 taken 3
+function _ZN17QArrayDataPointerIDsE5derefEv called 57 returned 100% blocks executed 100%
+       57:  354:    bool deref() noexcept { return !d || d->deref(); }
+branch  0 taken 28 (fallthrough)
+branch  1 taken 29
 branch  2 taken 0 (fallthrough)
-branch  3 taken 11
-------------------
-_ZN17QArrayDataPointerIDsE5derefEv:
-function _ZN17QArrayDataPointerIDsE5derefEv called 20 returned 100% blocks executed 100%
-       20:  354:    bool deref() noexcept { return !d || d->deref(); }
-branch  0 taken 15 (fallthrough)
-branch  1 taken 5
-branch  2 taken 0 (fallthrough)
-branch  3 taken 15
-------------------
+branch  3 taken 28
         -:  355:    bool isMutable() const noexcept { return d; } // Returns false if this object is fromRawData()
         -:  356:    bool isShared() const noexcept { return !d || d->isShared(); }
         -:  357:    bool isSharedWith(const QArrayDataPointer &other) const noexcept { return d && d == other.d; }
-function _ZNK17QArrayDataPointerI11QStringViewE11needsDetachEv called 0 returned 0% blocks executed 0%
-    #####:  358:    bool needsDetach() const noexcept { return !d || d->needsDetach(); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-    #####:  359:    qsizetype detachCapacity(qsizetype newSize) const noexcept { return d ? d->detachCapacity(newSize) : newSize; }
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  360:    const typename Data::ArrayOptions flags() const noexcept { return d ? d->flags : Data::ArrayOptionDefault; }
+function _ZNK17QArrayDataPointerIDsE11needsDetachEv called 14 returned 100% blocks executed 75%
+       14:  358:    bool needsDetach() const noexcept { return !d || d->needsDetach(); }
+branch  0 taken 14 (fallthrough)
+branch  1 taken 0
+branch  2 taken 0 (fallthrough)
+branch  3 taken 14
+        -:  359:    qsizetype detachCapacity(qsizetype newSize) const noexcept { return d ? d->detachCapacity(newSize) : newSize; }
+        -:  360:    const typename Data::ArrayOptions flags() const noexcept { return d ? d->flags : Data::ArrayOptionDefault; }
         -:  361:    void setFlag(typename Data::ArrayOptions f) noexcept { Q_ASSERT(d); d->flags |= f; }
         -:  362:    void clearFlag(typename Data::ArrayOptions f) noexcept { if (d) d->flags &= ~f; }
         -:  363:
         -:  364:    Data *d_ptr() noexcept { return d; }
         -:  365:    void setBegin(T *begin) noexcept { ptr = begin; }
         -:  366:
-    #####:  367:    qsizetype freeSpaceAtBegin() const noexcept
+        -:  367:    qsizetype freeSpaceAtBegin() const noexcept
         -:  368:    {
-    #####:  369:        if (d == nullptr)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
+        -:  369:        if (d == nullptr)
         -:  370:            return 0;
-    #####:  371:        return this->ptr - Data::dataStart(d, alignof(typename Data::AlignmentDummy));
+        -:  371:        return this->ptr - Data::dataStart(d, alignof(typename Data::AlignmentDummy));
         -:  372:    }
         -:  373:
-function _ZNK17QArrayDataPointerI11QStringViewE14freeSpaceAtEndEv called 0 returned 0% blocks executed 0%
-    #####:  374:    qsizetype freeSpaceAtEnd() const noexcept
+        -:  374:    qsizetype freeSpaceAtEnd() const noexcept
         -:  375:    {
-    #####:  376:        if (d == nullptr)
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  376:        if (d == nullptr)
         -:  377:            return 0;
-    #####:  378:        return d->constAllocatedCapacity() - freeSpaceAtBegin() - this->size;
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  378:        return d->constAllocatedCapacity() - freeSpaceAtBegin() - this->size;
         -:  379:    }
         -:  380:
         -:  381:    // allocate and grow. Ensure that at the minimum requiredSpace is available at the requested end
-function _ZN17QArrayDataPointerI11QStringViewE12allocateGrowERKS1_xN10QArrayData14GrowthPositionE called 0 returned 0% blocks executed 0%
-    #####:  382:    static QArrayDataPointer allocateGrow(const QArrayDataPointer &from, qsizetype n, QArrayData::GrowthPosition position)
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  382:    static QArrayDataPointer allocateGrow(const QArrayDataPointer &from, qsizetype n, QArrayData::GrowthPosition position)
         -:  383:    {
         -:  384:        // calculate new capacity. We keep the free capacity at the side that does not have to grow
         -:  385:        // to avoid quadratic behavior with mixed append/prepend cases
         -:  386:
         -:  387:        // use qMax below, because constAllocatedCapacity() can be 0 when using fromRawData()
-    #####:  388:        qsizetype minimalCapacity = qMax(from.size, from.constAllocatedCapacity()) + n;
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  388:        qsizetype minimalCapacity = qMax(from.size, from.constAllocatedCapacity()) + n;
         -:  389:        // subtract the free space at the side we want to allocate. This ensures that the total size requested is
         -:  390:        // the existing allocation at the other side + size + n.
-    #####:  391:        minimalCapacity -= (position == QArrayData::GrowsAtEnd) ? from.freeSpaceAtEnd() : from.freeSpaceAtBegin();
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-    #####:  392:        qsizetype capacity = from.detachCapacity(minimalCapacity);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  393:        const bool grows = capacity > from.constAllocatedCapacity();
-    #####:  394:        auto [header, dataPtr] = Data::allocate(capacity, grows ? QArrayData::Grow : QArrayData::KeepSize);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
-    #####:  395:        const bool valid = header != nullptr && dataPtr != nullptr;
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
+        -:  391:        minimalCapacity -= (position == QArrayData::GrowsAtEnd) ? from.freeSpaceAtEnd() : from.freeSpaceAtBegin();
+        -:  392:        qsizetype capacity = from.detachCapacity(minimalCapacity);
+        -:  393:        const bool grows = capacity > from.constAllocatedCapacity();
+        -:  394:        auto [header, dataPtr] = Data::allocate(capacity, grows ? QArrayData::Grow : QArrayData::KeepSize);
+        -:  395:        const bool valid = header != nullptr && dataPtr != nullptr;
         -:  396:        if (!valid)
-    #####:  397:            return QArrayDataPointer(header, dataPtr);
+        -:  397:            return QArrayDataPointer(header, dataPtr);
         -:  398:
         -:  399:        // Idea: * when growing backwards, adjust pointer to prepare free space at the beginning
         -:  400:        //       * when growing forward, adjust by the previous data pointer offset
-    #####:  401:        dataPtr += (position == QArrayData::GrowsAtBeginning)
-    #####:  402:                ? n + qMax(0, (header->alloc - from.size - n) / 2)
-branch  0 never executed
-branch  1 never executed
-    #####:  403:                : from.freeSpaceAtBegin();
-    #####:  404:        header->flags = from.flags();
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  405:        return QArrayDataPointer(header, dataPtr);
+        -:  401:        dataPtr += (position == QArrayData::GrowsAtBeginning)
+        -:  402:                ? n + qMax(0, (header->alloc - from.size - n) / 2)
+        -:  403:                : from.freeSpaceAtBegin();
+        -:  404:        header->flags = from.flags();
+        -:  405:        return QArrayDataPointer(header, dataPtr);
         -:  406:    }
         -:  407:
         -:  408:    friend bool operator==(const QArrayDataPointer &lhs, const QArrayDataPointer &rhs) noexcept

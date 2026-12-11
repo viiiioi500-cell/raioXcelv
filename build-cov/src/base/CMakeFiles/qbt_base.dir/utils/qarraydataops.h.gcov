@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qarraydataops.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 The Qt Company Ltd.
         -:    2:// Copyright (C) 2016 Intel Corporation.
         -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
@@ -41,32 +41,27 @@
         -:   37:    DataPointer *m_ptr;
         -:   38:
         -:   39:public:
-      26*:   40:    explicit QPodArrayOps(DataPointer &dp) : m_ptr{&dp} {}
+       28:   40:    explicit QPodArrayOps(DataPointer &dp) : m_ptr{&dp} {}
         -:   41:
-    #####:   42:    DataPointer *that()
-    #####:   43:    { return m_ptr; }
+        -:   42:    DataPointer *that()
+        -:   43:    { return m_ptr; }
         -:   44:    const DataPointer *that() const
         -:   45:    { return m_ptr; }
         -:   46:
         -:   47:    typedef typename QArrayDataPointer<T>::parameter_type parameter_type;
         -:   48:
-function _ZN9QtPrivate12QPodArrayOpsI11QStringViewE10copyAppendEPKS1_S4_ called 0 returned 0% blocks executed 0%
-    #####:   49:    void copyAppend(const T *b, const T *e) noexcept
+        -:   49:    void copyAppend(const T *b, const T *e) noexcept
         -:   50:    {
         -:   51:        Q_ASSERT(that()->isMutable() || b == e);
         -:   52:        Q_ASSERT(!that()->isShared() || b == e);
         -:   53:        Q_ASSERT(b <= e);
         -:   54:        Q_ASSERT((e - b) <= that()->freeSpaceAtEnd());
         -:   55:
-    #####:   56:        if (b == e)
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:   56:        if (b == e)
         -:   57:            return;
         -:   58:
-    #####:   59:        ::memcpy(static_cast<void *>(that()->end()), static_cast<const void *>(b), (e - b) * sizeof(T));
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:   60:        that()->size += (e - b);
+        -:   59:        ::memcpy(static_cast<void *>(that()->end()), static_cast<const void *>(b), (e - b) * sizeof(T));
+        -:   60:        that()->size += (e - b);
         -:   61:    }
         -:   62:
         -:   63:    void copyAppend(qsizetype n, parameter_type t) noexcept
@@ -82,10 +77,9 @@ branch  1 never executed
         -:   73:            *where++ = t;
         -:   74:    }
         -:   75:
-    #####:   76:    void moveAppend(T *b, T *e) noexcept
+        -:   76:    void moveAppend(T *b, T *e) noexcept
         -:   77:    {
-    #####:   78:        copyAppend(b, e);
-call    0 never executed
+        -:   78:        copyAppend(b, e);
         -:   79:    }
         -:   80:
         -:   81:    void truncate(size_t newSize) noexcept
@@ -97,7 +91,7 @@ call    0 never executed
         -:   87:        that()->size = qsizetype(newSize);
         -:   88:    }
         -:   89:
-       26:   90:    void destroyAll() noexcept // Call from destructors, ONLY!
+       28:   90:    void destroyAll() noexcept // Call from destructors, ONLY!
         -:   91:    {
         -:   92:        Q_ASSERT(that()->d);
         -:   93:        Q_ASSERT(that()->d->ref_.loadRelaxed() == 0);
@@ -274,19 +268,14 @@ call    0 never executed
         -:  264:            ::memcpy(static_cast<void *>(b++), static_cast<const void *>(&t), sizeof(T));
         -:  265:    }
         -:  266:
-function _ZN9QtPrivate12QPodArrayOpsI11QStringViewE10reallocateExN10QArrayData16AllocationOptionE called 0 returned 0% blocks executed 0%
-    #####:  267:    void reallocate(qsizetype alloc, QArrayData::AllocationOption option)
+        -:  267:    void reallocate(qsizetype alloc, QArrayData::AllocationOption option)
         -:  268:    {
-    #####:  269:        auto pair = Data::reallocateUnaligned(that()->d, that()->ptr, alloc, option);
-call    0 never executed
-    #####:  270:        Q_CHECK_PTR(pair.ptr);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
+        -:  269:        auto pair = Data::reallocateUnaligned(that()->d, that()->ptr, alloc, option);
+        -:  270:        Q_CHECK_PTR(pair.ptr);
         -:  271:        Q_ASSERT(pair.header != nullptr);
-    #####:  272:        that()->d = pair.header;
-    #####:  273:        that()->ptr = pair.ptr;
-    #####:  274:    }
+        -:  272:        that()->d = pair.header;
+        -:  273:        that()->ptr = pair.ptr;
+        -:  274:    }
         -:  275:};
         -:  276:
         -:  277:template <class T>
@@ -302,10 +291,10 @@ call    2 never executed
         -:  287:    DataPointer *m_ptr;
         -:  288:
         -:  289:public:
-    #####:  290:    explicit QGenericArrayOps(DataPointer &dp) : m_ptr{&dp} {}
+        -:  290:    explicit QGenericArrayOps(DataPointer &dp) : m_ptr{&dp} {}
         -:  291:
-    #####:  292:    DataPointer *that()
-    #####:  293:    { return m_ptr; }
+        -:  292:    DataPointer *that()
+        -:  293:    { return m_ptr; }
         -:  294:    const DataPointer *that() const
         -:  295:    { return m_ptr; }
         -:  296:
@@ -371,8 +360,7 @@ call    2 never executed
         -:  356:        that()->size = newSize;
         -:  357:    }
         -:  358:
-function _ZN9QtPrivate16QGenericArrayOpsI15QSslCertificateE10destroyAllEv called 0 returned 0% blocks executed 0%
-    #####:  359:    void destroyAll() // Call from destructors, ONLY
+        -:  359:    void destroyAll() // Call from destructors, ONLY
         -:  360:    {
         -:  361:        Q_ASSERT(that()->d);
         -:  362:        // As this is to be called only from destructor, it doesn't need to be
@@ -380,14 +368,8 @@ function _ZN9QtPrivate16QGenericArrayOpsI15QSslCertificateE10destroyAllEv called
         -:  364:
         -:  365:        Q_ASSERT(that()->d->ref_.loadRelaxed() == 0);
         -:  366:
-    #####:  367:        std::destroy(that()->begin(), that()->end());
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed
-branch  4 never executed
-branch  5 never executed (fallthrough)
-    #####:  368:    }
+        -:  367:        std::destroy(that()->begin(), that()->end());
+        -:  368:    }
         -:  369:
         -:  370:    struct Inserter
         -:  371:    {
@@ -668,7 +650,7 @@ branch  5 never executed (fallthrough)
         -:  646:    using DataPointer = QArrayDataPointer<T>;
         -:  647:
         -:  648:public:
-    #####:  649:    explicit QMovableArrayOps(DataPointer &dp) : Base(dp) {}
+        -:  649:    explicit QMovableArrayOps(DataPointer &dp) : Base(dp) {}
         -:  650:
         -:  651:    DataPointer *that()
         -:  652:    { return Base::that(); }
@@ -893,7 +875,7 @@ branch  5 never executed (fallthrough)
         -:  871:    using Self = QCommonArrayOps<T>;
         -:  872:
         -:  873:public:
-      26*:  874:    using Base::Base;
+       28:  874:    using Base::Base;
         -:  875:
         -:  876:    DataPointer *that()
         -:  877:    { return Base::that(); }
@@ -1131,21 +1113,11 @@ branch  5 never executed (fallthrough)
         -: 1109:private:
         -: 1110:    using Base = QtPrivate::QCommonArrayOps<T>;
         -: 1111:public:
-      26*: 1112:    using Base::Base;
-branch  0 never executed
-branch  1 never executed
-branch  2 never executed
-branch  3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed
-call    6 never executed
-call    7 returned 11
-call    8 returned 15
+       28: 1112:    using Base::Base;
+call    0 returned 28
         -: 1113:
-      26*: 1114:    QArrayDataOps *operator->() noexcept { return this; }
-call    0 never executed
-call    1 returned 11
-call    2 returned 15
+       28: 1114:    QArrayDataOps *operator->() noexcept { return this; }
+call    0 returned 28
         -: 1115:    const QArrayDataOps *operator->() const noexcept { return this; }
         -: 1116:};
         -: 1117:

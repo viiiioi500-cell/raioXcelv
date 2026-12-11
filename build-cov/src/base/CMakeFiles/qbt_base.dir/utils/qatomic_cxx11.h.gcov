@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qatomic_cxx11.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2011 Thiago Macieira <thiago@kde.org>
         -:    2:// Copyright (C) 2016 Intel Corporation.
         -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
@@ -202,11 +202,19 @@
         -:  198:    }
         -:  199:
         -:  200:    template <typename T> static inline
-    #####:  201:    T loadRelaxed(const std::atomic<T> &_q_value) noexcept
+      14*:  201:    T loadRelaxed(const std::atomic<T> &_q_value) noexcept
         -:  202:    {
-    #####:  203:        return _q_value.load(std::memory_order_relaxed);
+      14*:  203:        return _q_value.load(std::memory_order_relaxed);
 branch  0 never executed (fallthrough)
 branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 taken 0 (fallthrough)
+branch  5 taken 14
+branch  6 never executed (fallthrough)
+branch  7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed
         -:  204:    }
         -:  205:
         -:  206:    template <typename T> static inline
@@ -248,7 +256,7 @@ branch  1 never executed
         -:  242:    static inline bool isReferenceCountingNative() noexcept { return isTestAndSetNative(); }
         -:  243:    static inline constexpr bool isReferenceCountingWaitFree() noexcept { return false; }
         -:  244:    template <typename T>
-        -:  245:    static inline bool ref(std::atomic<T> &_q_value)
+    #####:  245:    static inline bool ref(std::atomic<T> &_q_value)
         -:  246:    {
         -:  247:        /* Conceptually, we want to
         -:  248:         *    return ++_q_value != 0;
@@ -263,20 +271,16 @@ branch  1 never executed
         -:  257:         * this issue and to avoid UB on signed overflow, we rewrite the
         -:  258:         * expression to:
         -:  259:         */
-        -:  260:        return _q_value.fetch_add(1, std::memory_order_acq_rel) != T(-1);
+    #####:  260:        return _q_value.fetch_add(1, std::memory_order_acq_rel) != T(-1);
         -:  261:    }
         -:  262:
         -:  263:    template <typename T>
-      26*:  264:    static inline bool deref(std::atomic<T> &_q_value) noexcept
+      28*:  264:    static inline bool deref(std::atomic<T> &_q_value) noexcept
         -:  265:    {
         -:  266:        // compare with ref
-      26*:  267:        return _q_value.fetch_sub(1, std::memory_order_acq_rel) != T(1);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 taken 0 (fallthrough)
-branch  3 taken 11
-branch  4 taken 0 (fallthrough)
-branch  5 taken 15
+      28*:  267:        return _q_value.fetch_sub(1, std::memory_order_acq_rel) != T(1);
+branch  0 taken 0 (fallthrough)
+branch  1 taken 28
         -:  268:    }
         -:  269:
         -:  270:    static inline bool isTestAndSetNative() noexcept

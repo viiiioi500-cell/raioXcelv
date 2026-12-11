@@ -1,0 +1,558 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qbytearrayview.h
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright (C) 2021 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:critical reason:data-parser
+        -:    4:#ifndef QBYTEARRAYVIEW_H
+        -:    5:#define QBYTEARRAYVIEW_H
+        -:    6:
+        -:    7:#include <QtCore/qbytearrayalgorithms.h>
+        -:    8:#include <QtCore/qchar.h>
+        -:    9:#include <QtCore/qcompare.h>
+        -:   10:#include <QtCore/qcontainerfwd.h>
+        -:   11:#include <QtCore/qstringfwd.h>
+        -:   12:#include <QtCore/qarraydata.h>
+        -:   13:
+        -:   14:#include <string>
+        -:   15:#include <string_view>
+        -:   16:#include <QtCore/q20type_traits.h>
+        -:   17:
+        -:   18:QT_BEGIN_NAMESPACE
+        -:   19:
+        -:   20:namespace QtPrivate {
+        -:   21:
+        -:   22:template <typename Byte>
+        -:   23:struct IsCompatibleByteTypeHelper : std::false_type {};
+        -:   24:template <> struct IsCompatibleByteTypeHelper<char> : std::true_type {};
+        -:   25:template <> struct IsCompatibleByteTypeHelper<signed char> : std::true_type {};
+        -:   26:template <> struct IsCompatibleByteTypeHelper<unsigned char> : std::true_type {};
+        -:   27:template <> struct IsCompatibleByteTypeHelper<std::byte> : std::true_type {};
+        -:   28:
+        -:   29:template <typename Byte>
+        -:   30:struct IsCompatibleByteType
+        -:   31:    : IsCompatibleByteTypeHelper<q20::remove_cvref_t<Byte>> {};
+        -:   32:
+        -:   33:template <typename Pointer>
+        -:   34:struct IsCompatibleByteArrayPointerHelper : std::false_type {};
+        -:   35:template <typename Byte>
+        -:   36:struct IsCompatibleByteArrayPointerHelper<Byte *>
+        -:   37:    : IsCompatibleByteType<Byte> {};
+        -:   38:template<typename Pointer>
+        -:   39:struct IsCompatibleByteArrayPointer
+        -:   40:    : IsCompatibleByteArrayPointerHelper<q20::remove_cvref_t<Pointer>> {};
+        -:   41:
+        -:   42:template <typename T, typename Enable = void>
+        -:   43:struct IsContainerCompatibleWithQByteArrayView : std::false_type {};
+        -:   44:
+        -:   45:template <typename T>
+        -:   46:struct IsContainerCompatibleWithQByteArrayView<T, std::enable_if_t<
+        -:   47:        std::conjunction_v<
+        -:   48:                // lacking concepts and ranges, we accept any T whose std::data yields a suitable
+        -:   49:                // pointer ...
+        -:   50:                IsCompatibleByteArrayPointer<decltype(std::data(std::declval<const T &>()))>,
+        -:   51:                // ... and that has a suitable size ...
+        -:   52:                std::is_convertible<decltype(std::size(std::declval<const T &>())), qsizetype>,
+        -:   53:                // ... and it's a range as it defines an iterator-like API
+        -:   54:                IsCompatibleByteType<typename std::iterator_traits<decltype(
+        -:   55:                        std::begin(std::declval<const T &>()))>::value_type>,
+        -:   56:                std::is_convertible<decltype(std::begin(std::declval<const T &>())
+        -:   57:                                             != std::end(std::declval<const T &>())),
+        -:   58:                                    bool>,
+        -:   59:
+        -:   60:                // This needs to be treated specially due to the empty vs null distinction
+        -:   61:                std::negation<std::is_same<std::decay_t<T>, QByteArray>>,
+        -:   62:
+        -:   63:                // We handle array literals specially for source compat reasons
+        -:   64:                std::negation<std::is_array<T>>,
+        -:   65:
+        -:   66:                // Don't make an accidental copy constructor
+        -:   67:                std::negation<std::is_same<std::decay_t<T>, QByteArrayView>>>>> : std::true_type {};
+        -:   68:
+        -:   69:// Used by QLatin1StringView too
+        -:   70:template <typename Char>
+        -:   71:static constexpr qsizetype lengthHelperPointer(const Char *data) noexcept
+        -:   72:{
+        -:   73:    // std::char_traits can only be used with one of the regular char types
+        -:   74:    // (char, char16_t, wchar_t, but not uchar or QChar), so we roll the loop
+        -:   75:    // out by ourselves.
+        -:   76:    qsizetype i = 0;
+        -:   77:    if (!data)
+        -:   78:        return i;
+    #####:   79:    while (data[i] != Char(0))
+branch  0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+branch  9 never executed (fallthrough)
+    #####:   80:        ++i;
+        -:   81:    return i;
+        -:   82:}
+        -:   83:
+        -:   84:} // namespace QtPrivate
+        -:   85:
+        -:   86:class Q_CORE_EXPORT QByteArrayView
+        -:   87:{
+        -:   88:public:
+        -:   89:    typedef char storage_type;
+        -:   90:    typedef const char value_type;
+        -:   91:    typedef qptrdiff difference_type;
+        -:   92:    typedef qsizetype size_type;
+        -:   93:    typedef value_type &reference;
+        -:   94:    typedef value_type &const_reference;
+        -:   95:    typedef value_type *pointer;
+        -:   96:    typedef value_type *const_pointer;
+        -:   97:
+        -:   98:    typedef pointer iterator;
+        -:   99:    typedef const_pointer const_iterator;
+        -:  100:    typedef std::reverse_iterator<iterator> reverse_iterator;
+        -:  101:    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+        -:  102:
+        -:  103:private:
+        -:  104:    template <typename Byte>
+        -:  105:    using if_compatible_byte =
+        -:  106:            typename std::enable_if_t<QtPrivate::IsCompatibleByteType<Byte>::value, bool>;
+        -:  107:
+        -:  108:    template <typename Pointer>
+        -:  109:    using if_compatible_pointer =
+        -:  110:            typename std::enable_if_t<QtPrivate::IsCompatibleByteArrayPointer<Pointer>::value,
+        -:  111:                                      bool>;
+        -:  112:
+        -:  113:    template <typename T>
+        -:  114:    using if_compatible_qbytearray_like =
+        -:  115:            typename std::enable_if_t<std::is_same_v<T, QByteArray>, bool>;
+        -:  116:
+        -:  117:    template <typename T>
+        -:  118:    using if_compatible_container =
+        -:  119:            typename std::enable_if_t<QtPrivate::IsContainerCompatibleWithQByteArrayView<T>::value,
+        -:  120:                                      bool>;
+        -:  121:
+        -:  122:    template <typename Container>
+        -:  123:    static constexpr qsizetype lengthHelperContainer(const Container &c) noexcept
+        -:  124:    {
+        -:  125:        return qsizetype(std::size(c));
+        -:  126:    }
+        -:  127:
+        -:  128:    static constexpr qsizetype lengthHelperCharArray(const char *data, size_t size) noexcept
+        -:  129:    {
+        -:  130:        const auto it = std::char_traits<char>::find(data, size, '\0');
+        -:  131:        const auto end = it ? it : std::next(data, size);
+        -:  132:        return qsizetype(std::distance(data, end));
+        -:  133:    }
+        -:  134:
+        -:  135:    template <typename Byte>
+        -:  136:    static const storage_type *castHelper(const Byte *data) noexcept
+        -:  137:    { return reinterpret_cast<const storage_type*>(data); }
+    #####:  138:    static constexpr const storage_type *castHelper(const storage_type *data) noexcept
+    #####:  139:    { return data; }
+        -:  140:
+        -:  141:public:
+        -:  142:    constexpr QByteArrayView() = default;
+        -:  143:    constexpr QByteArrayView(std::nullptr_t) noexcept
+        -:  144:        : QByteArrayView() {}
+        -:  145:
+        -:  146:    template <typename Byte, if_compatible_byte<Byte> = true>
+    #####:  147:    constexpr QByteArrayView(const Byte *data, qsizetype len)
+        -:  148:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
+        -:  149:        : m_data(castHelper(data)),
+        -:  150:          m_size((Q_ASSERT(len >= 0), Q_ASSERT(data || !len), len)) {}
+        -:  151:#else
+    #####:  152:        : m_size((Q_ASSERT(len >= 0), Q_ASSERT(data || !len), len)),
+    #####:  153:          m_data(castHelper(data)) {}
+        -:  154:#endif
+        -:  155:
+        -:  156:    template <typename Byte, if_compatible_byte<Byte> = true>
+        -:  157:    constexpr QByteArrayView(const Byte *first, const Byte *last)
+        -:  158:        : QByteArrayView(first, last - first) {}
+        -:  159:
+        -:  160:#ifdef Q_QDOC
+        -:  161:    template <typename Byte>
+        -:  162:    constexpr QByteArrayView(const Byte *data) noexcept;
+        -:  163:#else
+        -:  164:    template <typename Pointer, if_compatible_pointer<Pointer> = true>
+    #####:  165:    constexpr QByteArrayView(const Pointer &data) noexcept
+        -:  166:        : QByteArrayView(
+    #####:  167:              data, data ? QtPrivate::lengthHelperPointer(data) : 0) {}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+branch  5 never executed
+branch  6 never executed
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+branch 10 never executed (fallthrough)
+branch 11 never executed
+call   12 never executed
+branch 13 never executed (fallthrough)
+branch 14 never executed (throw)
+branch 15 never executed (fallthrough)
+branch 16 never executed
+call   17 never executed
+branch 18 never executed (fallthrough)
+branch 19 never executed (throw)
+branch 20 never executed (fallthrough)
+branch 21 never executed
+call   22 never executed
+        -:  168:#endif
+        -:  169:
+        -:  170:#ifdef Q_QDOC
+        -:  171:    QByteArrayView(const QByteArray &data) noexcept;
+        -:  172:#else
+        -:  173:    template <typename ByteArray, if_compatible_qbytearray_like<ByteArray> = true>
+        -:  174:    QByteArrayView(const ByteArray &ba) noexcept
+        -:  175:        : QByteArrayView{ba.begin(), ba.size()} {}
+        -:  176:#endif
+        -:  177:
+        -:  178:    template <typename Container, if_compatible_container<Container> = true>
+        -:  179:    constexpr QByteArrayView(const Container &c) noexcept
+        -:  180:        : QByteArrayView(std::data(c), lengthHelperContainer(c)) {}
+        -:  181:    template <size_t Size>
+        -:  182:    constexpr QByteArrayView(const char (&data)[Size]) noexcept
+        -:  183:        : QByteArrayView(data, lengthHelperCharArray(data, Size)) {}
+        -:  184:
+        -:  185:    template <typename Byte, if_compatible_byte<Byte> = true>
+        -:  186:    constexpr QByteArrayView(const Byte (&data)[]) noexcept
+        -:  187:        : QByteArrayView(&*data) {} // decay to pointer
+        -:  188:
+        -:  189:#ifdef Q_QDOC
+        -:  190:    template <typename Byte, size_t Size>
+        -:  191:#else
+        -:  192:    template <typename Byte, size_t Size, if_compatible_byte<Byte> = true>
+        -:  193:#endif
+        -:  194:    [[nodiscard]] constexpr static QByteArrayView fromArray(const Byte (&data)[Size]) noexcept
+        -:  195:    { return QByteArrayView(data, Size); }
+        -:  196:    [[nodiscard]] inline QByteArray toByteArray() const; // defined in qbytearray.h
+        -:  197:
+        -:  198:    [[nodiscard]] static constexpr qsizetype maxSize() noexcept
+        -:  199:    {
+        -:  200:        // -1 to deal with the pointer one-past-the-end;
+        -:  201:        return QtPrivate::MaxAllocSize - 1;
+        -:  202:    }
+        -:  203:
+        -:  204:    [[nodiscard]] constexpr qsizetype size() const noexcept
+        -:  205:    {
+        -:  206:        constexpr size_t MaxSize = maxSize();
+        -:  207:        Q_PRESUME(size_t(m_size) <= MaxSize);
+        -:  208:        return m_size;
+        -:  209:    }
+        -:  210:    [[nodiscard]] constexpr const_pointer data() const noexcept { return m_data; }
+        -:  211:    [[nodiscard]] constexpr const_pointer constData() const noexcept { return data(); }
+        -:  212:
+        -:  213:    [[nodiscard]] constexpr char operator[](qsizetype n) const
+        -:  214:    { verify(n, 1); return m_data[n]; }
+        -:  215:
+        -:  216:    //
+        -:  217:    // QByteArray API
+        -:  218:    //
+        -:  219:    [[nodiscard]] constexpr char at(qsizetype n) const { return (*this)[n]; }
+        -:  220:
+        -:  221:    [[nodiscard]] constexpr QByteArrayView first(qsizetype n) const
+        -:  222:    { verify(0, n); return sliced(0, n); }
+        -:  223:    [[nodiscard]] constexpr QByteArrayView last(qsizetype n) const
+        -:  224:    { verify(0, n); return sliced(size() - n, n); }
+        -:  225:    [[nodiscard]] constexpr QByteArrayView sliced(qsizetype pos) const
+        -:  226:    { verify(pos, 0); return QByteArrayView(data() + pos, size() - pos); }
+        -:  227:    [[nodiscard]] constexpr QByteArrayView sliced(qsizetype pos, qsizetype n) const
+        -:  228:    { verify(pos, n); return QByteArrayView(data() + pos, n); }
+        -:  229:
+        -:  230:     constexpr QByteArrayView &slice(qsizetype pos)
+        -:  231:    { *this = sliced(pos); return *this; }
+        -:  232:     constexpr QByteArrayView &slice(qsizetype pos, qsizetype n)
+        -:  233:    { *this = sliced(pos, n); return *this; }
+        -:  234:
+        -:  235:    [[nodiscard]] constexpr QByteArrayView chopped(qsizetype len) const
+        -:  236:    { verify(0, len); return sliced(0, size() - len); }
+        -:  237:
+        -:  238:    [[nodiscard]] constexpr QByteArrayView left(qsizetype n) const
+        -:  239:    { if (n < 0 || n > size()) n = size(); return QByteArrayView(data(), n); }
+        -:  240:    [[nodiscard]] constexpr QByteArrayView right(qsizetype n) const
+        -:  241:    { if (n < 0 || n > size()) n = size(); if (n < 0) n = 0; return QByteArrayView(data() + size() - n, n); }
+        -:  242:    [[nodiscard]] constexpr QByteArrayView mid(qsizetype pos, qsizetype n = -1) const
+        -:  243:    {
+        -:  244:        using namespace QtPrivate;
+        -:  245:        auto result = QContainerImplHelper::mid(size(), &pos, &n);
+        -:  246:        return result == QContainerImplHelper::Null ? QByteArrayView()
+        -:  247:                                                    : QByteArrayView(m_data + pos, n);
+        -:  248:    }
+        -:  249:
+        -:  250:    constexpr void truncate(qsizetype n)
+        -:  251:    { verify(0, n); m_size = n; }
+        -:  252:    constexpr void chop(qsizetype n)
+        -:  253:    { verify(0, n); m_size -= n; }
+        -:  254:
+        -:  255:    // Defined in qbytearray.cpp:
+        -:  256:    [[nodiscard]] QByteArrayView trimmed() const noexcept
+        -:  257:    { return QtPrivate::trimmed(*this); }
+        -:  258:    [[nodiscard]] short toShort(bool *ok = nullptr, int base = 10) const
+        -:  259:    { return QtPrivate::toIntegral<short>(*this, ok, base); }
+        -:  260:    [[nodiscard]] ushort toUShort(bool *ok = nullptr, int base = 10) const
+        -:  261:    { return QtPrivate::toIntegral<ushort>(*this, ok, base); }
+        -:  262:    [[nodiscard]] int toInt(bool *ok = nullptr, int base = 10) const
+        -:  263:    { return QtPrivate::toIntegral<int>(*this, ok, base); }
+        -:  264:    [[nodiscard]] uint toUInt(bool *ok = nullptr, int base = 10) const
+        -:  265:    { return QtPrivate::toIntegral<uint>(*this, ok, base); }
+        -:  266:    [[nodiscard]] long toLong(bool *ok = nullptr, int base = 10) const
+        -:  267:    { return QtPrivate::toIntegral<long>(*this, ok, base); }
+        -:  268:    [[nodiscard]] ulong toULong(bool *ok = nullptr, int base = 10) const
+        -:  269:    { return QtPrivate::toIntegral<ulong>(*this, ok, base); }
+        -:  270:    [[nodiscard]] qlonglong toLongLong(bool *ok = nullptr, int base = 10) const
+        -:  271:    { return QtPrivate::toIntegral<qlonglong>(*this, ok, base); }
+        -:  272:    [[nodiscard]] qulonglong toULongLong(bool *ok = nullptr, int base = 10) const
+        -:  273:    { return QtPrivate::toIntegral<qulonglong>(*this, ok, base); }
+        -:  274:    [[nodiscard]] float toFloat(bool *ok = nullptr) const
+        -:  275:    {
+        -:  276:        const auto r = QtPrivate::toFloat(*this);
+        -:  277:        if (ok)
+        -:  278:            *ok = bool(r);
+        -:  279:        return r.value_or(0.0f);
+        -:  280:    }
+        -:  281:    [[nodiscard]] double toDouble(bool *ok = nullptr) const
+        -:  282:    {
+        -:  283:        const auto r = QtPrivate::toDouble(*this);
+        -:  284:        if (ok)
+        -:  285:            *ok = bool(r);
+        -:  286:        return r.value_or(0.0);
+        -:  287:    }
+        -:  288:
+        -:  289:    [[nodiscard]] bool startsWith(QByteArrayView other) const noexcept
+        -:  290:    {
+        -:  291:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  292:        if (__builtin_constant_p(other.m_size) && other.m_size == 1)
+        -:  293:            return startsWith(other.front());
+        -:  294:#endif
+        -:  295:        return QtPrivate::startsWith(*this, other);
+        -:  296:    }
+        -:  297:    [[nodiscard]] constexpr bool startsWith(char c) const noexcept
+        -:  298:    { return !empty() && front() == c; }
+        -:  299:
+        -:  300:    [[nodiscard]] bool endsWith(QByteArrayView other) const noexcept
+        -:  301:    {
+        -:  302:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  303:        if (__builtin_constant_p(other.m_size) && other.m_size == 1)
+        -:  304:            return endsWith(other.front());
+        -:  305:#endif
+        -:  306:        return QtPrivate::endsWith(*this, other);
+        -:  307:    }
+        -:  308:    [[nodiscard]] constexpr bool endsWith(char c) const noexcept
+        -:  309:    { return !empty() && back() == c; }
+        -:  310:
+        -:  311:    [[nodiscard]] qsizetype indexOf(QByteArrayView a, qsizetype from = 0) const noexcept
+        -:  312:    {
+        -:  313:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  314:        if (__builtin_constant_p(a.m_size) && a.m_size == 1)
+        -:  315:            return indexOf(a.front(), from);
+        -:  316:#endif
+        -:  317:        return QtPrivate::findByteArray(*this, from, a);
+        -:  318:    }
+        -:  319:    [[nodiscard]] qsizetype indexOf(char ch, qsizetype from = 0) const noexcept
+        -:  320:    { return QtPrivate::findByteArray(*this, from, ch); }
+        -:  321:
+        -:  322:    [[nodiscard]] bool contains(QByteArrayView a) const noexcept
+        -:  323:    { return indexOf(a) != qsizetype(-1); }
+        -:  324:    [[nodiscard]] bool contains(char c) const noexcept
+        -:  325:    { return indexOf(c) != qsizetype(-1); }
+        -:  326:
+        -:  327:    [[nodiscard]] qsizetype lastIndexOf(QByteArrayView a) const noexcept
+        -:  328:    { return lastIndexOf(a, size()); }
+        -:  329:    [[nodiscard]] qsizetype lastIndexOf(QByteArrayView a, qsizetype from) const noexcept
+        -:  330:    {
+        -:  331:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  332:        if (__builtin_constant_p(a.m_size) && a.m_size == 1)
+        -:  333:            return lastIndexOf(a.front(), from);
+        -:  334:#endif
+        -:  335:        return QtPrivate::lastIndexOf(*this, from, a);
+        -:  336:    }
+        -:  337:    [[nodiscard]] qsizetype lastIndexOf(char ch, qsizetype from = -1) const noexcept
+        -:  338:    { return QtPrivate::lastIndexOf(*this, from, ch); }
+        -:  339:
+        -:  340:    [[nodiscard]] qsizetype count(QByteArrayView a) const noexcept
+        -:  341:    {
+        -:  342:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  343:        if (__builtin_constant_p(a.m_size) && a.m_size == 1)
+        -:  344:            return count(a.front());
+        -:  345:#endif
+        -:  346:        return QtPrivate::count(*this, a);
+        -:  347:    }
+        -:  348:    [[nodiscard]] qsizetype count(char ch) const noexcept
+        -:  349:    { return QtPrivate::count(*this, QByteArrayView(&ch, 1)); }
+        -:  350:
+        -:  351:    inline int compare(QByteArrayView a) const noexcept;
+        -:  352:    inline int compare(QByteArrayView a, Qt::CaseSensitivity) const noexcept;
+        -:  353:
+        -:  354:    [[nodiscard]] inline bool isValidUtf8() const noexcept { return QtPrivate::isValidUtf8(*this); }
+        -:  355:
+        -:  356:    //
+        -:  357:    // STL compatibility API:
+        -:  358:    //
+        -:  359:    [[nodiscard]] constexpr const_iterator begin()   const noexcept { return data(); }
+        -:  360:    [[nodiscard]] constexpr const_iterator end()     const noexcept { return data() + size(); }
+        -:  361:    [[nodiscard]] constexpr const_iterator cbegin()  const noexcept { return begin(); }
+        -:  362:    [[nodiscard]] constexpr const_iterator cend()    const noexcept { return end(); }
+        -:  363:    [[nodiscard]] constexpr const_reverse_iterator rbegin()  const noexcept { return const_reverse_iterator(end()); }
+        -:  364:    [[nodiscard]] constexpr const_reverse_iterator rend()    const noexcept { return const_reverse_iterator(begin()); }
+        -:  365:    [[nodiscard]] constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+        -:  366:    [[nodiscard]] constexpr const_reverse_iterator crend()   const noexcept { return rend(); }
+        -:  367:
+        -:  368:    [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
+        -:  369:    [[nodiscard]] constexpr char front() const { Q_ASSERT(!empty()); return m_data[0]; }
+        -:  370:    [[nodiscard]] constexpr char back()  const { Q_ASSERT(!empty()); return m_data[m_size - 1]; }
+        -:  371:
+        -:  372:    [[nodiscard]] constexpr Q_IMPLICIT operator std::string_view() const noexcept
+        -:  373:    { return std::string_view(m_data, size_t(m_size)); }
+        -:  374:
+        -:  375:    [[nodiscard]] constexpr qsizetype max_size() const noexcept { return maxSize(); }
+        -:  376:
+        -:  377:    //
+        -:  378:    // Qt compatibility API:
+        -:  379:    //
+        -:  380:    [[nodiscard]] constexpr bool isNull() const noexcept { return !m_data; }
+        -:  381:    [[nodiscard]] constexpr bool isEmpty() const noexcept { return empty(); }
+        -:  382:    [[nodiscard]] constexpr qsizetype length() const noexcept
+        -:  383:    { return size(); }
+        -:  384:    [[nodiscard]] constexpr char first() const { return front(); }
+        -:  385:    [[nodiscard]] constexpr char last()  const { return back(); }
+        -:  386:
+        -:  387:private:
+        -:  388:    Q_ALWAYS_INLINE constexpr void verify([[maybe_unused]] qsizetype pos = 0,
+        -:  389:                                          [[maybe_unused]] qsizetype n = 1) const
+        -:  390:    {
+        -:  391:        Q_ASSERT(pos >= 0);
+        -:  392:        Q_ASSERT(pos <= size());
+        -:  393:        Q_ASSERT(n >= 0);
+        -:  394:        Q_ASSERT(n <= size() - pos);
+        -:  395:    }
+        -:  396:
+        -:  397:    friend bool
+        -:  398:    comparesEqual(const QByteArrayView &lhs, char rhs) noexcept
+        -:  399:    {
+        -:  400:        return lhs.size() == 1 && lhs[0] == rhs;
+        -:  401:    }
+        -:  402:    friend bool
+        -:  403:    comparesEqual(const QByteArrayView &lhs, const QByteArrayView &rhs) noexcept
+        -:  404:    {
+        -:  405:        return lhs.size() == rhs.size()
+        -:  406:                && (!lhs.size() || memcmp(lhs.data(), rhs.data(), lhs.size()) == 0);
+        -:  407:    }
+        -:  408:    friend Qt::strong_ordering
+        -:  409:    compareThreeWay(const QByteArrayView &lhs, char rhs) noexcept
+        -:  410:    {
+        -:  411:        if (lhs.size() >= 1) {
+        -:  412:            if (int diff = uchar(lhs[0]) - uchar(rhs))
+        -:  413:                return Qt::compareThreeWay(diff, 0);
+        -:  414:        }
+        -:  415:        // the first char matched
+        -:  416:        // so the longer one is lexically after the shorter one
+        -:  417:        const int res = lhs.size() == 1 ? 0 : lhs.size() > 1 ? 1 : -1;
+        -:  418:        return Qt::compareThreeWay(res, 0);
+        -:  419:    }
+        -:  420:    friend Qt::strong_ordering
+        -:  421:    compareThreeWay(const QByteArrayView &lhs, const QByteArrayView &rhs) noexcept
+        -:  422:    {
+        -:  423:        const int res = QtPrivate::compareMemory(lhs, rhs);
+        -:  424:        return Qt::compareThreeWay(res, 0);
+        -:  425:    }
+        -:  426:    Q_DECLARE_STRONGLY_ORDERED(QByteArrayView)
+        -:  427:    Q_DECLARE_STRONGLY_ORDERED(QByteArrayView, char)
+        -:  428:
+        -:  429:    // defined in qstring.cpp
+        -:  430:    friend Q_CORE_EXPORT bool
+        -:  431:    comparesEqual(const QByteArrayView &lhs, const QChar &rhs) noexcept;
+        -:  432:    friend Q_CORE_EXPORT Qt::strong_ordering
+        -:  433:    compareThreeWay(const QByteArrayView &lhs, const QChar &rhs) noexcept;
+        -:  434:    friend Q_CORE_EXPORT bool
+        -:  435:    comparesEqual(const QByteArrayView &lhs, char16_t rhs) noexcept;
+        -:  436:    friend Q_CORE_EXPORT Qt::strong_ordering
+        -:  437:    compareThreeWay(const QByteArrayView &lhs, char16_t rhs) noexcept;
+        -:  438:#if !defined(QT_NO_CAST_FROM_ASCII) && !defined(QT_RESTRICTED_CAST_FROM_ASCII)
+        -:  439:    Q_DECLARE_STRONGLY_ORDERED(QByteArrayView, QChar, QT_ASCII_CAST_WARN)
+        -:  440:    Q_DECLARE_STRONGLY_ORDERED(QByteArrayView, char16_t, QT_ASCII_CAST_WARN)
+        -:  441:#endif // !defined(QT_NO_CAST_FROM_ASCII) && !defined(QT_RESTRICTED_CAST_FROM_ASCII)
+        -:  442:
+        -:  443:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
+        -:  444:    const storage_type *m_data = nullptr;
+        -:  445:    qsizetype m_size = 0;
+        -:  446:#else
+        -:  447:    qsizetype m_size = 0;
+        -:  448:    const storage_type *m_data = nullptr;
+        -:  449:#endif
+        -:  450:};
+        -:  451:Q_DECLARE_TYPEINFO(QByteArrayView, Q_PRIMITIVE_TYPE);
+        -:  452:
+        -:  453:template<typename QByteArrayLike,
+        -:  454:         std::enable_if_t<std::is_same_v<QByteArrayLike, QByteArray>, bool> = true>
+        -:  455:[[nodiscard]] inline QByteArrayView qToByteArrayViewIgnoringNull(const QByteArrayLike &b) noexcept
+        -:  456:{ return QByteArrayView(b.begin(), b.size()); }
+        -:  457:
+        -:  458:inline int QByteArrayView::compare(QByteArrayView a) const noexcept
+        -:  459:{
+        -:  460:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
+        -:  461:    if (__builtin_constant_p(a.m_size) && a.m_size == 1) {
+        -:  462:        if (isEmpty())
+        -:  463:            return -1;
+        -:  464:        if (int diff = uchar(front()) - uchar(a.front()))
+        -:  465:            return diff;
+        -:  466:        return size() > 1 ? 1 : 0;
+        -:  467:    }
+        -:  468:#endif
+        -:  469:    return QtPrivate::compareMemory(*this, a);
+        -:  470:}
+        -:  471:
+        -:  472:inline int QByteArrayView::compare(QByteArrayView a, Qt::CaseSensitivity cs) const noexcept
+        -:  473:{
+        -:  474:    return cs == Qt::CaseSensitive ? compare(a) :
+        -:  475:                                     qstrnicmp(data(), size(), a.data(), a.size());
+        -:  476:}
+        -:  477:
+        -:  478:#if QT_DEPRECATED_SINCE(6, 0)
+        -:  479:QT_DEPRECATED_VERSION_X_6_0("Use the QByteArrayView overload.")
+        -:  480:inline quint16 qChecksum(const char *s, qsizetype len,
+        -:  481:                         Qt::ChecksumType standard = Qt::ChecksumIso3309)
+        -:  482:{ return qChecksum(QByteArrayView(s, len), standard); }
+        -:  483:#endif
+        -:  484:
+        -:  485:qsizetype QtPrivate::findByteArray(QByteArrayView haystack, qsizetype from, char needle) noexcept
+        -:  486:{
+        -:  487:    const qsizetype size = haystack.size();
+        -:  488:    if (from < 0)
+        -:  489:        from += size;
+        -:  490:    if (size_t(from) < size_t(size)) {
+        -:  491:        const char *const b = haystack.data();
+        -:  492:        const auto n = static_cast<const char *>(memchr(b + from, needle, size_t(size - from)));
+        -:  493:        if (n) {
+        -:  494:            qsizetype ret = n - b;
+        -:  495:            Q_PRESUME(ret >= 0);
+        -:  496:            return ret;
+        -:  497:        }
+        -:  498:    }
+        -:  499:    return -1;
+        -:  500:}
+        -:  501:
+        -:  502:qsizetype QtPrivate::lastIndexOf(QByteArrayView haystack, qsizetype from, uchar needle) noexcept
+        -:  503:{
+        -:  504:    if (from < 0)
+        -:  505:        from = qMax(from + haystack.size(), qsizetype(0));
+        -:  506:    else
+        -:  507:        from = qMin(from, haystack.size() - 1);
+        -:  508:
+        -:  509:    const char *const b = haystack.data();
+        -:  510:    const void *n = b ? qmemrchr(b, needle, from + 1) : nullptr;
+        -:  511:    if (auto ptr = static_cast<const char *>(n)) {
+        -:  512:        qsizetype ret = ptr - b;
+        -:  513:        Q_PRESUME(ret >= 0);
+        -:  514:        return ret;
+        -:  515:    }
+        -:  516:    return -1;
+        -:  517:}
+        -:  518:
+        -:  519:QT_END_NAMESPACE
+        -:  520:
+        -:  521:#endif // QBYTEARRAYVIEW_H
