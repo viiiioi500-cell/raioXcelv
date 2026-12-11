@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qstringbuilder.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 The Qt Company Ltd.
         -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
         -:    3:// Qt-Security score:critical reason:data-parser
@@ -89,20 +89,18 @@
         -:   85:                                                >
         -:   86:{
         -:   87:public:
-    #####:   88:    QStringBuilder(A &&a_, B &&b_) : a(std::forward<A>(a_)), b(std::forward<B>(b_)) {}
+      14*:   88:    QStringBuilder(A &&a_, B &&b_) : a(std::forward<A>(a_)), b(std::forward<B>(b_)) {}
         -:   89:
-    #####:   90:    QStringBuilder(QStringBuilder &&) = default;
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
-call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
-        -:   91:    QStringBuilder(const QStringBuilder &) = default;
-    #####:   92:    ~QStringBuilder() = default;
-call    0 never executed
+      14*:   90:    QStringBuilder(QStringBuilder &&) = default;
+call    0 returned 14
 call    1 never executed
-call    2 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+        -:   91:    QStringBuilder(const QStringBuilder &) = default;
+      14*:   92:    ~QStringBuilder() = default;
+call    0 returned 14
+call    1 returned 14
+call    2 returned 14
 call    3 never executed
 call    4 never executed
 call    5 never executed
@@ -112,12 +110,22 @@ call    8 never executed
 call    9 never executed
 call   10 never executed
 call   11 never executed
-call   12 never executed
-call   13 never executed
         -:   93:
         -:   94:private:
         -:   95:    friend class QByteArray;
         -:   96:    friend class QString;
+      14*:   97:    template <typename T> T convertTo() const
+        -:   98:    {
+        -:   99:        if (isNull()) {
+        -:  100:            // appending two null strings must give back a null string,
+        -:  101:            // so we're special casing this one out, QTBUG-114206
+        -:  102:            return T();
+        -:  103:        }
+      14*:  104:        return convertToImpl<T>(Concatenable::size(*this));
+        -:  105:    }
+------------------
+_ZNK14QStringBuilderIS_IRA35_KDsR7QStringERA5_S0_E9convertToIS3_EET_v:
+function _ZNK14QStringBuilderIS_IRA35_KDsR7QStringERA5_S0_E9convertToIS3_EET_v called 0 returned 0% blocks executed 0%
     #####:   97:    template <typename T> T convertTo() const
         -:   98:    {
         -:   99:        if (isNull()) {
@@ -128,8 +136,8 @@ call   13 never executed
     #####:  104:        return convertToImpl<T>(Concatenable::size(*this));
         -:  105:    }
 ------------------
-_ZNK14QStringBuilderIS_I7QStringRA4_KDsES0_E9convertToIS0_EET_v:
-function _ZNK14QStringBuilderIS_I7QStringRA4_KDsES0_E9convertToIS0_EET_v called 0 returned 0% blocks executed 0%
+_ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEES0_E9convertToIS0_EET_v:
+function _ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEES0_E9convertToIS0_EET_v called 0 returned 0% blocks executed 0%
     #####:   97:    template <typename T> T convertTo() const
         -:   98:    {
         -:   99:        if (isNull()) {
@@ -140,29 +148,17 @@ function _ZNK14QStringBuilderIS_I7QStringRA4_KDsES0_E9convertToIS0_EET_v called 
     #####:  104:        return convertToImpl<T>(Concatenable::size(*this));
         -:  105:    }
 ------------------
-_ZNK14QStringBuilderIS_I7QStringDsES0_E9convertToIS0_EET_v:
-function _ZNK14QStringBuilderIS_I7QStringDsES0_E9convertToIS0_EET_v called 0 returned 0% blocks executed 0%
-    #####:   97:    template <typename T> T convertTo() const
-        -:   98:    {
-        -:   99:        if (isNull()) {
-        -:  100:            // appending two null strings must give back a null string,
-        -:  101:            // so we're special casing this one out, QTBUG-114206
-        -:  102:            return T();
-        -:  103:        }
-    #####:  104:        return convertToImpl<T>(Concatenable::size(*this));
-        -:  105:    }
-------------------
-    #####:  106:    template <typename T> T convertToImpl(const qsizetype len) const
+      14*:  106:    template <typename T> T convertToImpl(const qsizetype len) const
         -:  107:    {
-    #####:  108:        T s(len, Qt::Uninitialized);
+      14*:  108:        T s(len, Qt::Uninitialized);
         -:  109:
         -:  110:        // Using data_ptr() here (private API) so we can bypass the
         -:  111:        // isDetached() and the replacement of a null pointer with _empty in
         -:  112:        // both QString and QByteArray's data() and constData(). The result is
         -:  113:        // the same if len != 0.
-    #####:  114:        auto d = reinterpret_cast<typename T::iterator>(s.data_ptr().data());
-    #####:  115:        const auto start = d;
-    #####:  116:        Concatenable::appendTo(*this, d);
+      14*:  114:        auto d = reinterpret_cast<typename T::iterator>(s.data_ptr().data());
+      14*:  115:        const auto start = d;
+      14*:  116:        Concatenable::appendTo(*this, d);
         -:  117:
         -:  118:        if constexpr (Concatenable::ExactSize) {
         -:  119:            Q_UNUSED(start)
@@ -173,11 +169,11 @@ function _ZNK14QStringBuilderIS_I7QStringDsES0_E9convertToIS0_EET_v called 0 ret
         -:  124:                s.resize(d - start);
         -:  125:            }
         -:  126:        }
-    #####:  127:        return s;
+      14*:  127:        return s;
         -:  128:    }
 ------------------
-_ZNK14QStringBuilderIS_I7QStringRA4_KDsES0_E13convertToImplIS0_EET_x:
-function _ZNK14QStringBuilderIS_I7QStringRA4_KDsES0_E13convertToImplIS0_EET_x called 0 returned 0% blocks executed 0%
+_ZNK14QStringBuilderIS_IRA35_KDsR7QStringERA5_S0_E13convertToImplIS3_EET_x:
+function _ZNK14QStringBuilderIS_IRA35_KDsR7QStringERA5_S0_E13convertToImplIS3_EET_x called 0 returned 0% blocks executed 0%
     #####:  106:    template <typename T> T convertToImpl(const qsizetype len) const
         -:  107:    {
     #####:  108:        T s(len, Qt::Uninitialized);
@@ -206,8 +202,38 @@ call    0 never executed
     #####:  127:        return s;
         -:  128:    }
 ------------------
-_ZNK14QStringBuilderIS_I7QStringDsES0_E13convertToImplIS0_EET_x:
-function _ZNK14QStringBuilderIS_I7QStringDsES0_E13convertToImplIS0_EET_x called 0 returned 0% blocks executed 0%
+_ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEERS1_E13convertToImplIS0_EET_x:
+function _ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEERS1_E13convertToImplIS0_EET_x called 14 returned 100% blocks executed 83%
+       14:  106:    template <typename T> T convertToImpl(const qsizetype len) const
+        -:  107:    {
+       14:  108:        T s(len, Qt::Uninitialized);
+call    0 returned 14
+        -:  109:
+        -:  110:        // Using data_ptr() here (private API) so we can bypass the
+        -:  111:        // isDetached() and the replacement of a null pointer with _empty in
+        -:  112:        // both QString and QByteArray's data() and constData(). The result is
+        -:  113:        // the same if len != 0.
+       14:  114:        auto d = reinterpret_cast<typename T::iterator>(s.data_ptr().data());
+branch  0 taken 14 (fallthrough)
+branch  1 taken 0
+       14:  115:        const auto start = d;
+       14:  116:        Concatenable::appendTo(*this, d);
+call    0 returned 14
+        -:  117:
+        -:  118:        if constexpr (Concatenable::ExactSize) {
+        -:  119:            Q_UNUSED(start)
+        -:  120:        } else {
+        -:  121:            if (len != d - start) {
+        -:  122:                // this resize is necessary since we allocate a bit too much
+        -:  123:                // when dealing with variable sized 8-bit encodings
+        -:  124:                s.resize(d - start);
+        -:  125:            }
+        -:  126:        }
+       14:  127:        return s;
+        -:  128:    }
+------------------
+_ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEES0_E13convertToImplIS0_EET_x:
+function _ZNK14QStringBuilderIS_I7QStringN5QChar16SpecialCharacterEES0_E13convertToImplIS0_EET_x called 0 returned 0% blocks executed 0%
     #####:  106:    template <typename T> T convertToImpl(const qsizetype len) const
         -:  107:    {
     #####:  108:        T s(len, Qt::Uninitialized);
@@ -240,19 +266,17 @@ call    0 never executed
         -:  130:    typedef QConcatenable<QStringBuilder<A, B> > Concatenable;
         -:  131:public:
         -:  132:    typedef typename Concatenable::ConvertTo ConvertTo;
-    #####:  133:    operator ConvertTo() const { return convertTo<ConvertTo>(); }
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
-call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
+      14*:  133:    operator ConvertTo() const { return convertTo<ConvertTo>(); }
+call    0 returned 14
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
         -:  134:
         -:  135:    qsizetype size() const { return Concatenable::size(*this); }
         -:  136:
         -:  137:    bool isNull() const
         -:  138:    {
-    #####:  139:        return QtStringBuilder::isNull(a) && QtStringBuilder::isNull(b);
+      14*:  139:        return QtStringBuilder::isNull(a) && QtStringBuilder::isNull(b);
         -:  140:    }
         -:  141:
         -:  142:    A a;
@@ -306,8 +330,8 @@ branch  5 never executed (throw)
         -:  190:    typedef QString ConvertTo;
         -:  191:    enum { ExactSize = true };
         -:  192:    static constexpr qsizetype size(char16_t) { return 1; }
-    #####:  193:    static inline void appendTo(char16_t c, QChar *&out)
-    #####:  194:    { *out++ = c; }
+        -:  193:    static inline void appendTo(char16_t c, QChar *&out)
+        -:  194:    { *out++ = c; }
         -:  195:};
         -:  196:
         -:  197:template <> struct QConcatenable<QLatin1Char>
@@ -328,8 +352,8 @@ branch  5 never executed (throw)
         -:  212:    typedef QString ConvertTo;
         -:  213:    enum { ExactSize = true };
         -:  214:    static qsizetype size(const QChar) { return 1; }
-        -:  215:    static inline void appendTo(const QChar c, QChar *&out)
-        -:  216:    { *out++ = c; }
+       14:  215:    static inline void appendTo(const QChar c, QChar *&out)
+       14:  216:    { *out++ = c; }
         -:  217:};
         -:  218:
         -:  219:template <> struct QConcatenable<QChar::SpecialCharacter> : private QAbstractConcatenable
@@ -338,8 +362,8 @@ branch  5 never executed (throw)
         -:  222:    typedef QString ConvertTo;
         -:  223:    enum { ExactSize = true };
         -:  224:    static qsizetype size(const QChar::SpecialCharacter) { return 1; }
-        -:  225:    static inline void appendTo(const QChar::SpecialCharacter c, QChar *&out)
-        -:  226:    { *out++ = c; }
+       14:  225:    static inline void appendTo(const QChar::SpecialCharacter c, QChar *&out)
+       14:  226:    { *out++ = c; }
         -:  227:};
         -:  228:
         -:  229:template <> struct QConcatenable<QLatin1StringView> : private QAbstractConcatenable
@@ -367,20 +391,20 @@ branch  5 never executed (throw)
         -:  251:    typedef QString type;
         -:  252:    typedef QString ConvertTo;
         -:  253:    enum { ExactSize = true };
-    #####:  254:    static qsizetype size(const QString &a) { return a.size(); }
-function _ZN13QConcatenableI7QStringE8appendToERKS0_RP5QChar called 0 returned 0% blocks executed 0%
-    #####:  255:    static inline void appendTo(const QString &a, QChar *&out)
+      28*:  254:    static qsizetype size(const QString &a) { return a.size(); }
+function _ZN13QConcatenableI7QStringE8appendToERKS0_RP5QChar called 14 returned 100% blocks executed 83%
+       14:  255:    static inline void appendTo(const QString &a, QChar *&out)
         -:  256:    {
-    #####:  257:        const qsizetype n = a.size();
-call    0 never executed
-    #####:  258:        if (n)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  259:            memcpy(out, a.data(), sizeof(QChar) * n);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  260:        out += n;
-    #####:  261:    }
+       14:  257:        const qsizetype n = a.size();
+call    0 returned 14
+       14:  258:        if (n)
+branch  0 taken 14 (fallthrough)
+branch  1 taken 0
+       14:  259:            memcpy(out, a.data(), sizeof(QChar) * n);
+branch  0 taken 0 (fallthrough)
+branch  1 taken 14
+       14:  260:        out += n;
+       14:  261:    }
         -:  262:};
         -:  263:
         -:  264:template <> struct QConcatenable<QStringView> : private QAbstractConcatenable
@@ -452,7 +476,7 @@ branch  1 never executed
         -:  330:    using ConvertTo = QString;
         -:  331:    enum { ExactSize = true };
         -:  332:    static qsizetype size(const char16_t[N]) { return N - 1; }
-function _ZN13QConcatenableIA4_KDsE8appendToEPS0_RP5QChar called 0 returned 0% blocks executed 0%
+function _ZN13QConcatenableIA35_KDsE8appendToEPS0_RP5QChar called 0 returned 0% blocks executed 0%
     #####:  333:    static void appendTo(const char16_t a[N], QChar *&out)
         -:  334:    {
     #####:  335:        memcpy(static_cast<void *>(out), a, (N - 1) * sizeof(char16_t));
@@ -516,43 +540,27 @@ function _ZN13QConcatenableIA4_KDsE8appendToEPS0_RP5QChar called 0 returned 0% b
         -:  393:                typename QConcatenableEx<B>::ConvertTo
         -:  394:            >::ConvertTo;
         -:  395:    enum { ExactSize = QConcatenableEx<A>::ExactSize && QConcatenableEx<B>::ExactSize };
-    #####:  396:    static qsizetype size(const type &p)
+      14*:  396:    static qsizetype size(const type &p)
         -:  397:    {
-    #####:  398:        return QConcatenableEx<A>::size(p.a) + QConcatenableEx<B>::size(p.b);
+      14*:  398:        return QConcatenableEx<A>::size(p.a) + QConcatenableEx<B>::size(p.b);
 call    0 never executed
 call    1 never executed
 call    2 never executed
 call    3 never executed
 call    4 never executed
-call    5 never executed
+call    5 returned 14
+call    6 returned 14
+branch  7 taken 14 (fallthrough)
+branch  8 taken 0 (throw)
         -:  399:    }
-    #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
+      28*:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
         -:  401:    {
-    #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
-    #####:  403:        QConcatenableEx<B>::appendTo(p.b, out);
-    #####:  404:    }
+      28*:  402:        QConcatenableEx<A>::appendTo(p.a, out);
+      28*:  403:        QConcatenableEx<B>::appendTo(p.b, out);
+      28*:  404:    }
 ------------------
-_ZN13QConcatenableI14QStringBuilderI7QStringRA4_KDsEE8appendToI5QCharEEvRKS5_RPT_:
-function _ZN13QConcatenableI14QStringBuilderI7QStringRA4_KDsEE8appendToI5QCharEEvRKS5_RPT_ called 0 returned 0% blocks executed 0%
-    #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
-        -:  401:    {
-    #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
-call    0 never executed
-    #####:  403:        QConcatenableEx<B>::appendTo(p.b, out);
-call    0 never executed
-    #####:  404:    }
-------------------
-_ZN13QConcatenableI14QStringBuilderI7QStringDsEE8appendToI5QCharEEvRKS2_RPT_:
-function _ZN13QConcatenableI14QStringBuilderI7QStringDsEE8appendToI5QCharEEvRKS2_RPT_ called 0 returned 0% blocks executed 0%
-    #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
-        -:  401:    {
-    #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
-call    0 never executed
-    #####:  403:        QConcatenableEx<B>::appendTo(p.b, out);
-    #####:  404:    }
-------------------
-_ZN13QConcatenableI14QStringBuilderIS0_I7QStringRA4_KDsES1_EE8appendToI5QCharEEvRKS6_RPT_:
-function _ZN13QConcatenableI14QStringBuilderIS0_I7QStringRA4_KDsES1_EE8appendToI5QCharEEvRKS6_RPT_ called 0 returned 0% blocks executed 0%
+_ZN13QConcatenableI14QStringBuilderIRA35_KDsR7QStringEE8appendToI5QCharEEvRKS6_RPT_:
+function _ZN13QConcatenableI14QStringBuilderIRA35_KDsR7QStringEE8appendToI5QCharEEvRKS6_RPT_ called 0 returned 0% blocks executed 0%
     #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
         -:  401:    {
     #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
@@ -561,8 +569,35 @@ call    0 never executed
 call    0 never executed
     #####:  404:    }
 ------------------
-_ZN13QConcatenableI14QStringBuilderIS0_I7QStringDsES1_EE8appendToI5QCharEEvRKS3_RPT_:
-function _ZN13QConcatenableI14QStringBuilderIS0_I7QStringDsES1_EE8appendToI5QCharEEvRKS3_RPT_ called 0 returned 0% blocks executed 0%
+_ZN13QConcatenableI14QStringBuilderI7QStringN5QChar16SpecialCharacterEEE8appendToIS2_EEvRKS4_RPT_:
+function _ZN13QConcatenableI14QStringBuilderI7QStringN5QChar16SpecialCharacterEEE8appendToIS2_EEvRKS4_RPT_ called 14 returned 100% blocks executed 100%
+       14:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
+        -:  401:    {
+       14:  402:        QConcatenableEx<A>::appendTo(p.a, out);
+call    0 returned 14
+       14:  403:        QConcatenableEx<B>::appendTo(p.b, out);
+       14:  404:    }
+------------------
+_ZN13QConcatenableI14QStringBuilderIS0_IRA35_KDsR7QStringERA5_S1_EE8appendToI5QCharEEvRKS9_RPT_:
+function _ZN13QConcatenableI14QStringBuilderIS0_IRA35_KDsR7QStringERA5_S1_EE8appendToI5QCharEEvRKS9_RPT_ called 0 returned 0% blocks executed 0%
+    #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
+        -:  401:    {
+    #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
+call    0 never executed
+    #####:  403:        QConcatenableEx<B>::appendTo(p.b, out);
+    #####:  404:    }
+------------------
+_ZN13QConcatenableI14QStringBuilderIS0_I7QStringN5QChar16SpecialCharacterEERS2_EE8appendToIS2_EEvRKS6_RPT_:
+function _ZN13QConcatenableI14QStringBuilderIS0_I7QStringN5QChar16SpecialCharacterEERS2_EE8appendToIS2_EEvRKS6_RPT_ called 14 returned 100% blocks executed 100%
+       14:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
+        -:  401:    {
+       14:  402:        QConcatenableEx<A>::appendTo(p.a, out);
+call    0 returned 14
+       14:  403:        QConcatenableEx<B>::appendTo(p.b, out);
+       14:  404:    }
+------------------
+_ZN13QConcatenableI14QStringBuilderIS0_I7QStringN5QChar16SpecialCharacterEES1_EE8appendToIS2_EEvRKS5_RPT_:
+function _ZN13QConcatenableI14QStringBuilderIS0_I7QStringN5QChar16SpecialCharacterEES1_EE8appendToIS2_EEvRKS5_RPT_ called 0 returned 0% blocks executed 0%
     #####:  400:    template<typename T> static inline void appendTo(const type &p, T *&out)
         -:  401:    {
     #####:  402:        QConcatenableEx<A>::appendTo(p.a, out);
@@ -575,9 +610,9 @@ call    0 never executed
         -:  406:
         -:  407:template <typename A, typename B,
         -:  408:         typename = std::void_t<typename QConcatenableEx<A>::type, typename QConcatenableEx<B>::type>>
-    #####:  409:auto operator%(A &&a, B &&b)
+      14*:  409:auto operator%(A &&a, B &&b)
         -:  410:{
-    #####:  411:    return QStringBuilder<A, B>(std::forward<A>(a), std::forward<B>(b));
+      14*:  411:    return QStringBuilder<A, B>(std::forward<A>(a), std::forward<B>(b));
         -:  412:}
         -:  413:
         -:  414:// QT_USE_FAST_OPERATOR_PLUS was introduced in 4.7, QT_USE_QSTRINGBUILDER is to be used from 4.8 onwards
@@ -585,21 +620,20 @@ call    0 never executed
         -:  416:#if defined(QT_USE_FAST_OPERATOR_PLUS) || defined(QT_USE_QSTRINGBUILDER)
         -:  417:template <typename A, typename B,
         -:  418:         typename = std::void_t<typename QConcatenableEx<A>::type, typename QConcatenableEx<B>::type>>
-    #####:  419:auto operator+(A &&a, B &&b)
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
-call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
+      14*:  419:auto operator+(A &&a, B &&b)
+call    0 returned 14
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
         -:  420:{
-    #####:  421:    return std::forward<A>(a) % std::forward<B>(b);
+      14*:  421:    return std::forward<A>(a) % std::forward<B>(b);
 call    0 never executed
 branch  1 never executed (fallthrough)
 branch  2 never executed (throw)
-call    3 never executed
-branch  4 never executed (fallthrough)
-branch  5 never executed (throw)
+call    3 returned 14
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
         -:  422:}
         -:  423:#endif
         -:  424:

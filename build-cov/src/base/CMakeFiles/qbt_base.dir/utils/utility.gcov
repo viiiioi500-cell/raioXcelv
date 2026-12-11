@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/c++/16.2.0/utility
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// <utility> -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2026 Free Software Foundation, Inc.
@@ -117,28 +117,116 @@
         -:  113:  template <typename _Tp, typename _Up = _Tp>
         -:  114:    _GLIBCXX20_CONSTEXPR
         -:  115:    inline _Tp
-      14*:  116:    exchange(_Tp& __obj, _Up&& __new_val)
+      15*:  116:    exchange(_Tp& __obj, _Up&& __new_val)
 call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+call    1 never executed
+call    2 never executed
 call    3 never executed
 call    4 never executed
 call    5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed (throw)
-call    8 returned 6
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
         -:  117:    noexcept(__and_<is_nothrow_move_constructible<_Tp>,
         -:  118:		    is_nothrow_assignable<_Tp&, _Up>>::value)
-      14*:  119:    { return std::__exchange(__obj, std::forward<_Up>(__new_val)); }
+      15*:  119:    { return std::__exchange(__obj, std::forward<_Up>(__new_val)); }
 call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+call    1 never executed
+call    2 never executed
 call    3 never executed
 call    4 never executed
 call    5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed (throw)
-call    8 returned 6
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
         -:  120:#endif
         -:  121:
         -:  122:#ifdef  __cpp_lib_as_const // C++ >= 17

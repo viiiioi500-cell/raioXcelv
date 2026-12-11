@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qstringview.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
         -:    2:// Copyright (C) 2019 Mail.ru Group.
         -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
@@ -120,10 +120,10 @@
         -:  116:    }
         -:  117:
         -:  118:    template <typename Char>
-        2:  119:    static const storage_type *castHelper(const Char *str) noexcept
+       8*:  119:    static const storage_type *castHelper(const Char *str) noexcept
         -:  120:    { return reinterpret_cast<const storage_type*>(str); }
-    #####:  121:    static constexpr const storage_type *castHelper(const storage_type *str) noexcept
-    #####:  122:    { return str; }
+        -:  121:    static constexpr const storage_type *castHelper(const storage_type *str) noexcept
+        -:  122:    { return str; }
         -:  123:
         -:  124:public:
         -:  125:    constexpr QStringView() noexcept {}
@@ -131,19 +131,19 @@
         -:  127:        : QStringView() {}
         -:  128:
         -:  129:    template <typename Char, if_compatible_char<Char> = true>
-       2*:  130:    constexpr QStringView(const Char *str, qsizetype len)
+       8*:  130:    constexpr QStringView(const Char *str, qsizetype len)
         -:  131:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
         -:  132:        : m_data(castHelper(str)),
         -:  133:          m_size((Q_PRE(len >= 0), Q_PRE(str || !len), len))
         -:  134:#else
-       2*:  135:        : m_size((Q_PRE(len >= 0), Q_PRE(str || !len), len)),
-       2*:  136:          m_data(castHelper(str))
+       8*:  135:        : m_size((Q_PRE(len >= 0), Q_PRE(str || !len), len)),
+       8*:  136:          m_data(castHelper(str))
         -:  137:#endif
         -:  138:    {}
         -:  139:
         -:  140:    template <typename Char, if_compatible_char<Char> = true>
-    #####:  141:    constexpr QStringView(const Char *f, const Char *l)
-    #####:  142:        : QStringView(f, l - f) {}
+        -:  141:    constexpr QStringView(const Char *f, const Char *l)
+        -:  142:        : QStringView(f, l - f) {}
         -:  143:
         -:  144:#ifdef Q_QDOC
         -:  145:    template <typename Char, size_t N>
@@ -165,16 +165,25 @@
         -:  161:    QStringView(const QString &str) noexcept;
         -:  162:#else
         -:  163:    template <typename String, if_compatible_qstring_like<String> = true>
-        2:  164:    QStringView(const String &str) noexcept
-branch  0 taken 0 (fallthrough)
-branch  1 taken 1
-branch  2 taken 0 (fallthrough)
-branch  3 taken 1
-        1:  165:        : QStringView{str.begin(), str.size()} {}
-call    0 returned 1
-branch  1 taken 0 (fallthrough)
-branch  2 taken 1
-call    3 returned 1
+    #####:  164:    QStringView(const String &str) noexcept
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
+    #####:  165:        : QStringView{str.begin(), str.size()} {}
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+call    7 never executed
+call    8 never executed
         -:  166:#endif
         -:  167:
         -:  168:    template <typename Container, if_compatible_container<Container> = true>
@@ -197,18 +206,19 @@ call    3 returned 1
         -:  185:        // -1 to deal with the pointer one-past-the-end;
         -:  186:        return QtPrivate::MaxAllocSize / sizeof(storage_type) - 1;
         -:  187:    }
-      16*:  188:    [[nodiscard]] constexpr qsizetype size() const noexcept
+       8*:  188:    [[nodiscard]] constexpr qsizetype size() const noexcept
         -:  189:    {
-      16*:  190:        constexpr size_t MaxSize = maxSize();
-      16*:  191:        Q_PRESUME(size_t(m_size) <= MaxSize);
-call    0 returned 16
-      16*:  192:        return m_size;
-call    0 returned 16
+       8*:  190:        constexpr size_t MaxSize = maxSize();
+       8*:  191:        Q_PRESUME(size_t(m_size) <= MaxSize);
+call    0 never executed
+call    1 returned 8
+       8*:  192:        return m_size;
+call    0 never executed
+call    1 returned 8
         -:  193:    }
-      16*:  194:    [[nodiscard]] const_pointer data() const noexcept { return reinterpret_cast<const_pointer>(m_data); }
-call    0 returned 16
+        -:  194:    [[nodiscard]] const_pointer data() const noexcept { return reinterpret_cast<const_pointer>(m_data); }
         -:  195:    [[nodiscard]] const_pointer constData() const noexcept { return data(); }
-    #####:  196:    [[nodiscard]] constexpr const storage_type *utf16() const noexcept { return m_data; }
+        -:  196:    [[nodiscard]] constexpr const storage_type *utf16() const noexcept { return m_data; }
         -:  197:
         -:  198:    [[nodiscard]] constexpr QChar operator[](qsizetype n) const
         -:  199:    { verify(n, 1); return QChar(m_data[n]); }
@@ -246,17 +256,14 @@ call    0 returned 16
         -:  231:        return QStringView(m_data + m_size - n, n);
         -:  232:    }
         -:  233:
-    #####:  234:    [[nodiscard]] constexpr QStringView first(qsizetype n) const noexcept
-    #####:  235:    { verify(0, n); return sliced(0, n); }
+        -:  234:    [[nodiscard]] constexpr QStringView first(qsizetype n) const noexcept
+        -:  235:    { verify(0, n); return sliced(0, n); }
         -:  236:    [[nodiscard]] constexpr QStringView last(qsizetype n) const noexcept
         -:  237:    { verify(0, n); return sliced(size() - n, n); }
         -:  238:    [[nodiscard]] constexpr QStringView sliced(qsizetype pos) const noexcept
         -:  239:    { verify(pos, 0); return QStringView(m_data + pos, size() - pos); }
-    #####:  240:    [[nodiscard]] constexpr QStringView sliced(qsizetype pos, qsizetype n) const noexcept
-    #####:  241:    { verify(pos, n); return QStringView(m_data + pos, n); }
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+        -:  240:    [[nodiscard]] constexpr QStringView sliced(qsizetype pos, qsizetype n) const noexcept
+        -:  241:    { verify(pos, n); return QStringView(m_data + pos, n); }
         -:  242:    [[nodiscard]] constexpr QStringView chopped(qsizetype n) const noexcept
         -:  243:    { verify(0, n); return sliced(0, m_size - n); }
         -:  244:
@@ -265,17 +272,7 @@ branch  2 never executed (throw)
         -:  247:    constexpr void chop(qsizetype n) noexcept
         -:  248:    { verify(0, n); m_size -= n; }
         -:  249:
-      16*:  250:    [[nodiscard]] QStringView trimmed() const noexcept { return QtPrivate::trimmed(*this); }
-call    0 never executed
-call    1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed (throw)
-call    4 never executed
-branch  5 never executed (fallthrough)
-branch  6 never executed (throw)
-call    7 returned 16
-branch  8 taken 16 (fallthrough)
-branch  9 taken 0 (throw)
+        -:  250:    [[nodiscard]] QStringView trimmed() const noexcept { return QtPrivate::trimmed(*this); }
         -:  251:
         -:  252:    constexpr QStringView &slice(qsizetype pos)
         -:  253:    { *this = sliced(pos); return *this; }
@@ -311,17 +308,25 @@ branch  9 taken 0 (throw)
         -:  283:
         -:  284:    [[nodiscard]] inline int localeAwareCompare(QStringView other) const;
         -:  285:
-        -:  286:    [[nodiscard]] bool startsWith(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+    #####:  286:    [[nodiscard]] bool startsWith(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
         -:  287:    {
         -:  288:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
         -:  289:        if (__builtin_constant_p(s.m_size) && s.size() == 1)
         -:  290:            return startsWith(s.front(), cs);
         -:  291:#endif
-        -:  292:        return QtPrivate::startsWith(*this, s, cs);
+    #####:  292:        return QtPrivate::startsWith(*this, s, cs);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
         -:  293:    }
         -:  294:    [[nodiscard]] inline bool startsWith(QLatin1StringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept;
-    #####:  295:    [[nodiscard]] bool startsWith(QChar c) const noexcept
-    #####:  296:    { return !empty() && front() == c; }
+        -:  295:    [[nodiscard]] bool startsWith(QChar c) const noexcept
+        -:  296:    { return !empty() && front() == c; }
         -:  297:    [[nodiscard]] bool startsWith(QChar c, Qt::CaseSensitivity cs) const noexcept
         -:  298:    {
         -:  299:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
@@ -331,13 +336,15 @@ branch  9 taken 0 (throw)
         -:  303:        return QtPrivate::startsWith(*this, QStringView(&c, 1), cs);
         -:  304:    }
         -:  305:
-        -:  306:    [[nodiscard]] bool endsWith(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+    #####:  306:    [[nodiscard]] bool endsWith(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
         -:  307:    {
         -:  308:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
         -:  309:        if (__builtin_constant_p(s.m_size) && s.size() == 1)
         -:  310:            return endsWith(s.front(), cs);
         -:  311:#endif
-        -:  312:        return QtPrivate::endsWith(*this, s, cs);
+    #####:  312:        return QtPrivate::endsWith(*this, s, cs);
+branch  0 never executed (fallthrough)
+branch  1 never executed
         -:  313:    }
         -:  314:    [[nodiscard]] inline bool endsWith(QLatin1StringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept;
         -:  315:    [[nodiscard]] bool endsWith(QChar c) const noexcept
@@ -351,29 +358,24 @@ branch  9 taken 0 (throw)
         -:  323:        return QtPrivate::endsWith(*this, QStringView(&c, 1), cs);
         -:  324:    }
         -:  325:
-    #####:  326:    [[nodiscard]] qsizetype indexOf(QChar c, qsizetype from = 0, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
-    #####:  327:    { return QtPrivate::findString(*this, from, c.unicode(), cs); }
-call    0 never executed
-call    1 never executed
-branch  2 never executed (fallthrough)
-branch  3 never executed (throw)
-        -:  328:    [[nodiscard]] qsizetype indexOf(QStringView s, qsizetype from = 0, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+        -:  326:    [[nodiscard]] qsizetype indexOf(QChar c, qsizetype from = 0, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+        -:  327:    { return QtPrivate::findString(*this, from, c.unicode(), cs); }
+    #####:  328:    [[nodiscard]] qsizetype indexOf(QStringView s, qsizetype from = 0, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
         -:  329:    {
         -:  330:#if (!defined(Q_CC_GNU_ONLY) || Q_CC_GNU_ONLY >= 1700) && __has_builtin(__builtin_constant_p)
         -:  331:        if (__builtin_constant_p(s.m_size) && s.size() == 1)
         -:  332:            return indexOf(s.front(), from, cs);
         -:  333:#endif
-        -:  334:        return QtPrivate::findString(*this, from, s, cs);
+    #####:  334:        return QtPrivate::findString(*this, from, s, cs);
         -:  335:    }
         -:  336:    [[nodiscard]] inline qsizetype indexOf(QLatin1StringView s, qsizetype from = 0, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept;
         -:  337:
-    #####:  338:    [[nodiscard]] bool contains(QChar c, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
-    #####:  339:    { return indexOf(c, 0, cs) != qsizetype(-1); }
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed
-        -:  340:    [[nodiscard]] bool contains(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
-        -:  341:    { return indexOf(s, 0, cs) != qsizetype(-1); }
+        -:  338:    [[nodiscard]] bool contains(QChar c, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+        -:  339:    { return indexOf(c, 0, cs) != qsizetype(-1); }
+    #####:  340:    [[nodiscard]] bool contains(QStringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
+    #####:  341:    { return indexOf(s, 0, cs) != qsizetype(-1); }
+branch  0 never executed (fallthrough)
+branch  1 never executed
         -:  342:    [[nodiscard]] inline bool contains(QLatin1StringView s, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept;
         -:  343:
         -:  344:    [[nodiscard]] qsizetype count(QChar c, Qt::CaseSensitivity cs = Qt::CaseSensitive) const noexcept
@@ -470,16 +472,17 @@ branch  2 never executed
         -:  435:#endif
         -:  436:
         -:  437:    // QStringView <> QStringView
-        -:  438:    friend bool comparesEqual(const QStringView &lhs, const QStringView &rhs) noexcept
-        -:  439:    { return lhs.size() == rhs.size() && QtPrivate::equalStrings(lhs, rhs); }
+    #####:  438:    friend bool comparesEqual(const QStringView &lhs, const QStringView &rhs) noexcept
+    #####:  439:    { return lhs.size() == rhs.size() && QtPrivate::equalStrings(lhs, rhs); }
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
         -:  440:    friend Qt::strong_ordering
-function _Z15compareThreeWayRK11QStringViewS1_ called 1 returned 100% blocks executed 50%
-        1:  441:    compareThreeWay(const QStringView &lhs, const QStringView &rhs) noexcept
+        -:  441:    compareThreeWay(const QStringView &lhs, const QStringView &rhs) noexcept
         -:  442:    {
-        1:  443:        const int res = QtPrivate::compareStrings(lhs, rhs);
-        1:  444:        return Qt::compareThreeWay(res, 0);
-branch  0 taken 0 (fallthrough)
-branch  1 taken 1
+        -:  443:        const int res = QtPrivate::compareStrings(lhs, rhs);
+        -:  444:        return Qt::compareThreeWay(res, 0);
         -:  445:    }
         -:  446:    Q_DECLARE_STRONGLY_ORDERED(QStringView)
         -:  447:
@@ -493,9 +496,8 @@ branch  1 taken 1
         -:  455:    //
         -:  456:    // STL compatibility API:
         -:  457:    //
-    #####:  458:    [[nodiscard]] const_iterator begin()   const noexcept { return data(); }
-    #####:  459:    [[nodiscard]] const_iterator end()     const noexcept { return data() + size(); }
-call    0 never executed
+        -:  458:    [[nodiscard]] const_iterator begin()   const noexcept { return data(); }
+        -:  459:    [[nodiscard]] const_iterator end()     const noexcept { return data() + size(); }
         -:  460:    [[nodiscard]] const_iterator cbegin()  const noexcept { return begin(); }
         -:  461:    [[nodiscard]] const_iterator cend()    const noexcept { return end(); }
         -:  462:    [[nodiscard]] const_reverse_iterator rbegin()  const noexcept { return const_reverse_iterator(end()); }
@@ -503,11 +505,8 @@ call    0 never executed
         -:  464:    [[nodiscard]] const_reverse_iterator crbegin() const noexcept { return rbegin(); }
         -:  465:    [[nodiscard]] const_reverse_iterator crend()   const noexcept { return rend(); }
         -:  466:
-    #####:  467:    [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
-call    0 never executed
-    #####:  468:    [[nodiscard]] constexpr QChar front() const { return Q_PRE(!empty()), QChar(m_data[0]); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  467:    [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
+        -:  468:    [[nodiscard]] constexpr QChar front() const { return Q_PRE(!empty()), QChar(m_data[0]); }
         -:  469:    [[nodiscard]] constexpr QChar back()  const { return Q_PRE(!empty()), QChar(m_data[m_size - 1]); }
         -:  470:
         -:  471:    [[nodiscard]] constexpr Q_IMPLICIT operator std::u16string_view() const noexcept
@@ -521,15 +520,9 @@ branch  1 never executed
         -:  479:    [[nodiscard]] const_iterator constBegin() const noexcept { return begin(); }
         -:  480:    [[nodiscard]] const_iterator constEnd() const noexcept { return end(); }
         -:  481:    [[nodiscard]] constexpr bool isNull() const noexcept { return !m_data; }
-    #####:  482:    [[nodiscard]] constexpr bool isEmpty() const noexcept { return empty(); }
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed
-    #####:  483:    [[nodiscard]] constexpr qsizetype length() const noexcept
-    #####:  484:    { return size(); }
-call    0 never executed
-branch  1 never executed
-branch  2 never executed
+        -:  482:    [[nodiscard]] constexpr bool isEmpty() const noexcept { return empty(); }
+        -:  483:    [[nodiscard]] constexpr qsizetype length() const noexcept
+        -:  484:    { return size(); }
         -:  485:    [[nodiscard]] constexpr QChar first() const { return front(); }
         -:  486:    [[nodiscard]] constexpr QChar last()  const { return back(); }
         -:  487:private:
@@ -575,39 +568,36 @@ branch  2 never executed
         -:  527:template <typename QStringLike, typename std::enable_if<
         -:  528:    std::is_same<QStringLike, QString>::value,
         -:  529:    bool>::type = true>
-        -:  530:inline QStringView qToStringViewIgnoringNull(const QStringLike &s) noexcept
-        -:  531:{ return QStringView(s.begin(), s.size()); }
-        -:  532:
-function _ZN9QtPrivate10findStringE11QStringViewx5QCharN2Qt15CaseSensitivityE called 0 returned 0% blocks executed 0%
-    #####:  533:qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
-        -:  534:{
-    #####:  535:    const qsizetype size = str.size();
+       8*:  530:inline QStringView qToStringViewIgnoringNull(const QStringLike &s) noexcept
 call    0 never executed
-    #####:  536:    if (from < 0)
+call    1 returned 8
+      16*:  531:{ return QStringView(s.begin(), s.size()); }
 branch  0 never executed (fallthrough)
 branch  1 never executed
-    #####:  537:        from += size;
-    #####:  538:    if (size_t(from) < size_t(size)) {
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  539:        const char16_t *s = str.utf16();
-    #####:  540:        char16_t c = ch.unicode();
-    #####:  541:        const char16_t *n = s + from;
-    #####:  542:        const char16_t *e = s + size;
-    #####:  543:        if (cs == Qt::CaseSensitive)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  544:            n = qustrchr(QStringView(n, e), c);
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 taken 8 (fallthrough)
+branch  5 taken 0
+branch  6 taken 8 (fallthrough)
+branch  7 taken 0
+        -:  532:
+        -:  533:qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
+        -:  534:{
+        -:  535:    const qsizetype size = str.size();
+        -:  536:    if (from < 0)
+        -:  537:        from += size;
+        -:  538:    if (size_t(from) < size_t(size)) {
+        -:  539:        const char16_t *s = str.utf16();
+        -:  540:        char16_t c = ch.unicode();
+        -:  541:        const char16_t *n = s + from;
+        -:  542:        const char16_t *e = s + size;
+        -:  543:        if (cs == Qt::CaseSensitive)
+        -:  544:            n = qustrchr(QStringView(n, e), c);
         -:  545:        else
-    #####:  546:            n = qustrcasechr(QStringView(n, e), c);
-    #####:  547:        if (n != e) {
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  548:            qsizetype ret = n - s;
-    #####:  549:            Q_PRESUME(ret >= 0);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
+        -:  546:            n = qustrcasechr(QStringView(n, e), c);
+        -:  547:        if (n != e) {
+        -:  548:            qsizetype ret = n - s;
+        -:  549:            Q_PRESUME(ret >= 0);
         -:  550:            return ret;
         -:  551:        }
         -:  552:    }
