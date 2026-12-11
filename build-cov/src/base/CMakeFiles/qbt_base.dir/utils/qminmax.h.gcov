@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qminmax.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2022 The Qt Company Ltd.
         -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
         -:    3:// Qt-Security score:significant reason:default
@@ -41,12 +41,12 @@ branch  1 never executed
         -:   35:    return (_a < _b) ? _a : _b;
         -:   36:}
         -:   37:template <typename T, typename U>
-    #####:   38:constexpr inline QTypeTraits::Promoted<T, U> qMax(const T &a, const U &b)
+        -:   38:constexpr inline QTypeTraits::Promoted<T, U> qMax(const T &a, const U &b)
         -:   39:{
         -:   40:    using P = QTypeTraits::Promoted<T, U>;
-    #####:   41:    P _a = a;
-    #####:   42:    P _b = b;
-    #####:   43:    return (_a < _b) ? _b : _a;
+        -:   41:    P _a = a;
+        -:   42:    P _b = b;
+        -:   43:    return (_a < _b) ? _b : _a;
         -:   44:}
         -:   45:template <typename T, typename U>
         -:   46:constexpr inline QTypeTraits::Promoted<T, U> qBound(const T &min, const U &val, const T &max)
