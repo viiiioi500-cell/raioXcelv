@@ -1,0 +1,21 @@
+arquivo,classe,metodo,assercoes_runtime,static_assert,lacos,linhas_de_dados,auxiliar,assercoes_auxiliar,casos,macros
+test/testalgorithm.cpp,TestAlgorithm,testHasMappedType,0,7,0,0,,0,0,
+test/testbittorrentpeeraddress.cpp,TestBittorrentPeerAddress,testParse,5,0,0,0,,0,0,QCOMPARE+5
+test/testbittorrentpeeraddress.cpp,TestBittorrentPeerAddress,testOperatorLessThan,8,0,0,0,,0,0,QCOMPARE_EQ+8
+test/testbittorrenttorrentdescriptor.cpp,TestBittorrentTorrentDescriptor,testParseMagnetFiltersUnsupportedTrackers,5,0,2,0,,0,0,QCOMPARE+4 QVERIFY+1
+test/testbittorrenttrackerentry.cpp,TestBittorrentTrackerEntry,testParseTrackerEntries,10,0,0,0,,0,0,QVERIFY+10
+test/testconceptsexplicitlyconvertibleto.cpp,TestExplicitlyConvertibleTo,testExplicitlyConvertibleTo,0,2,0,0,,0,0,
+test/testconceptsstringable.cpp,TestConceptsStringable,testStringable,0,4,0,0,,0,0,
+test/testglobal.cpp,TestGlobal,testAsConst,4,2,0,0,,0,0,QCOMPARE+4
+test/testhttprequestparser.cpp,TestHttpRequestParser,testQueryParameters,4,0,0,10,,0,0,QCOMPARE+3 QVERIFY+1
+test/testorderedset.cpp,TestOrderedSet,testRemove,10,0,0,0,,0,0,QCOMPARE+3 QVERIFY+7
+test/testpath.cpp,TestPath,testIsValid,84,0,1,0,,0,0,QCOMPARE+84
+test/testutilsbytearray.cpp,TestUtilsByteArray,testSplitToViews,4,0,2,0,,0,0,QCOMPARE+4
+test/testutilsbytearray.cpp,TestUtilsByteArray,testUnquote,17,0,0,0,,0,0,QCOMPARE+17
+test/testutilscompare.cpp,TestUtilsCompare,testNaturalCompareCaseInsensitive,0,0,1,0,testCompare,3,29,
+test/testutilsdict.cpp,TestUtilsDict,testDictTake,22,0,0,0,,0,0,QCOMPARE+4 QVERIFY+18
+test/testutilsfs.cpp,TestUtilsFs,testToValidFileName,4,0,0,0,,0,0,QCOMPARE+4
+test/testutilsgzip.cpp,TestUtilsGzip,testDecompress,4,0,0,0,,0,0,QCOMPARE_NE+1 QCOMPARE+1 QVERIFY+2
+test/testutilsio.cpp,TestUtilsIO,testReadFile,25,0,0,0,,0,0,QCOMPARE+25
+test/testutilsmisc.cpp,TestUtilsMisc,testfriendlyUnitCompact,11,0,0,0,,0,0,QCOMPARE+11
+test/testutilsnet.cpp,TestUtilsNet,testResolveForwardedClientAddress,14,0,0,0,,0,0,QCOMPARE+14

@@ -1,0 +1,158 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qalgorithms.h
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright (C) 2020 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:significant reason:default
+        -:    4:
+        -:    5:#ifndef QALGORITHMS_H
+        -:    6:#define QALGORITHMS_H
+        -:    7:
+        -:    8:#if 0
+        -:    9:#pragma qt_class(QtAlgorithms)
+        -:   10:#endif
+        -:   11:
+        -:   12:#include <QtCore/qglobal.h>
+        -:   13:#include <QtCore/q20bit.h>
+        -:   14:#include <QtCore/q20functional.h>
+        -:   15:#include <type_traits>
+        -:   16:
+        -:   17:#define QT_HAS_CONSTEXPR_BITOPS
+        -:   18:
+        -:   19:QT_BEGIN_NAMESPACE
+        -:   20:
+        -:   21:template <typename ForwardIterator>
+        -:   22:Q_OUTOFLINE_TEMPLATE void qDeleteAll(ForwardIterator begin, ForwardIterator end)
+        -:   23:{
+        -:   24:    while (begin != end) {
+        -:   25:        delete *begin;
+        -:   26:        ++begin;
+        -:   27:    }
+        -:   28:}
+        -:   29:
+        -:   30:template <typename Container>
+        -:   31:inline void qDeleteAll(const Container &c)
+        -:   32:{
+        -:   33:    qDeleteAll(c.begin(), c.end());
+        -:   34:}
+        -:   35:
+        -:   36:
+        -:   37:Q_DECL_CONST_FUNCTION constexpr inline uint qPopulationCount(quint32 v) noexcept
+        -:   38:{
+        -:   39:    return q20::popcount(v);
+        -:   40:}
+        -:   41:
+        -:   42:Q_DECL_CONST_FUNCTION constexpr inline uint qPopulationCount(quint8 v) noexcept
+        -:   43:{
+        -:   44:    return q20::popcount(v);
+        -:   45:}
+        -:   46:
+        -:   47:Q_DECL_CONST_FUNCTION constexpr inline uint qPopulationCount(quint16 v) noexcept
+        -:   48:{
+        -:   49:    return q20::popcount(v);
+        -:   50:}
+        -:   51:
+        -:   52:Q_DECL_CONST_FUNCTION constexpr inline uint qPopulationCount(quint64 v) noexcept
+        -:   53:{
+        -:   54:    return q20::popcount(v);
+        -:   55:}
+        -:   56:
+        -:   57:Q_DECL_CONST_FUNCTION constexpr inline uint qPopulationCount(long unsigned int v) noexcept
+        -:   58:{
+        -:   59:    return q20::popcount(v);
+        -:   60:}
+        -:   61:
+        -:   62:constexpr inline uint qCountTrailingZeroBits(quint32 v) noexcept
+        -:   63:{
+        -:   64:    return q20::countr_zero(v);
+        -:   65:}
+        -:   66:
+        -:   67:constexpr inline uint qCountTrailingZeroBits(quint8 v) noexcept
+        -:   68:{
+        -:   69:    return q20::countr_zero(v);
+        -:   70:}
+        -:   71:
+        -:   72:constexpr inline uint qCountTrailingZeroBits(quint16 v) noexcept
+        -:   73:{
+        -:   74:    return q20::countr_zero(v);
+        -:   75:}
+        -:   76:
+        -:   77:constexpr inline uint qCountTrailingZeroBits(quint64 v) noexcept
+        -:   78:{
+        -:   79:    return q20::countr_zero(v);
+        -:   80:}
+        -:   81:
+        -:   82:constexpr inline uint qCountTrailingZeroBits(unsigned long v) noexcept
+        -:   83:{
+        -:   84:    return q20::countr_zero(v);
+        -:   85:}
+        -:   86:
+        -:   87:constexpr inline uint qCountLeadingZeroBits(quint32 v) noexcept
+        -:   88:{
+        -:   89:    return q20::countl_zero(v);
+        -:   90:}
+        -:   91:
+        -:   92:constexpr inline uint qCountLeadingZeroBits(quint8 v) noexcept
+        -:   93:{
+        -:   94:    return q20::countl_zero(v);
+        -:   95:}
+        -:   96:
+        -:   97:constexpr inline uint qCountLeadingZeroBits(quint16 v) noexcept
+        -:   98:{
+        -:   99:    return q20::countl_zero(v);
+        -:  100:}
+        -:  101:
+    #####:  102:constexpr inline uint qCountLeadingZeroBits(quint64 v) noexcept
+        -:  103:{
+    #####:  104:    return q20::countl_zero(v);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+        -:  105:}
+        -:  106:
+        -:  107:constexpr inline uint qCountLeadingZeroBits(unsigned long v) noexcept
+        -:  108:{
+        -:  109:    return q20::countl_zero(v);
+        -:  110:}
+        -:  111:
+        -:  112:template <typename InputIterator, typename Result, typename Separator = Result,
+        -:  113:          typename Projection = q20::identity>
+        -:  114:Result qJoin(InputIterator first, InputIterator last, Result init, const Separator &separator = {},
+        -:  115:             Projection p = {})
+        -:  116:{
+        -:  117:    if (first != last) {
+        -:  118:        init += std::invoke(p, *first);
+        -:  119:        ++first;
+        -:  120:    }
+        -:  121:
+        -:  122:    while (first != last) {
+        -:  123:        init += separator;
+        -:  124:        init += std::invoke(p, *first);
+        -:  125:        ++first;
+        -:  126:    }
+        -:  127:
+        -:  128:    return init;
+        -:  129:}
+        -:  130:
+        -:  131:namespace QtPrivate {
+        -:  132:
+        -:  133:template <typename T>
+        -:  134:constexpr
+        -:  135:std::enable_if_t<std::conjunction_v<std::is_integral<T>, std::is_unsigned<T>>, int>
+        -:  136:log2i(T x)
+        -:  137:{
+        -:  138:    // Integral -> int version of std::log2():
+        -:  139:    Q_ASSERT(x > 0); // Q_PRE
+        -:  140:    // C++20: return std::bit_width(x) - 1
+        -:  141:    return int(sizeof(T) * 8 - 1 - qCountLeadingZeroBits(x));
+        -:  142:}
+        -:  143:
+        -:  144:} // namespace QtPrivate
+        -:  145:
+        -:  146:QT_END_NAMESPACE
+        -:  147:
+        -:  148:#endif // QALGORITHMS_H

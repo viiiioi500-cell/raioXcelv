@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>geoipmanager.h - src/base/net</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+    <script src="index.js" charset="UTF-8"></script>
+  </head>
+
+  <body>
+    <div class="Layout-main">
+      <div class="Layout-main-centered-lg" style="max-width: 1280px;">
+        <div class="d-flex flex-justify-center">
+          <h1>
+            <a href="index.html" style="cursor: default; text-decoration: none">
+              src/base/net
+            </a>
+          </h1>
+        </div>
+        <hr class="block-separator"/>
+        <header>
+<div id="summary-index.geoipmanager.h.ab5722c7fa257884f50a8b7bf5d831af.html">
+  <div class="containter-xl clearfix">
+    <div class="col-sm-12 col-lg-9 float-left d-flex flex-column pl-3">
+      <div class="d-flex">
+        <div class="mr-2 color-fg-accent transy-2">
+          <svg aria-label="Directory" aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-file-directory-fill hx_color-icon-directory">
+            <path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path>
+          </svg>
+        </div>
+        <span>src/base/net/</span>
+      </div>
+      <div class="d-flex flex-wrap" style="margin-bottom: 2px;">
+        <div class="mr-2" style="min-width: 70px;">Coverage:</div>
+        <div class="IssueLabel coverage-low color-fg-on-emphasis mr-1">low: &ge; 0%</div>
+        <div class="IssueLabel coverage-medium color-fg-on-emphasis mr-1">medium: &ge; 75.0%</div>
+        <div class="IssueLabel coverage-high color-fg-on-emphasis mr-1">high: &ge; 90.0%</div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-3 float-left d-flex flex-column text-right flex-justify-end pr-3">
+      <div class="d-flex">
+        <div class="mr-2">Lines:</div>
+        <div class="mr-2" style="margin: auto;">0 / 1</div>
+        <div class="Label--minw"><span class="coverage-none IssueLabel color-fg-on-emphasis mr-1">0.0%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Branches:</div>
+        <div class="mr-2" style="margin: auto;">0 / 511</div>
+        <div class="Label--minw"><span class="coverage-none IssueLabel color-fg-on-emphasis mr-1">0.0%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Functions:</div>
+        <div class="mr-2" style="margin: auto;">-</div>
+        <div class="Label--minw"><span class="coverage-unknown IssueLabel color-fg-on-emphasis mr-1">-%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+        </header>
+        <hr/>
+        <nav>
+
+        </nav>
+        <main>
+<div class="Box m-3">
+  <div class="Box-header d-flex flex-space-between sticky">
+    geoipmanager.h
+    <div class="toggle-buttons">
+      <button type="button" class="button_toggle_uncoveredLine show_uncoveredLine" value="uncoveredLine" title="Toggle uncovered lines">1 uncovered</button>
+    </div>
+    <div class="nav">
+      <a class="nav prev" href="index.geoipmanager.cpp.4abba315b0baa458ee2c325bcb0f8681.html"></a>
+      <a class="nav index" href="index.html"></a>
+      <a class="nav next" href="index.portforwarder.cpp.fb7ea888fdd7922ced54f62288b6a3ff.html"></a>
+    </div>
+  </div>
+  <div class="source-table-container">
+    <table class="text-mono text-small" style="width:100%;">
+      <tr>
+        <th class="p-2">Line</th>
+        <th class="p-2">Branch</th>
+        <th class="p-2">Exec</th>
+        <th class="p-2 text-left" style="width: 100%;">Source</th>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L1" href="#L1">1</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm">/*</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L2" href="#L2">2</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Bittorrent Client using Qt and libtorrent.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L3" href="#L3">3</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2015  Vladimir Golovnev &lt;glassez@yandex.ru&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L4" href="#L4">4</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2010  Christophe Dumez &lt;chris@qbittorrent.org&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L5" href="#L5">5</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L6" href="#L6">6</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is free software; you can redistribute it and/or</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L7" href="#L7">7</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify it under the terms of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L8" href="#L8">8</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * as published by the Free Software Foundation; either version 2</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L9" href="#L9">9</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * of the License, or (at your option) any later version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L10" href="#L10">10</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L11" href="#L11">11</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is distributed in the hope that it will be useful,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L12" href="#L12">12</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but WITHOUT ANY WARRANTY; without even the implied warranty of</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L13" href="#L13">13</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L14" href="#L14">14</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * GNU General Public License for more details.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L15" href="#L15">15</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L16" href="#L16">16</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * You should have received a copy of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L17" href="#L17">17</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * along with this program; if not, write to the Free Software</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L18" href="#L18">18</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L19" href="#L19">19</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L20" href="#L20">20</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * In addition, as a special exception, the copyright holders give permission to</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L21" href="#L21">21</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * link this program with the OpenSSL project&#39;s &quot;OpenSSL&quot; library (or with</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L22" href="#L22">22</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modified versions of it that use the same license as the &quot;OpenSSL&quot; library),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L23" href="#L23">23</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * and distribute the linked executables. You must obey the GNU General Public</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L24" href="#L24">24</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * License in all respects for all of the code used other than &quot;OpenSSL&quot;.  If you</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L25" href="#L25">25</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify file(s), you may extend this exception to your version of the file(s),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L26" href="#L26">26</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but you are not obligated to do so. If you do not wish to do so, delete this</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L27" href="#L27">27</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * exception statement from your version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L28" href="#L28">28</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> */</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L29" href="#L29">29</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L30" href="#L30">30</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#pragma once</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L31" href="#L31">31</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L32" href="#L32">32</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QObject&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L33" href="#L33">33</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L34" href="#L34">34</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">class</span><span class="w"> </span><span class="n">QHostAddress</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L35" href="#L35">35</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">class</span><span class="w"> </span><span class="n">QString</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L36" href="#L36">36</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L37" href="#L37">37</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">class</span><span class="w"> </span><span class="n">GeoIPDatabase</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L38" href="#L38">38</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L39" href="#L39">39</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">namespace</span><span class="w"> </span><span class="n">Net</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L40" href="#L40">40</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L41" href="#L41">41</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">DownloadResult</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L42" href="#L42">42</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L43" href="#L43">43</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">class</span><span class="w"> </span><span class="n">GeoIPManager</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">public</span><span class="w"> </span><span class="n">QObject</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L44" href="#L44">44</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L45" href="#L45">45</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/511</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 7 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  6 &rightarrow; 2021 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 9 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  8 &rightarrow; 2017 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  10 &rightarrow; 11 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  10 &rightarrow; 2013 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 12 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  11 &rightarrow; 129 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 13 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 2009 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 15 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  14 &rightarrow; 2005 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 17 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 60 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 2001 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 19 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  18 &rightarrow; 1997 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  20 &rightarrow; 21 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  20 &rightarrow; 1993 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  22 &rightarrow; 23 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  22 &rightarrow; 1989 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  24 &rightarrow; 25 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  24 &rightarrow; 1985 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  26 &rightarrow; 27 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  26 &rightarrow; 1981 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  28 &rightarrow; 29 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  28 &rightarrow; 60 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  28 &rightarrow; 1977 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  30 &rightarrow; 31 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  30 &rightarrow; 1973 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  31 &rightarrow; 32 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  31 &rightarrow; 127 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  32 &rightarrow; 33 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  32 &rightarrow; 1969 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  34 &rightarrow; 35 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  34 &rightarrow; 1965 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  36 &rightarrow; 37 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  36 &rightarrow; 1961 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  38 &rightarrow; 39 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  38 &rightarrow; 1957 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  40 &rightarrow; 41 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  40 &rightarrow; 1953 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  42 &rightarrow; 43 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  42 &rightarrow; 1949 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  44 &rightarrow; 45 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  44 &rightarrow; 1945 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  46 &rightarrow; 47 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  46 &rightarrow; 1941 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  48 &rightarrow; 49 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  48 &rightarrow; 1937 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  50 &rightarrow; 51 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  50 &rightarrow; 1933 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  52 &rightarrow; 53 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  52 &rightarrow; 1929 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  54 &rightarrow; 55 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  54 &rightarrow; 1925 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  55 &rightarrow; 56 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  55 &rightarrow; 116 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  56 &rightarrow; 57 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  56 &rightarrow; 1921 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  58 &rightarrow; 59 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  58 &rightarrow; 1917 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  59 &rightarrow; 60 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  59 &rightarrow; 116 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  60 &rightarrow; 61 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  60 &rightarrow; 1913 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  62 &rightarrow; 63 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  62 &rightarrow; 1909 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  64 &rightarrow; 65 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  64 &rightarrow; 1905 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  66 &rightarrow; 67 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  66 &rightarrow; 1901 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  68 &rightarrow; 69 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  68 &rightarrow; 1897 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  70 &rightarrow; 71 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  70 &rightarrow; 1893 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  72 &rightarrow; 73 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  72 &rightarrow; 127 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  72 &rightarrow; 1889 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  74 &rightarrow; 75 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  74 &rightarrow; 1885 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  76 &rightarrow; 77 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  76 &rightarrow; 1881 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  78 &rightarrow; 79 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  78 &rightarrow; 1877 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  80 &rightarrow; 81 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  80 &rightarrow; 1873 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  82 &rightarrow; 83 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  82 &rightarrow; 1869 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  84 &rightarrow; 85 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  84 &rightarrow; 1865 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  86 &rightarrow; 87 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  86 &rightarrow; 1861 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  88 &rightarrow; 89 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  88 &rightarrow; 1857 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  90 &rightarrow; 91 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  90 &rightarrow; 1853 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  92 &rightarrow; 93 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  92 &rightarrow; 1849 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  94 &rightarrow; 95 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  94 &rightarrow; 1845 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  96 &rightarrow; 97 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  96 &rightarrow; 1841 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  98 &rightarrow; 99 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  98 &rightarrow; 1837 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  100 &rightarrow; 101 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  100 &rightarrow; 1833 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  102 &rightarrow; 103 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  102 &rightarrow; 1829 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  104 &rightarrow; 105 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  104 &rightarrow; 1825 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  106 &rightarrow; 107 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  106 &rightarrow; 1821 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  108 &rightarrow; 109 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  108 &rightarrow; 1817 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  110 &rightarrow; 111 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  110 &rightarrow; 1813 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  112 &rightarrow; 113 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  112 &rightarrow; 1809 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  114 &rightarrow; 115 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  114 &rightarrow; 1805 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  116 &rightarrow; 117 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  116 &rightarrow; 1801 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  118 &rightarrow; 119 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  118 &rightarrow; 1797 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  120 &rightarrow; 121 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  120 &rightarrow; 1793 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  122 &rightarrow; 123 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  122 &rightarrow; 1789 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  124 &rightarrow; 125 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  124 &rightarrow; 1785 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  126 &rightarrow; 127 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  126 &rightarrow; 1781 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  128 &rightarrow; 129 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  128 &rightarrow; 1777 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  130 &rightarrow; 131 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  130 &rightarrow; 1773 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  132 &rightarrow; 133 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  132 &rightarrow; 1769 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  134 &rightarrow; 135 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  134 &rightarrow; 1765 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  136 &rightarrow; 137 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  136 &rightarrow; 1761 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  138 &rightarrow; 139 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  138 &rightarrow; 1757 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  140 &rightarrow; 141 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  140 &rightarrow; 1753 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  142 &rightarrow; 143 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  142 &rightarrow; 1749 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  144 &rightarrow; 145 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  144 &rightarrow; 1745 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  146 &rightarrow; 147 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  146 &rightarrow; 1741 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  148 &rightarrow; 149 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  148 &rightarrow; 1737 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  150 &rightarrow; 151 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  150 &rightarrow; 1733 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  152 &rightarrow; 153 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  152 &rightarrow; 1729 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  154 &rightarrow; 155 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  154 &rightarrow; 1725 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  156 &rightarrow; 157 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  156 &rightarrow; 1721 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  158 &rightarrow; 159 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  158 &rightarrow; 1717 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  160 &rightarrow; 161 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  160 &rightarrow; 1713 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  162 &rightarrow; 163 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  162 &rightarrow; 1709 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  164 &rightarrow; 165 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  164 &rightarrow; 1705 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  166 &rightarrow; 167 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  166 &rightarrow; 1701 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  168 &rightarrow; 169 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  168 &rightarrow; 1697 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  170 &rightarrow; 171 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  170 &rightarrow; 1693 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  172 &rightarrow; 173 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  172 &rightarrow; 1689 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  174 &rightarrow; 175 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  174 &rightarrow; 1685 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  176 &rightarrow; 177 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  176 &rightarrow; 1681 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  178 &rightarrow; 179 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  178 &rightarrow; 1677 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  180 &rightarrow; 181 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  180 &rightarrow; 1673 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  182 &rightarrow; 183 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  182 &rightarrow; 1669 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  184 &rightarrow; 185 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  184 &rightarrow; 1665 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  186 &rightarrow; 187 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  186 &rightarrow; 1661 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  188 &rightarrow; 189 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  188 &rightarrow; 1657 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  190 &rightarrow; 191 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  190 &rightarrow; 1653 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  192 &rightarrow; 193 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  192 &rightarrow; 1649 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  194 &rightarrow; 195 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  194 &rightarrow; 1645 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  196 &rightarrow; 197 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  196 &rightarrow; 1641 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  198 &rightarrow; 199 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  198 &rightarrow; 1637 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  200 &rightarrow; 201 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  200 &rightarrow; 1633 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  202 &rightarrow; 203 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  202 &rightarrow; 1629 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  204 &rightarrow; 205 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  204 &rightarrow; 1625 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  206 &rightarrow; 207 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  206 &rightarrow; 1621 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  208 &rightarrow; 209 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  208 &rightarrow; 1617 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  210 &rightarrow; 211 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  210 &rightarrow; 1613 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  212 &rightarrow; 213 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  212 &rightarrow; 1609 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  214 &rightarrow; 215 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  214 &rightarrow; 1605 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  216 &rightarrow; 217 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  216 &rightarrow; 1601 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  218 &rightarrow; 219 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  218 &rightarrow; 1597 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  220 &rightarrow; 221 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  220 &rightarrow; 1593 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  222 &rightarrow; 223 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  222 &rightarrow; 1589 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  224 &rightarrow; 225 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  224 &rightarrow; 1585 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  226 &rightarrow; 227 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  226 &rightarrow; 1581 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  228 &rightarrow; 229 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  228 &rightarrow; 1577 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  230 &rightarrow; 231 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  230 &rightarrow; 1573 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  232 &rightarrow; 233 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  232 &rightarrow; 1569 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  234 &rightarrow; 235 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  234 &rightarrow; 1565 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  236 &rightarrow; 237 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  236 &rightarrow; 1561 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  238 &rightarrow; 239 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  238 &rightarrow; 1557 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  240 &rightarrow; 241 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  240 &rightarrow; 1553 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  242 &rightarrow; 243 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  242 &rightarrow; 1549 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  244 &rightarrow; 245 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  244 &rightarrow; 1545 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  246 &rightarrow; 247 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  246 &rightarrow; 1541 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  248 &rightarrow; 249 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  248 &rightarrow; 1537 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  250 &rightarrow; 251 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  250 &rightarrow; 1533 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  252 &rightarrow; 253 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  252 &rightarrow; 1529 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  254 &rightarrow; 255 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  254 &rightarrow; 1525 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  256 &rightarrow; 257 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  256 &rightarrow; 1521 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  258 &rightarrow; 259 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  258 &rightarrow; 1517 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  260 &rightarrow; 261 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  260 &rightarrow; 1513 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  262 &rightarrow; 263 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  262 &rightarrow; 1509 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  264 &rightarrow; 265 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  264 &rightarrow; 1505 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  266 &rightarrow; 267 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  266 &rightarrow; 1501 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  268 &rightarrow; 269 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  268 &rightarrow; 1497 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  270 &rightarrow; 271 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  270 &rightarrow; 1493 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  272 &rightarrow; 273 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  272 &rightarrow; 1489 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  274 &rightarrow; 275 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  274 &rightarrow; 1485 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  276 &rightarrow; 277 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  276 &rightarrow; 1481 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  278 &rightarrow; 279 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  278 &rightarrow; 1477 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  280 &rightarrow; 281 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  280 &rightarrow; 1473 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  282 &rightarrow; 283 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  282 &rightarrow; 1469 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  284 &rightarrow; 285 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  284 &rightarrow; 1465 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  286 &rightarrow; 287 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  286 &rightarrow; 1461 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  288 &rightarrow; 289 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  288 &rightarrow; 1457 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  290 &rightarrow; 291 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  290 &rightarrow; 1453 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  292 &rightarrow; 293 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  292 &rightarrow; 1449 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  294 &rightarrow; 295 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  294 &rightarrow; 1445 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  296 &rightarrow; 297 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  296 &rightarrow; 1441 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  298 &rightarrow; 299 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  298 &rightarrow; 1437 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  300 &rightarrow; 301 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  300 &rightarrow; 1433 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  302 &rightarrow; 303 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  302 &rightarrow; 1429 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  304 &rightarrow; 305 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  304 &rightarrow; 1425 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  306 &rightarrow; 307 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  306 &rightarrow; 1421 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  308 &rightarrow; 309 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  308 &rightarrow; 1417 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  310 &rightarrow; 311 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  310 &rightarrow; 1413 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  312 &rightarrow; 313 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  312 &rightarrow; 1409 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  314 &rightarrow; 315 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  314 &rightarrow; 1405 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  316 &rightarrow; 317 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  316 &rightarrow; 1401 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  318 &rightarrow; 319 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  318 &rightarrow; 1397 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  320 &rightarrow; 321 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  320 &rightarrow; 1393 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  322 &rightarrow; 323 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  322 &rightarrow; 1389 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  324 &rightarrow; 325 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  324 &rightarrow; 1385 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  326 &rightarrow; 327 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  326 &rightarrow; 1381 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  328 &rightarrow; 329 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  328 &rightarrow; 1377 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  330 &rightarrow; 331 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  330 &rightarrow; 1373 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  332 &rightarrow; 333 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  332 &rightarrow; 1369 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  334 &rightarrow; 335 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  334 &rightarrow; 1365 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  336 &rightarrow; 337 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  336 &rightarrow; 1361 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  338 &rightarrow; 339 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  338 &rightarrow; 1357 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  340 &rightarrow; 341 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  340 &rightarrow; 1353 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  342 &rightarrow; 343 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  342 &rightarrow; 1349 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  344 &rightarrow; 345 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  344 &rightarrow; 1345 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  346 &rightarrow; 347 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  346 &rightarrow; 1341 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  348 &rightarrow; 349 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  348 &rightarrow; 1337 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  350 &rightarrow; 351 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  350 &rightarrow; 1333 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  352 &rightarrow; 353 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  352 &rightarrow; 1329 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  354 &rightarrow; 355 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  354 &rightarrow; 1325 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  356 &rightarrow; 357 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  356 &rightarrow; 1321 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  358 &rightarrow; 359 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  358 &rightarrow; 1317 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  360 &rightarrow; 361 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  360 &rightarrow; 1313 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  362 &rightarrow; 363 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  362 &rightarrow; 1309 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  364 &rightarrow; 365 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  364 &rightarrow; 1305 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  366 &rightarrow; 367 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  366 &rightarrow; 1301 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  368 &rightarrow; 369 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  368 &rightarrow; 1297 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  370 &rightarrow; 371 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  370 &rightarrow; 1293 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  372 &rightarrow; 373 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  372 &rightarrow; 1289 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  374 &rightarrow; 375 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  374 &rightarrow; 1285 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  376 &rightarrow; 377 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  376 &rightarrow; 1281 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  378 &rightarrow; 379 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  378 &rightarrow; 1277 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  380 &rightarrow; 381 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  380 &rightarrow; 1273 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  382 &rightarrow; 383 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  382 &rightarrow; 1269 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  384 &rightarrow; 385 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  384 &rightarrow; 1265 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  386 &rightarrow; 387 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  386 &rightarrow; 1261 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  388 &rightarrow; 389 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  388 &rightarrow; 1257 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  390 &rightarrow; 391 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  390 &rightarrow; 1253 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  392 &rightarrow; 393 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  392 &rightarrow; 1249 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  394 &rightarrow; 395 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  394 &rightarrow; 1245 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  396 &rightarrow; 397 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  396 &rightarrow; 1241 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  398 &rightarrow; 399 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  398 &rightarrow; 1237 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  400 &rightarrow; 401 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  400 &rightarrow; 1233 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  402 &rightarrow; 403 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  402 &rightarrow; 1229 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  404 &rightarrow; 405 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  404 &rightarrow; 1225 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  406 &rightarrow; 407 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  406 &rightarrow; 1221 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  408 &rightarrow; 409 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  408 &rightarrow; 1217 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  410 &rightarrow; 411 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  410 &rightarrow; 1213 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  412 &rightarrow; 413 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  412 &rightarrow; 1209 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  414 &rightarrow; 415 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  414 &rightarrow; 1205 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  416 &rightarrow; 417 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  416 &rightarrow; 1201 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  418 &rightarrow; 419 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  418 &rightarrow; 1197 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  420 &rightarrow; 421 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  420 &rightarrow; 1193 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  422 &rightarrow; 423 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  422 &rightarrow; 1189 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  424 &rightarrow; 425 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  424 &rightarrow; 1185 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  426 &rightarrow; 427 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  426 &rightarrow; 1181 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  428 &rightarrow; 429 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  428 &rightarrow; 1177 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  430 &rightarrow; 431 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  430 &rightarrow; 1173 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  432 &rightarrow; 433 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  432 &rightarrow; 1169 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  434 &rightarrow; 435 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  434 &rightarrow; 1165 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  436 &rightarrow; 437 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  436 &rightarrow; 1161 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  438 &rightarrow; 439 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  438 &rightarrow; 1157 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  440 &rightarrow; 441 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  440 &rightarrow; 1153 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  442 &rightarrow; 443 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  442 &rightarrow; 1149 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  444 &rightarrow; 445 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  444 &rightarrow; 1145 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  446 &rightarrow; 447 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  446 &rightarrow; 1141 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  448 &rightarrow; 449 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  448 &rightarrow; 1137 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  450 &rightarrow; 451 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  450 &rightarrow; 1133 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  452 &rightarrow; 453 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  452 &rightarrow; 1129 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  454 &rightarrow; 455 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  454 &rightarrow; 1125 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  456 &rightarrow; 457 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  456 &rightarrow; 1121 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  458 &rightarrow; 459 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  458 &rightarrow; 1117 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  460 &rightarrow; 461 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  460 &rightarrow; 1113 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  462 &rightarrow; 463 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  462 &rightarrow; 1109 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  464 &rightarrow; 465 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  464 &rightarrow; 1105 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  466 &rightarrow; 467 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  466 &rightarrow; 1101 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  468 &rightarrow; 469 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  468 &rightarrow; 1097 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  470 &rightarrow; 471 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  470 &rightarrow; 1093 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  472 &rightarrow; 473 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  472 &rightarrow; 1089 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  474 &rightarrow; 475 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  474 &rightarrow; 1085 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  476 &rightarrow; 477 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  476 &rightarrow; 1081 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  478 &rightarrow; 479 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  478 &rightarrow; 1077 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  480 &rightarrow; 481 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  480 &rightarrow; 1073 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  482 &rightarrow; 483 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  482 &rightarrow; 1069 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  484 &rightarrow; 485 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  484 &rightarrow; 1065 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  486 &rightarrow; 487 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  486 &rightarrow; 1061 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  488 &rightarrow; 489 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  488 &rightarrow; 1057 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  490 &rightarrow; 491 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  490 &rightarrow; 1053 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  492 &rightarrow; 493 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  492 &rightarrow; 1049 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  494 &rightarrow; 495 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  494 &rightarrow; 1045 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  496 &rightarrow; 497 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  496 &rightarrow; 1041 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  498 &rightarrow; 499 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  498 &rightarrow; 1037 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  500 &rightarrow; 501 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  500 &rightarrow; 1033 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  502 &rightarrow; 503 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  502 &rightarrow; 1029 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  503 &rightarrow; 504 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  503 &rightarrow; 1025 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">        </span><span class="n">Q_OBJECT</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L46" href="#L46">46</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="nf">Q_DISABLE_COPY_MOVE</span><span class="p">(</span><span class="n">GeoIPManager</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L47" href="#L47">47</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L48" href="#L48">48</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">public</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L49" href="#L49">49</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">initInstance</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L50" href="#L50">50</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">freeInstance</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L51" href="#L51">51</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="n">GeoIPManager</span><span class="w"> </span><span class="o">*</span><span class="nf">instance</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L52" href="#L52">52</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L53" href="#L53">53</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">QString</span><span class="w"> </span><span class="nf">lookup</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QHostAddress</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hostAddr</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L54" href="#L54">54</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L55" href="#L55">55</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="nf">CountryName</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">countryISOCode</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L56" href="#L56">56</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L57" href="#L57">57</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">private</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L58" href="#L58">58</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">configure</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L59" href="#L59">59</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">downloadFinished</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DownloadResult</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L60" href="#L60">60</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L61" href="#L61">61</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">private</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L62" href="#L62">62</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">GeoIPManager</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L63" href="#L63">63</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="o">~</span><span class="n">GeoIPManager</span><span class="p">()</span><span class="w"> </span><span class="n">override</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L64" href="#L64">64</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L65" href="#L65">65</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">loadDatabase</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L66" href="#L66">66</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">manageDatabaseUpdate</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L67" href="#L67">67</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">downloadDatabaseFile</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L68" href="#L68">68</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L69" href="#L69">69</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">m_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L70" href="#L70">70</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="n">GeoIPDatabase</span><span class="w"> </span><span class="o">*</span><span class="n">m_geoIPDatabase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nullptr</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L71" href="#L71">71</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L72" href="#L72">72</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="n">GeoIPManager</span><span class="w"> </span><span class="o">*</span><span class="n">m_instance</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L73" href="#L73">73</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="p">};</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L74" href="#L74">74</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">}</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L75" href="#L75">75</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+        </main>
+        <hr class="block-separator"/>
+        <footer class="text-center">
+          Created using <a href="http://gcovr.com/en/8.9">GCOVR (Version 8.9)</a>
+          at 2026-12-04 17:24:28+00:00
+        </footer>
+      </div>
+    </div>
+  </body>
+
+</html>

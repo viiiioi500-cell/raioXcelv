@@ -1,0 +1,805 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qarraydatapointer.h
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright (C) 2020 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:significant reason:default
+        -:    4:
+        -:    5:#ifndef QARRAYDATAPOINTER_H
+        -:    6:#define QARRAYDATAPOINTER_H
+        -:    7:
+        -:    8:#include <QtCore/qarraydataops.h>
+        -:    9:#include <QtCore/qcontainertools_impl.h>
+        -:   10:
+        -:   11:QT_BEGIN_NAMESPACE
+        -:   12:
+        -:   13:template <class T>
+        -:   14:struct QArrayDataPointer
+        -:   15:{
+        -:   16:private:
+        -:   17:    typedef QTypedArrayData<T> Data;
+        -:   18:    typedef QArrayDataOps<T> DataOps;
+        -:   19:
+        -:   20:public:
+        -:   21:    enum {
+        -:   22:        pass_parameter_by_value = std::disjunction_v<
+        -:   23:                                    std::is_arithmetic<T>,
+        -:   24:                                    std::is_pointer<T>,
+        -:   25:                                    std::is_enum<T>
+        -:   26:                                  >,
+        -:   27:    };
+        -:   28:
+        -:   29:    typedef typename std::conditional<pass_parameter_by_value, T, const T &>::type parameter_type;
+        -:   30:
+        -:   31:    Q_NODISCARD_CTOR
+        -:   32:    constexpr QArrayDataPointer() = default;
+        -:   33:
+        -:   34:    Q_NODISCARD_CTOR
+       3*:   35:    QArrayDataPointer(const QArrayDataPointer &other) noexcept
+       3*:   36:        : QArrayDataPointer(other.d, other.ptr, other.size)
+        -:   37:    {
+       3*:   38:        ref();
+        -:   39:    }
+        -:   40:
+        -:   41:    Q_NODISCARD_CTOR
+      18*:   42:    constexpr QArrayDataPointer(Data *header, T *adata, qsizetype n = 0) noexcept
+        -:   43:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
+        -:   44:        : ptr(adata), size(n), d(header)
+        -:   45:#else
+      18*:   46:        : d(header), ptr(adata), size(n)
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 never executed
+call   50 never executed
+call   51 never executed
+call   52 never executed
+call   53 never executed
+call   54 never executed
+call   55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+call   61 never executed
+call   62 never executed
+call   63 never executed
+call   64 never executed
+call   65 never executed
+call   66 never executed
+call   67 never executed
+call   68 never executed
+call   69 never executed
+call   70 never executed
+call   71 never executed
+call   72 never executed
+call   73 never executed
+call   74 never executed
+call   75 never executed
+call   76 never executed
+call   77 never executed
+call   78 returned 1
+call   79 returned 2
+call   80 returned 1
+call   81 never executed
+call   82 never executed
+call   83 never executed
+call   84 never executed
+call   85 never executed
+call   86 never executed
+call   87 never executed
+call   88 never executed
+call   89 never executed
+call   90 never executed
+call   91 never executed
+call   92 never executed
+call   93 never executed
+call   94 never executed
+call   95 never executed
+call   96 never executed
+call   97 never executed
+call   98 never executed
+call   99 never executed
+call   100 never executed
+call   101 never executed
+call   102 never executed
+call   103 never executed
+call   104 never executed
+call   105 never executed
+call   106 never executed
+call   107 never executed
+call   108 never executed
+call   109 never executed
+call   110 never executed
+call   111 never executed
+call   112 never executed
+call   113 never executed
+call   114 never executed
+call   115 never executed
+call   116 never executed
+call   117 never executed
+call   118 never executed
+call   119 never executed
+call   120 never executed
+call   121 never executed
+call   122 never executed
+call   123 returned 14
+call   124 never executed
+branch 125 never executed (fallthrough)
+branch 126 never executed (throw)
+        -:   47:#endif
+        -:   48:    {
+        -:   49:    }
+        -:   50:
+        -:   51:    Q_NODISCARD_CTOR
+        -:   52:    explicit QArrayDataPointer(QTypedArrayAllocationResult<T> adata, qsizetype n = 0) noexcept
+        -:   53:        // a failed allocation must not yield size != 0, or data() will
+        -:   54:        // Q_PRESUME() non-null and optimize away callers' Q_CHECK_PTR():
+        -:   55:        : QArrayDataPointer(adata.header, adata.ptr, adata.ptr ? n : 0)
+        -:   56:    {
+        -:   57:    }
+        -:   58:
+        -:   59:    Q_NODISCARD_CTOR explicit
+        -:   60:    QArrayDataPointer(qsizetype alloc, qsizetype n = 0,
+        -:   61:                      QArrayData::AllocationOption option = QArrayData::KeepSize)
+        -:   62:        : QArrayDataPointer(Data::allocate(alloc, option), n)
+        -:   63:    {
+        -:   64:    }
+        -:   65:
+        -:   66:    Q_NODISCARD_CTOR
+        -:   67:    static QArrayDataPointer fromRawData(const T *rawData, qsizetype length) noexcept
+        -:   68:    {
+        -:   69:        Q_ASSERT(rawData || !length);
+        -:   70:        return { nullptr, const_cast<T *>(rawData), length };
+        -:   71:    }
+        -:   72:
+        -:   73:    QArrayDataPointer &operator=(const QArrayDataPointer &other) noexcept
+        -:   74:    {
+        -:   75:        QArrayDataPointer tmp(other);
+        -:   76:        this->swap(tmp);
+        -:   77:        return *this;
+        -:   78:    }
+        -:   79:
+        -:   80:    Q_NODISCARD_CTOR
+      15*:   81:    QArrayDataPointer(QArrayDataPointer &&other) noexcept
+      15*:   82:        : QArrayDataPointer(std::exchange(other.d, nullptr),
+      15*:   83:                            std::exchange(other.ptr, nullptr),
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
+      15*:   84:                            std::exchange(other.size, 0))
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 returned 14
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed (throw)
+        -:   85:    {
+        -:   86:    }
+        -:   87:
+        -:   88:    QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_MOVE_AND_SWAP(QArrayDataPointer)
+        -:   89:
+        -:   90:    DataOps operator*() noexcept
+        -:   91:    {
+        -:   92:        return DataOps(*this);
+        -:   93:    }
+        -:   94:
+       28:   95:    DataOps operator->() noexcept
+call    0 returned 28
+        -:   96:    {
+       28:   97:        return DataOps(*this);
+        -:   98:    }
+        -:   99:
+function _ZN17QArrayDataPointerIDsED1Ev called 57 returned 100% blocks executed 100%
+       57:  100:    ~QArrayDataPointer()
+        -:  101:    {
+       57:  102:        if (!deref()) {
+call    0 returned 57
+branch  1 taken 28 (fallthrough)
+branch  2 taken 29
+       28:  103:            (*this)->destroyAll();
+call    0 returned 28
+       28:  104:            Data::deallocate(d);
+call    0 returned 28
+        -:  105:        }
+       57:  106:    }
+        -:  107:
+        -:  108:    constexpr bool isNull() const noexcept
+        -:  109:    {
+        -:  110:        return !ptr;
+        -:  111:    }
+        -:  112:
+      28*:  113:    T *data() noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+call    4 never executed
+branch  5 taken 14 (fallthrough)
+branch  6 taken 0
+branch  7 taken 0 (fallthrough)
+branch  8 taken 14
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+call   14 never executed
+branch 15 taken 14 (fallthrough)
+branch 16 taken 0
+branch 17 taken 0 (fallthrough)
+branch 18 taken 14
+call   19 never executed
+      37*:  114:    const T *data() const noexcept { T *p = ptr; if (size) Q_PRESUME(p); return p; }
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+call   14 never executed
+branch 15 never executed (fallthrough)
+branch 16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed
+call   19 never executed
+branch 20 taken 8 (fallthrough)
+branch 21 taken 0
+branch 22 taken 0 (fallthrough)
+branch 23 taken 8
+call   24 never executed
+branch 25 taken 8 (fallthrough)
+branch 26 taken 0
+branch 27 taken 0 (fallthrough)
+branch 28 taken 8
+call   29 never executed
+branch 30 taken 8 (fallthrough)
+branch 31 taken 0
+branch 32 taken 0 (fallthrough)
+branch 33 taken 8
+call   34 never executed
+branch 35 taken 7 (fallthrough)
+branch 36 taken 0
+branch 37 taken 0 (fallthrough)
+branch 38 taken 7
+call   39 never executed
+branch 40 never executed (fallthrough)
+branch 41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+call   44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+branch 47 never executed (fallthrough)
+branch 48 never executed
+call   49 never executed
+branch 50 never executed (fallthrough)
+branch 51 never executed
+branch 52 never executed (fallthrough)
+branch 53 never executed
+call   54 never executed
+branch 55 taken 0 (fallthrough)
+branch 56 taken 14
+call   57 never executed
+branch 58 never executed (fallthrough)
+branch 59 never executed
+branch 60 never executed (fallthrough)
+branch 61 never executed
+call   62 never executed
+branch 63 never executed (fallthrough)
+branch 64 never executed
+branch 65 never executed (fallthrough)
+branch 66 never executed
+call   67 never executed
+branch 68 never executed (fallthrough)
+branch 69 never executed
+branch 70 never executed (fallthrough)
+branch 71 never executed
+call   72 never executed
+        -:  115:
+        -:  116:    T *begin() noexcept { return data(); }
+        -:  117:    T *end() noexcept { return data() + size; }
+        -:  118:    const T *begin() const noexcept { return data(); }
+        -:  119:    const T *end() const noexcept { return data() + size; }
+        -:  120:    const T *constBegin() const noexcept { return data(); }
+        -:  121:    const T *constEnd() const noexcept { return data() + size; }
+        -:  122:
+    #####:  123:    void swap(QArrayDataPointer &other) noexcept
+        -:  124:    {
+    #####:  125:        qt_ptr_swap(d, other.d);
+call    0 never executed
+    #####:  126:        qt_ptr_swap(ptr, other.ptr);
+    #####:  127:        std::swap(size, other.size);
+call    0 never executed
+        -:  128:    }
+        -:  129:
+        -:  130:    void clear() noexcept(std::is_nothrow_destructible<T>::value)
+        -:  131:    {
+        -:  132:        QArrayDataPointer tmp;
+        -:  133:        swap(tmp);
+        -:  134:    }
+        -:  135:
+        -:  136:    void detach(QArrayDataPointer *old = nullptr)
+        -:  137:    {
+        -:  138:        if (needsDetach())
+        -:  139:            reallocateAndGrow(QArrayData::GrowsAtEnd, 0, old);
+        -:  140:    }
+        -:  141:
+        -:  142:    /*! \internal
+        -:  143:
+        -:  144:        Reinterprets the data of this QArrayDataPointer to type X. It's the
+        -:  145:        caller's responsibility to ensure that the data contents are valid and
+        -:  146:        properly aligned, particularly if T and X are not trivial types (i.e,
+        -:  147:        don't do that). The current size is kept and the allocated capacity is
+        -:  148:        updated to account for the difference in the element type's size.
+        -:  149:
+        -:  150:        This is used in QString::fromLatin1 to perform in-place conversion of
+        -:  151:        QString to QByteArray.
+        -:  152:    */
+        -:  153:    template <typename X> QArrayDataPointer<X> reinterpreted() &&
+        -:  154:    {
+        -:  155:        if (sizeof(T) != sizeof(X)) {
+        -:  156:            Q_ASSERT(!d->isShared());
+        -:  157:            d->alloc = d->alloc * sizeof(T) / sizeof(X);
+        -:  158:        }
+        -:  159:        auto od = reinterpret_cast<QTypedArrayData<X> *>(std::exchange(d, nullptr));
+        -:  160:        auto optr = reinterpret_cast<X *>(std::exchange(ptr, nullptr));
+        -:  161:        return { od, optr, std::exchange(size, 0) };
+        -:  162:    }
+        -:  163:
+        -:  164:    /*! \internal
+        -:  165:
+        -:  166:        Detaches this (optionally) and grows to accommodate the free space for
+        -:  167:        \a n elements at the required side. The side is determined from \a pos.
+        -:  168:
+        -:  169:        \a data pointer can be provided when the caller knows that \a data
+        -:  170:        points into range [this->begin(), this->end()). In case it is, *data
+        -:  171:        would be updated so that it continues to point to the element it was
+        -:  172:        pointing to before the data move. if \a data does not point into range,
+        -:  173:        one can/should pass \c nullptr.
+        -:  174:
+        -:  175:        Similarly to \a data, \a old, pointer to a default-constructed QADP, can
+        -:  176:        be provided when the caller expects to e.g. copy the data from this to
+        -:  177:        itself:
+        -:  178:        \code
+        -:  179:        QList<T> list(5);
+        -:  180:        qsizetype pos = getArbitraryPos();
+        -:  181:        list.insert(pos, list.begin(), list.end());
+        -:  182:        \endcode
+        -:  183:
+        -:  184:        The default rule would be: \a data and \a old must either both be valid
+        -:  185:        pointers, or both equal to \c nullptr.
+        -:  186:    */
+        -:  187:    void detachAndGrow(QArrayData::GrowthPosition where, qsizetype n, const T **data,
+        -:  188:                       QArrayDataPointer *old)
+        -:  189:    {
+        -:  190:        const bool detach = needsDetach();
+        -:  191:        bool readjusted = false;
+        -:  192:        if (!detach) {
+        -:  193:            if (!n || (where == QArrayData::GrowsAtBeginning && freeSpaceAtBegin() >= n)
+        -:  194:                || (where == QArrayData::GrowsAtEnd && freeSpaceAtEnd() >= n))
+        -:  195:                return;
+        -:  196:            readjusted = tryReadjustFreeSpace(where, n, data);
+        -:  197:            Q_ASSERT(!readjusted
+        -:  198:                     || (where == QArrayData::GrowsAtBeginning && freeSpaceAtBegin() >= n)
+        -:  199:                     || (where == QArrayData::GrowsAtEnd && freeSpaceAtEnd() >= n));
+        -:  200:        }
+        -:  201:
+        -:  202:        if (!readjusted)
+        -:  203:            reallocateAndGrow(where, n, old);
+        -:  204:    }
+        -:  205:
+        -:  206:    /*! \internal
+        -:  207:
+        -:  208:        Reallocates to accommodate the free space for \a n elements at the
+        -:  209:        required side. The side is determined from \a pos. Might also shrink
+        -:  210:        when n < 0.
+        -:  211:    */
+        -:  212:    Q_NEVER_INLINE void reallocateAndGrow(QArrayData::GrowthPosition where, qsizetype n,
+        -:  213:                                          QArrayDataPointer *old = nullptr)
+        -:  214:    {
+        -:  215:        if constexpr (QTypeInfo<T>::isRelocatable && alignof(T) <= alignof(std::max_align_t)) {
+        -:  216:            if (where == QArrayData::GrowsAtEnd && !old && !needsDetach() && n > 0) {
+        -:  217:                (*this)->reallocate(constAllocatedCapacity() - freeSpaceAtEnd() + n, QArrayData::Grow); // fast path
+        -:  218:                return;
+        -:  219:            }
+        -:  220:        }
+        -:  221:
+        -:  222:        QArrayDataPointer dp(allocateGrow(*this, n, where));
+        -:  223:        if (n > 0)
+        -:  224:            Q_CHECK_PTR(dp.data());
+        -:  225:        if (where == QArrayData::GrowsAtBeginning) {
+        -:  226:            Q_ASSERT(dp.freeSpaceAtBegin() >= n);
+        -:  227:        } else {
+        -:  228:            Q_ASSERT(dp.freeSpaceAtEnd() >= n);
+        -:  229:        }
+        -:  230:        if (size) {
+        -:  231:            qsizetype toCopy = size;
+        -:  232:            if (n < 0)
+        -:  233:                toCopy += n;
+        -:  234:            if (needsDetach() || old)
+        -:  235:                dp->copyAppend(begin(), begin() + toCopy);
+        -:  236:            else
+        -:  237:                dp->moveAppend(begin(), begin() + toCopy);
+        -:  238:            Q_ASSERT(dp.size == toCopy);
+        -:  239:        }
+        -:  240:
+        -:  241:        swap(dp);
+        -:  242:        if (old)
+        -:  243:            old->swap(dp);
+        -:  244:    }
+        -:  245:
+        -:  246:    /*! \internal
+        -:  247:
+        -:  248:        Attempts to relocate [begin(), end()) to accommodate the free space for
+        -:  249:        \a n elements at the required side. The side is determined from \a pos.
+        -:  250:
+        -:  251:        Returns \c true if the internal data is moved. Returns \c false when
+        -:  252:        there is no point in moving the data or the move is impossible. If \c
+        -:  253:        false is returned, it is the responsibility of the caller to figure out
+        -:  254:        how to accommodate the free space for \a n elements at \a pos.
+        -:  255:
+        -:  256:        This function expects that certain preconditions are met, e.g. the
+        -:  257:        detach is not needed, n > 0 and so on. This is intentional to reduce the
+        -:  258:        number of if-statements when the caller knows that preconditions would
+        -:  259:        be satisfied.
+        -:  260:
+        -:  261:        \sa reallocateAndGrow
+        -:  262:    */
+        -:  263:    bool tryReadjustFreeSpace(QArrayData::GrowthPosition pos, qsizetype n, const T **data = nullptr)
+        -:  264:    {
+        -:  265:        Q_ASSERT(!this->needsDetach());
+        -:  266:        Q_ASSERT(n > 0);
+        -:  267:        Q_ASSERT((pos == QArrayData::GrowsAtEnd && this->freeSpaceAtEnd() < n)
+        -:  268:                 || (pos == QArrayData::GrowsAtBeginning && this->freeSpaceAtBegin() < n));
+        -:  269:
+        -:  270:        const qsizetype capacity = this->constAllocatedCapacity();
+        -:  271:        const qsizetype freeAtBegin = this->freeSpaceAtBegin();
+        -:  272:        const qsizetype freeAtEnd = this->freeSpaceAtEnd();
+        -:  273:
+        -:  274:        qsizetype dataStartOffset = 0;
+        -:  275:        // algorithm:
+        -:  276:        //   a. GrowsAtEnd: relocate if space at begin AND size < (capacity * 2) / 3
+        -:  277:        //      [all goes to free space at end]:
+        -:  278:        //      new free space at begin = 0
+        -:  279:        //
+        -:  280:        //   b. GrowsAtBeginning: relocate if space at end AND size < capacity / 3
+        -:  281:        //      [balance the free space]:
+        -:  282:        //      new free space at begin = n + (total free space - n) / 2
+        -:  283:        if (pos == QArrayData::GrowsAtEnd && freeAtBegin >= n
+        -:  284:            && ((3 * this->size) < (2 * capacity))) {
+        -:  285:            // dataStartOffset = 0; - done in declaration
+        -:  286:        } else if (pos == QArrayData::GrowsAtBeginning && freeAtEnd >= n
+        -:  287:                   && ((3 * this->size) < capacity)) {
+        -:  288:            // total free space == capacity - size
+        -:  289:            dataStartOffset = n + qMax(0, (capacity - this->size - n) / 2);
+        -:  290:        } else {
+        -:  291:            // nothing to do otherwise
+        -:  292:            return false;
+        -:  293:        }
+        -:  294:
+        -:  295:        relocate(dataStartOffset - freeAtBegin, data);
+        -:  296:
+        -:  297:        Q_ASSERT((pos == QArrayData::GrowsAtEnd && this->freeSpaceAtEnd() >= n)
+        -:  298:                 || (pos == QArrayData::GrowsAtBeginning && this->freeSpaceAtBegin() >= n));
+        -:  299:        return true;
+        -:  300:    }
+        -:  301:
+        -:  302:    /*! \internal
+        -:  303:
+        -:  304:        Relocates [begin(), end()) by \a offset and updates \a data if it is not
+        -:  305:        \c nullptr and points into [begin(), end()).
+        -:  306:    */
+        -:  307:    void relocate(qsizetype offset, const T **data = nullptr)
+        -:  308:    {
+        -:  309:        T *res = this->ptr + offset;
+        -:  310:        QtPrivate::q_relocate_overlap_n(this->ptr, this->size, res);
+        -:  311:        // first update data pointer, then this->ptr
+        -:  312:        if (data && QtPrivate::q_points_into_range(*data, *this))
+        -:  313:            *data += offset;
+        -:  314:        this->ptr = res;
+        -:  315:    }
+        -:  316:
+        -:  317:    QArrayDataPointer sliced(qsizetype pos, qsizetype n) const &
+        -:  318:    {
+        -:  319:        QArrayDataPointer result(n);
+        -:  320:        std::uninitialized_copy_n(begin() + pos, n, result.begin());
+        -:  321:        result.size = n;
+        -:  322:        return result;
+        -:  323:    }
+        -:  324:
+        -:  325:    QArrayDataPointer sliced(qsizetype pos, qsizetype n) &&
+        -:  326:    {
+        -:  327:        if (needsDetach())
+        -:  328:            return sliced(pos, n);
+        -:  329:        T *newBeginning = begin() + pos;
+        -:  330:        std::destroy(begin(), newBeginning);
+        -:  331:        std::destroy(newBeginning + n, end());
+        -:  332:        setBegin(newBeginning);
+        -:  333:        size = n;
+        -:  334:        return std::move(*this);
+        -:  335:    }
+        -:  336:
+        -:  337:    void appendInitialize(qsizetype newSize)
+        -:  338:    {
+        -:  339:        Q_ASSERT(this->isMutable());
+        -:  340:        Q_ASSERT(!this->isShared());
+        -:  341:        Q_ASSERT(newSize > this->size);
+        -:  342:        Q_ASSERT(newSize - this->size <= this->freeSpaceAtEnd());
+        -:  343:
+        -:  344:        T *const b = this->begin() + this->size;
+        -:  345:        T *const e = this->begin() + newSize;
+        -:  346:        q17::uninitialized_value_construct(b, e);
+        -:  347:        this->size = newSize;
+        -:  348:    }
+        -:  349:
+        -:  350:    // forwards from QArrayData
+        -:  351:    qsizetype allocatedCapacity() noexcept { return d ? d->allocatedCapacity() : 0; }
+        -:  352:    qsizetype constAllocatedCapacity() const noexcept { return d ? d->constAllocatedCapacity() : 0; }
+function _ZN17QArrayDataPointerIDsE3refEv called 3 returned 100% blocks executed 67%
+       3*:  353:    void ref() noexcept { if (d) d->ref(); }
+branch  0 taken 0 (fallthrough)
+branch  1 taken 3
+function _ZN17QArrayDataPointerIDsE5derefEv called 57 returned 100% blocks executed 100%
+       57:  354:    bool deref() noexcept { return !d || d->deref(); }
+branch  0 taken 28 (fallthrough)
+branch  1 taken 29
+branch  2 taken 0 (fallthrough)
+branch  3 taken 28
+        -:  355:    bool isMutable() const noexcept { return d; } // Returns false if this object is fromRawData()
+        -:  356:    bool isShared() const noexcept { return !d || d->isShared(); }
+        -:  357:    bool isSharedWith(const QArrayDataPointer &other) const noexcept { return d && d == other.d; }
+function _ZNK17QArrayDataPointerIDsE11needsDetachEv called 14 returned 100% blocks executed 75%
+       14:  358:    bool needsDetach() const noexcept { return !d || d->needsDetach(); }
+branch  0 taken 14 (fallthrough)
+branch  1 taken 0
+branch  2 taken 0 (fallthrough)
+branch  3 taken 14
+        -:  359:    qsizetype detachCapacity(qsizetype newSize) const noexcept { return d ? d->detachCapacity(newSize) : newSize; }
+        -:  360:    const typename Data::ArrayOptions flags() const noexcept { return d ? d->flags : Data::ArrayOptionDefault; }
+        -:  361:    void setFlag(typename Data::ArrayOptions f) noexcept { Q_ASSERT(d); d->flags |= f; }
+        -:  362:    void clearFlag(typename Data::ArrayOptions f) noexcept { if (d) d->flags &= ~f; }
+        -:  363:
+        -:  364:    Data *d_ptr() noexcept { return d; }
+        -:  365:    void setBegin(T *begin) noexcept { ptr = begin; }
+        -:  366:
+        -:  367:    qsizetype freeSpaceAtBegin() const noexcept
+        -:  368:    {
+        -:  369:        if (d == nullptr)
+        -:  370:            return 0;
+        -:  371:        return this->ptr - Data::dataStart(d, alignof(typename Data::AlignmentDummy));
+        -:  372:    }
+        -:  373:
+        -:  374:    qsizetype freeSpaceAtEnd() const noexcept
+        -:  375:    {
+        -:  376:        if (d == nullptr)
+        -:  377:            return 0;
+        -:  378:        return d->constAllocatedCapacity() - freeSpaceAtBegin() - this->size;
+        -:  379:    }
+        -:  380:
+        -:  381:    // allocate and grow. Ensure that at the minimum requiredSpace is available at the requested end
+        -:  382:    static QArrayDataPointer allocateGrow(const QArrayDataPointer &from, qsizetype n, QArrayData::GrowthPosition position)
+        -:  383:    {
+        -:  384:        // calculate new capacity. We keep the free capacity at the side that does not have to grow
+        -:  385:        // to avoid quadratic behavior with mixed append/prepend cases
+        -:  386:
+        -:  387:        // use qMax below, because constAllocatedCapacity() can be 0 when using fromRawData()
+        -:  388:        qsizetype minimalCapacity = qMax(from.size, from.constAllocatedCapacity()) + n;
+        -:  389:        // subtract the free space at the side we want to allocate. This ensures that the total size requested is
+        -:  390:        // the existing allocation at the other side + size + n.
+        -:  391:        minimalCapacity -= (position == QArrayData::GrowsAtEnd) ? from.freeSpaceAtEnd() : from.freeSpaceAtBegin();
+        -:  392:        qsizetype capacity = from.detachCapacity(minimalCapacity);
+        -:  393:        const bool grows = capacity > from.constAllocatedCapacity();
+        -:  394:        auto [header, dataPtr] = Data::allocate(capacity, grows ? QArrayData::Grow : QArrayData::KeepSize);
+        -:  395:        const bool valid = header != nullptr && dataPtr != nullptr;
+        -:  396:        if (!valid)
+        -:  397:            return QArrayDataPointer(header, dataPtr);
+        -:  398:
+        -:  399:        // Idea: * when growing backwards, adjust pointer to prepare free space at the beginning
+        -:  400:        //       * when growing forward, adjust by the previous data pointer offset
+        -:  401:        dataPtr += (position == QArrayData::GrowsAtBeginning)
+        -:  402:                ? n + qMax(0, (header->alloc - from.size - n) / 2)
+        -:  403:                : from.freeSpaceAtBegin();
+        -:  404:        header->flags = from.flags();
+        -:  405:        return QArrayDataPointer(header, dataPtr);
+        -:  406:    }
+        -:  407:
+        -:  408:    friend bool operator==(const QArrayDataPointer &lhs, const QArrayDataPointer &rhs) noexcept
+        -:  409:    {
+        -:  410:        return lhs.data() == rhs.data() && lhs.size == rhs.size;
+        -:  411:    }
+        -:  412:
+        -:  413:    friend bool operator!=(const QArrayDataPointer &lhs, const QArrayDataPointer &rhs) noexcept
+        -:  414:    {
+        -:  415:        return lhs.data() != rhs.data() || lhs.size != rhs.size;
+        -:  416:    }
+        -:  417:
+        -:  418:#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
+        -:  419:    Data *d = nullptr;
+        -:  420:#endif
+        -:  421:    T *ptr = nullptr;
+        -:  422:    qsizetype size = 0;
+        -:  423:#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED)
+        -:  424:    Data *d = nullptr;
+        -:  425:#endif
+        -:  426:};
+        -:  427:
+        -:  428:template <class T>
+        -:  429:inline void swap(QArrayDataPointer<T> &p1, QArrayDataPointer<T> &p2) noexcept
+        -:  430:{
+        -:  431:    p1.swap(p2);
+        -:  432:}
+        -:  433:
+        -:  434:template <class T>
+        -:  435:Q_DECLARE_TYPEINFO_BODY(QArrayDataPointer<T>, Q_RELOCATABLE_TYPE);
+        -:  436:
+        -:  437:////////////////////////////////////////////////////////////////////////////////
+        -:  438://  Q_ARRAY_LITERAL
+        -:  439:
+        -:  440:// The idea here is to place a (read-only) copy of header and array data in an
+        -:  441:// mmappable portion of the executable (typically, .rodata section).
+        -:  442:
+        -:  443:// Hide array inside a lambda
+        -:  444:#define Q_ARRAY_LITERAL(Type, ...) \
+        -:  445:    ([]() -> QArrayDataPointer<Type> { \
+        -:  446:        static Type const data[] = { __VA_ARGS__ }; \
+        -:  447:        return QArrayDataPointer<Type>::fromRawData(const_cast<Type *>(data), std::size(data)); \
+        -:  448:    }())
+        -:  449:/**/
+        -:  450:
+        -:  451:QT_END_NAMESPACE
+        -:  452:
+        -:  453:#endif // include guard

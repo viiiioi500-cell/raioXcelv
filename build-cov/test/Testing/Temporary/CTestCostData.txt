@@ -1,0 +1,24 @@
+testalgorithm 10 0.00849189
+testbittorrentpeeraddress 10 0.00817166
+testbittorrenttorrentdescriptor 10 0.0274513
+testbittorrenttrackerentry 10 0.0107881
+testconceptsexplicitlyconvertibleto 10 0.0100396
+testconceptsstringable 10 0.00776967
+testglobal 10 0.00732637
+testhttprequestparser 10 0.00950901
+testorderedset 10 0.00704871
+testpath 10 0.00882037
+testutilsbytearray 10 0.00861726
+testutilscompare 10 0.00791499
+testutilsdatetime 10 0.00727888
+testutilsdict 10 0.00662367
+testutilsfs 10 0.00628851
+testutilsgzip 10 0.00705633
+testutilshashvalue 10 0.00682108
+testutilsio 10 0.00855398
+testutilsmisc 6 0.0441886
+testutilsnet 10 0.00680131
+testutilsnumber 10 0.00600033
+testutilsstring 10 0.00575621
+testutilsversion 10 0.00593753
+---

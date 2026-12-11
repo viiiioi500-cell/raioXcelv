@@ -1,0 +1,81 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qrefcount.h
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright (C) 2016 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:significant reason:default
+        -:    4:
+        -:    5:#ifndef QREFCOUNT_H
+        -:    6:#define QREFCOUNT_H
+        -:    7:
+        -:    8:#include <QtCore/qatomic.h>
+        -:    9:
+        -:   10:QT_BEGIN_NAMESPACE
+        -:   11:
+        -:   12:
+        -:   13:namespace QtPrivate
+        -:   14:{
+        -:   15:
+        -:   16:class RefCount
+        -:   17:{
+        -:   18:public:
+function _ZN9QtPrivate8RefCount3refEv called 0 returned 0% blocks executed 0%
+    #####:   19:    inline bool ref() noexcept {
+    #####:   20:        int count = atomic.loadRelaxed();
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   21:        if (count != -1) // !isStatic
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   22:            atomic.ref();
+call    0 never executed
+    #####:   23:        return true;
+        -:   24:    }
+        -:   25:
+function _ZN9QtPrivate8RefCount5derefEv called 0 returned 0% blocks executed 0%
+    #####:   26:    inline bool deref() noexcept {
+    #####:   27:        int count = atomic.loadRelaxed();
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   28:        if (count == -1) // isStatic
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:   29:            return true;
+    #####:   30:        return atomic.deref();
+        -:   31:    }
+        -:   32:
+        -:   33:    bool isStatic() const noexcept
+        -:   34:    {
+        -:   35:        // Persistent object, never deleted
+        -:   36:        return atomic.loadRelaxed() == -1;
+        -:   37:    }
+        -:   38:
+    #####:   39:    bool isShared() const noexcept
+        -:   40:    {
+    #####:   41:        int count = atomic.loadRelaxed();
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   42:        return (count != 1) && (count != 0);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+        -:   43:    }
+        -:   44:
+        -:   45:    void initializeOwned() noexcept { atomic.storeRelaxed(1); }
+        -:   46:    void initializeUnsharable() noexcept { atomic.storeRelaxed(0); }
+        -:   47:
+        -:   48:    QBasicAtomicInt atomic;
+        -:   49:};
+        -:   50:
+        -:   51:}
+        -:   52:
+        -:   53:#define Q_REFCOUNT_INITIALIZE_STATIC { Q_BASIC_ATOMIC_INITIALIZER(-1) }
+        -:   54:#define Q_REFCOUNT_INITIALIZE_OWNED { Q_BASIC_ATOMIC_INITIALIZER(1) }
+        -:   55:
+        -:   56:QT_END_NAMESPACE
+        -:   57:
+        -:   58:#endif

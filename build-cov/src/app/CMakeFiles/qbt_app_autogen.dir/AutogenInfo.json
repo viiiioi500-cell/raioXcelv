@@ -1,0 +1,245 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "Q:/build-cov/src/app/qbt_app_autogen",
+	"CMAKE_BINARY_DIR" : "Q:/build-cov",
+	"CMAKE_CURRENT_BINARY_DIR" : "Q:/build-cov/src/app",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app",
+	"CMAKE_EXECUTABLE" : "C:/msys64/ucrt64/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/CMakeLists.txt",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/lang/lang.qrc",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/webui/www/translations/webui_translations.qrc",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/icons/icons.qrc",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/searchengine/searchengine.qrc",
+		"Q:/build-cov/src/lang/lang.qrc",
+		"Q:/build-cov/src/webui/www/translations/webui_translations.qrc",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/gui/about.qrc",
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/webui/www/webui.qrc"
+	],
+	"CMAKE_SOURCE_DIR" : "C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1",
+	"CROSS_CONFIG" : false,
+	"CXX_MODULE_UNITS" : [],
+	"DEP_FILE" : "Q:/build-cov/src/app/qbt_app_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "qbt_app_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/application.h",
+			"Mu",
+			"EWIEGA46WW/moc_application.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/applicationinstancemanager.h",
+			"Mu",
+			"EWIEGA46WW/moc_applicationinstancemanager.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/cmdoptions.h",
+			"Mu",
+			"EWIEGA46WW/moc_cmdoptions.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/filelogger.h",
+			"Mu",
+			"EWIEGA46WW/moc_filelogger.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/legalnotice.h",
+			"Mu",
+			"EWIEGA46WW/moc_legalnotice.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/localpeer.h",
+			"Mu",
+			"EWIEGA46WW/moc_localpeer.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/signalhandler.h",
+			"Mu",
+			"EWIEGA46WW/moc_signalhandler.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/stacktrace.h",
+			"Mu",
+			"EWIEGA46WW/moc_stacktrace.cpp",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/upgrade.h",
+			"Mu",
+			"EWIEGA46WW/moc_upgrade.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "Q:/build-cov/src/app/qbt_app_autogen/include",
+	"MOC_COMPILATION_FILE" : "Q:/build-cov/src/app/qbt_app_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"BOOST_ASIO_ENABLE_CANCELIO",
+		"BOOST_ASIO_NO_DEPRECATED",
+		"BOOST_SYSTEM_USE_UTF8",
+		"ENABLE_PLUGINS",
+		"MINGW_HAS_SECURE_API=1",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A000006",
+		"OPENSSL_NO_DTLS1",
+		"OPENSSL_NO_SSL2",
+		"OPENSSL_NO_SSL3",
+		"OPENSSL_NO_TLS1",
+		"OPENSSL_NO_TLS1_1",
+		"QBT_USES_LIBTORRENT2",
+		"QT_CORE_LIB",
+		"QT_DISABLE_DEPRECATED_UP_TO=0x060500",
+		"QT_GUI_LIB",
+		"QT_NEEDS_QMAIN",
+		"QT_NETWORK_LIB",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_DEBUG",
+		"QT_NO_DEBUG_OUTPUT",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_SQL_LIB",
+		"QT_STRICT_ITERATORS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WIDGETS_LIB",
+		"QT_XML_LIB",
+		"STACKTRACE",
+		"TORRENT_ABI_VERSION=2",
+		"TORRENT_LINKING_SHARED",
+		"TORRENT_SSL_PEERS",
+		"TORRENT_USE_LIBCRYPTO",
+		"TORRENT_USE_OPENSSL",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_UNICODE",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src",
+		"C:/msys64/ucrt64/include/qt6/QtCore",
+		"C:/msys64/ucrt64/include/qt6",
+		"C:/msys64/ucrt64/share/qt6/mkspecs/win32-g++",
+		"C:/msys64/ucrt64/include/qt6/QtCore/6.12.1",
+		"C:/msys64/ucrt64/include/qt6/QtCore/6.12.1/QtCore",
+		"C:/msys64/ucrt64/include/qt6/QtNetwork",
+		"C:/msys64/ucrt64/include/qt6/QtSql",
+		"C:/msys64/ucrt64/include/qt6/QtXml",
+		"C:/msys64/ucrt64/include/qt6/QtGui",
+		"C:/msys64/ucrt64/include/qt6/QtWidgets",
+		"C:/msys64/ucrt64/include",
+		"C:/msys64/ucrt64/include/c++/16.2.0",
+		"C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32",
+		"C:/msys64/ucrt64/include/c++/16.2.0/backward",
+		"C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include",
+		"C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include-fixed"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"C:/msys64/ucrt64/bin/c++.exe",
+		"-w",
+		"-dM",
+		"-E",
+		"C:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "Q:/build-cov/src/app/qbt_app_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 8,
+	"PARSE_CACHE_FILE" : "Q:/build-cov/src/app/CMakeFiles/qbt_app_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "C:/msys64/ucrt64/share/qt6/bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 12,
+	"SETTINGS_FILE" : "Q:/build-cov/src/app/CMakeFiles/qbt_app_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/application.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/applicationinstancemanager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/cmdoptions.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/filelogger.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/legalnotice.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/localpeer.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/main.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/signalhandler.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/stacktrace.cpp",
+			"Mu",
+			null
+		],
+		[
+			"C:/Users/victh/OneDrive/\u00c1rea de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/src/app/upgrade.cpp",
+			"Mu",
+			null
+		]
+	],
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

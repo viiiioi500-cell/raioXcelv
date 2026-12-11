@@ -116,6 +116,11 @@ QString Utils::Misc::friendlyUnit(const qint64 bytes, const bool isSpeed, const 
 
 QString Utils::Misc::friendlyUnitCompact(const qint64 bytes)
 {
+    return friendlyUnitCompact(bytes, QLocale::system());
+}
+
+QString Utils::Misc::friendlyUnitCompact(const qint64 bytes, const QLocale &locale)
+{
     // avoid 1000-1023 values, use next larger unit instead
     const std::optional<SplitToFriendlyUnitResult> result = splitToFriendlyUnit(bytes, 1000);
     if (!result)
@@ -127,7 +132,7 @@ QString Utils::Misc::friendlyUnitCompact(const qint64 bytes)
     else if (result->value < 100)
         precision = 1;          // 10 - 99.9
 
-    return Utils::String::fromDouble(result->value, precision)
+    return Utils::String::fromDouble(result->value, precision, locale)
            // use only one character for unit representation
            + QChar::Nbsp + unitString(result->unit, false)[0];
 }

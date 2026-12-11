@@ -1,0 +1,20 @@
+# Resumo de cobertura (gcov / GCC 16.2.0)
+
+## Todo o src/ (inclui src/base/3rdparty)
+
+C0 = 783/55350 = 1.41% linhas
+C1 = 706/88383 = 0.80% branches
+C1 (sem branches 'throw', estilo gcovr --exclude-unreachable-branches) = 706/58378 = 1.21%
+
+## src/ sem src/base/3rdparty (codigo de producao do projeto)
+
+C0 = 742/53393 = 1.39% linhas
+C1 = 686/86029 = 0.80% branches
+C1 (sem branches 'throw') = 686/56559 = 1.21%
+
+## src/base/3rdparty (dependencias embutidas, tratadas separadamente)
+
+C0 = 41/1957 = 2.10% linhas
+C1 = 20/2354 = 0.85% branches
+
+## Arquivos com dados de cobertura: 651

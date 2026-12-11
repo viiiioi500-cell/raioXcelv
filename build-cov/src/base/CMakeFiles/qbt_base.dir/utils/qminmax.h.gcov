@@ -1,0 +1,74 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qminmax.h
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright (C) 2022 The Qt Company Ltd.
+        -:    2:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    3:// Qt-Security score:significant reason:default
+        -:    4:
+        -:    5:#ifndef QMINMAX_H
+        -:    6:#define QMINMAX_H
+        -:    7:
+        -:    8:#if 0
+        -:    9:#pragma qt_class(QtMinMax)
+        -:   10:#pragma qt_sync_stop_processing
+        -:   11:#endif
+        -:   12:
+        -:   13:#include <QtCore/qassert.h>
+        -:   14:#include <QtCore/qtconfigmacros.h>
+        -:   15:#include <QtCore/qttypetraits.h>
+        -:   16:
+        -:   17:QT_BEGIN_NAMESPACE
+        -:   18:
+        -:   19:template <typename T>
+        -:   20:constexpr inline const T &qMin(const T &a, const T &b) { return (a < b) ? a : b; }
+        -:   21:template <typename T>
+    #####:   22:constexpr inline const T &qMax(const T &a, const T &b) { return (a < b) ? b : a; }
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:   23:template <typename T>
+        -:   24:constexpr inline const T &qBound(const T &min, const T &val, const T &max)
+        -:   25:{
+        -:   26:    Q_ASSERT(!(max < min));
+        -:   27:    return qMax(min, qMin(max, val));
+        -:   28:}
+        -:   29:template <typename T, typename U>
+        -:   30:constexpr inline QTypeTraits::Promoted<T, U> qMin(const T &a, const U &b)
+        -:   31:{
+        -:   32:    using P = QTypeTraits::Promoted<T, U>;
+        -:   33:    P _a = a;
+        -:   34:    P _b = b;
+        -:   35:    return (_a < _b) ? _a : _b;
+        -:   36:}
+        -:   37:template <typename T, typename U>
+        -:   38:constexpr inline QTypeTraits::Promoted<T, U> qMax(const T &a, const U &b)
+        -:   39:{
+        -:   40:    using P = QTypeTraits::Promoted<T, U>;
+        -:   41:    P _a = a;
+        -:   42:    P _b = b;
+        -:   43:    return (_a < _b) ? _b : _a;
+        -:   44:}
+        -:   45:template <typename T, typename U>
+        -:   46:constexpr inline QTypeTraits::Promoted<T, U> qBound(const T &min, const U &val, const T &max)
+        -:   47:{
+        -:   48:    Q_ASSERT(!(max < min));
+        -:   49:    return qMax(min, qMin(max, val));
+        -:   50:}
+        -:   51:template <typename T, typename U>
+        -:   52:constexpr inline QTypeTraits::Promoted<T, U> qBound(const T &min, const T &val, const U &max)
+        -:   53:{
+        -:   54:    using P = QTypeTraits::Promoted<T, U>;
+        -:   55:    Q_ASSERT(!(P(max) < P(min)));
+        -:   56:    return qMax(min, qMin(max, val));
+        -:   57:}
+        -:   58:template <typename T, typename U>
+        -:   59:constexpr inline QTypeTraits::Promoted<T, U> qBound(const U &min, const T &val, const T &max)
+        -:   60:{
+        -:   61:    using P = QTypeTraits::Promoted<T, U>;
+        -:   62:    Q_ASSERT(!(P(max) < P(min)));
+        -:   63:    return qMax(min, qMin(max, val));
+        -:   64:}
+        -:   65:
+        -:   66:QT_END_NAMESPACE
+        -:   67:
+        -:   68:#endif // QMINMAX_H

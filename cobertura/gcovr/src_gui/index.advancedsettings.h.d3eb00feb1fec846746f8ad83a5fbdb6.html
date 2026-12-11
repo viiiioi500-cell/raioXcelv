@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>advancedsettings.h - src/gui</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+    <script src="index.js" charset="UTF-8"></script>
+  </head>
+
+  <body>
+    <div class="Layout-main">
+      <div class="Layout-main-centered-lg" style="max-width: 1280px;">
+        <div class="d-flex flex-justify-center">
+          <h1>
+            <a href="index.html" style="cursor: default; text-decoration: none">
+              src/gui
+            </a>
+          </h1>
+        </div>
+        <hr class="block-separator"/>
+        <header>
+<div id="summary-index.advancedsettings.h.d3eb00feb1fec846746f8ad83a5fbdb6.html">
+  <div class="containter-xl clearfix">
+    <div class="col-sm-12 col-lg-9 float-left d-flex flex-column pl-3">
+      <div class="d-flex">
+        <div class="mr-2 color-fg-accent transy-2">
+          <svg aria-label="Directory" aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-file-directory-fill hx_color-icon-directory">
+            <path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path>
+          </svg>
+        </div>
+        <span>src/gui/</span>
+      </div>
+      <div class="d-flex flex-wrap" style="margin-bottom: 2px;">
+        <div class="mr-2" style="min-width: 70px;">Coverage:</div>
+        <div class="IssueLabel coverage-low color-fg-on-emphasis mr-1">low: &ge; 0%</div>
+        <div class="IssueLabel coverage-medium color-fg-on-emphasis mr-1">medium: &ge; 75.0%</div>
+        <div class="IssueLabel coverage-high color-fg-on-emphasis mr-1">high: &ge; 90.0%</div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-3 float-left d-flex flex-column text-right flex-justify-end pr-3">
+      <div class="d-flex">
+        <div class="mr-2">Lines:</div>
+        <div class="mr-2" style="margin: auto;">0 / 1</div>
+        <div class="Label--minw"><span class="coverage-none IssueLabel color-fg-on-emphasis mr-1">0.0%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Branches:</div>
+        <div class="mr-2" style="margin: auto;">0 / 242</div>
+        <div class="Label--minw"><span class="coverage-none IssueLabel color-fg-on-emphasis mr-1">0.0%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Functions:</div>
+        <div class="mr-2" style="margin: auto;">-</div>
+        <div class="Label--minw"><span class="coverage-unknown IssueLabel color-fg-on-emphasis mr-1">-%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+        </header>
+        <hr/>
+        <nav>
+
+        </nav>
+        <main>
+<div class="Box m-3">
+  <div class="Box-header d-flex flex-space-between sticky">
+    advancedsettings.h
+    <div class="toggle-buttons">
+      <button type="button" class="button_toggle_uncoveredLine show_uncoveredLine" value="uncoveredLine" title="Toggle uncovered lines">1 uncovered</button>
+    </div>
+    <div class="nav">
+      <a class="nav prev" href="index.advancedsettings.cpp.634bac168faf10189e2a482c55a251c3.html"></a>
+      <a class="nav index" href="index.html"></a>
+      <a class="nav next" href="index.autoexpandabledialog.cpp.a5320ab3f69548566a88daa70c07fd7f.html"></a>
+    </div>
+  </div>
+  <div class="source-table-container">
+    <table class="text-mono text-small" style="width:100%;">
+      <tr>
+        <th class="p-2">Line</th>
+        <th class="p-2">Branch</th>
+        <th class="p-2">Exec</th>
+        <th class="p-2 text-left" style="width: 100%;">Source</th>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L1" href="#L1">1</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm">/*</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L2" href="#L2">2</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Bittorrent Client using Qt and libtorrent.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L3" href="#L3">3</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Copyright (C) 2015-2024 qBittorrent project</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L4" href="#L4">4</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L5" href="#L5">5</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is free software; you can redistribute it and/or</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L6" href="#L6">6</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify it under the terms of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L7" href="#L7">7</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * as published by the Free Software Foundation; either version 2</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L8" href="#L8">8</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * of the License, or (at your option) any later version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L9" href="#L9">9</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L10" href="#L10">10</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * This program is distributed in the hope that it will be useful,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L11" href="#L11">11</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but WITHOUT ANY WARRANTY; without even the implied warranty of</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L12" href="#L12">12</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L13" href="#L13">13</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * GNU General Public License for more details.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L14" href="#L14">14</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L15" href="#L15">15</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * You should have received a copy of the GNU General Public License</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L16" href="#L16">16</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * along with this program; if not, write to the Free Software</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L17" href="#L17">17</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L18" href="#L18">18</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> *</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L19" href="#L19">19</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * In addition, as a special exception, the copyright holders give permission to</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L20" href="#L20">20</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * link this program with the OpenSSL project&#39;s &quot;OpenSSL&quot; library (or with</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L21" href="#L21">21</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modified versions of it that use the same license as the &quot;OpenSSL&quot; library),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L22" href="#L22">22</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * and distribute the linked executables. You must obey the GNU General Public</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L23" href="#L23">23</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * License in all respects for all of the code used other than &quot;OpenSSL&quot;.  If you</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L24" href="#L24">24</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * modify file(s), you may extend this exception to your version of the file(s),</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L25" href="#L25">25</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * but you are not obligated to do so. If you do not wish to do so, delete this</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L26" href="#L26">26</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> * exception statement from your version.</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L27" href="#L27">27</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cm"> */</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L28" href="#L28">28</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L29" href="#L29">29</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#pragma once</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L30" href="#L30">30</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L31" href="#L31">31</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;libtorrent/config.hpp&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L32" href="#L32">32</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;libtorrent/version.hpp&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L33" href="#L33">33</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L34" href="#L34">34</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QtSystemDetection&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L35" href="#L35">35</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QCheckBox&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L36" href="#L36">36</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QComboBox&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L37" href="#L37">37</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QLineEdit&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L38" href="#L38">38</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QSpinBox&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L39" href="#L39">39</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QTableWidget&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L40" href="#L40">40</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L41" href="#L41">41</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;fspathedit.h&quot;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L42" href="#L42">42</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;guiapplicationcomponent.h&quot;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L43" href="#L43">43</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L44" href="#L44">44</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">class</span><span class="w"> </span><span class="n">AdvancedSettings</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">public</span><span class="w"> </span><span class="n">GUIApplicationComponent</span><span class="o">&lt;</span><span class="n">QTableWidget</span><span class="o">&gt;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L45" href="#L45">45</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">{</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L46" href="#L46">46</a></td>
+        <td class="text-right src linenos ws-unset">
+          <details class="normal details-overlay">
+            <summary>0/242</summary>
+            <div class="text-left position-absolute color-bg-subtle p-3 mt-2" style="z-index: 1;">
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 5 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  4 &rightarrow; 88 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  5 &rightarrow; 6 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  5 &rightarrow; 1259 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 13 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  12 &rightarrow; 94 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 17 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  16 &rightarrow; 1265 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  21 &rightarrow; 22 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  21 &rightarrow; 102 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  25 &rightarrow; 26 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  25 &rightarrow; 1271 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  36 &rightarrow; 37 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  36 &rightarrow; 1277 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  45 &rightarrow; 46 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  45 &rightarrow; 1281 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  50 &rightarrow; 51 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  50 &rightarrow; 1285 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  63 &rightarrow; 64 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  63 &rightarrow; 1293 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  68 &rightarrow; 69 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  68 &rightarrow; 1297 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  89 &rightarrow; 90 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  89 &rightarrow; 1314 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  91 &rightarrow; 92 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  91 &rightarrow; 116 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  92 &rightarrow; 93 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  92 &rightarrow; 116 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  99 &rightarrow; 100 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  99 &rightarrow; 1318 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  104 &rightarrow; 105 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  104 &rightarrow; 1322 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  109 &rightarrow; 110 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  109 &rightarrow; 1326 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  114 &rightarrow; 115 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  114 &rightarrow; 1330 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  119 &rightarrow; 120 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  119 &rightarrow; 1334 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  130 &rightarrow; 131 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  130 &rightarrow; 1347 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  144 &rightarrow; 145 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  144 &rightarrow; 1358 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  158 &rightarrow; 159 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  158 &rightarrow; 1369 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  172 &rightarrow; 173 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  172 &rightarrow; 1380 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  186 &rightarrow; 187 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  186 &rightarrow; 1391 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  200 &rightarrow; 201 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  200 &rightarrow; 1402 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  217 &rightarrow; 218 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  217 &rightarrow; 1415 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  234 &rightarrow; 235 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  234 &rightarrow; 1428 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  244 &rightarrow; 245 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  244 &rightarrow; 1432 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  249 &rightarrow; 250 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  249 &rightarrow; 1436 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  254 &rightarrow; 255 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  254 &rightarrow; 1440 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  259 &rightarrow; 260 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  259 &rightarrow; 1444 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  264 &rightarrow; 265 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  264 &rightarrow; 1448 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  274 &rightarrow; 275 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  274 &rightarrow; 1461 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  284 &rightarrow; 285 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  284 &rightarrow; 1465 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  289 &rightarrow; 290 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  289 &rightarrow; 1469 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  299 &rightarrow; 300 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  299 &rightarrow; 1482 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  309 &rightarrow; 310 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  309 &rightarrow; 1486 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  314 &rightarrow; 315 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  314 &rightarrow; 1490 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  319 &rightarrow; 320 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  319 &rightarrow; 1494 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  329 &rightarrow; 330 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  329 &rightarrow; 1507 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  341 &rightarrow; 342 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  341 &rightarrow; 1518 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  353 &rightarrow; 354 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  353 &rightarrow; 1529 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  370 &rightarrow; 371 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  370 &rightarrow; 1542 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  387 &rightarrow; 388 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  387 &rightarrow; 1555 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  404 &rightarrow; 405 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  404 &rightarrow; 1568 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  418 &rightarrow; 419 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  418 &rightarrow; 1579 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  430 &rightarrow; 431 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  430 &rightarrow; 1590 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  450 &rightarrow; 451 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  450 &rightarrow; 1605 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  470 &rightarrow; 471 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  470 &rightarrow; 1620 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  484 &rightarrow; 485 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  484 &rightarrow; 1631 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  537 &rightarrow; 538 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  537 &rightarrow; 1660 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  554 &rightarrow; 555 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  554 &rightarrow; 1673 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  574 &rightarrow; 575 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  574 &rightarrow; 1688 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  588 &rightarrow; 589 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  588 &rightarrow; 1699 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  598 &rightarrow; 599 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  598 &rightarrow; 1703 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  603 &rightarrow; 604 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  603 &rightarrow; 1707 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  613 &rightarrow; 614 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  613 &rightarrow; 1722 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  632 &rightarrow; 633 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  632 &rightarrow; 1735 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  644 &rightarrow; 645 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  644 &rightarrow; 1746 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  656 &rightarrow; 657 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  656 &rightarrow; 1757 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  668 &rightarrow; 669 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  668 &rightarrow; 1768 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  680 &rightarrow; 681 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  680 &rightarrow; 1779 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  692 &rightarrow; 693 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  692 &rightarrow; 1790 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  704 &rightarrow; 705 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  704 &rightarrow; 1801 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  752 &rightarrow; 753 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  752 &rightarrow; 1823 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  791 &rightarrow; 792 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  791 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  795 &rightarrow; 796 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  795 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  802 &rightarrow; 803 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  802 &rightarrow; 1856 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  816 &rightarrow; 817 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  816 &rightarrow; 1867 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  829 &rightarrow; 830 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  829 &rightarrow; 1878 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  841 &rightarrow; 842 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  841 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  844 &rightarrow; 845 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  844 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  848 &rightarrow; 849 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  848 &rightarrow; 1893 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  861 &rightarrow; 862 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  861 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  867 &rightarrow; 868 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  867 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  872 &rightarrow; 873 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  872 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  879 &rightarrow; 880 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  879 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  885 &rightarrow; 886 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  885 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  890 &rightarrow; 891 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  890 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  895 &rightarrow; 896 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  895 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  900 &rightarrow; 901 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  900 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  905 &rightarrow; 906 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  905 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  912 &rightarrow; 913 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  912 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  917 &rightarrow; 918 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  917 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  920 &rightarrow; 921 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  920 &rightarrow; 2170 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  926 &rightarrow; 927 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  926 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  929 &rightarrow; 930 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  929 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  933 &rightarrow; 934 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  933 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  936 &rightarrow; 937 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  936 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  942 &rightarrow; 943 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  942 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  947 &rightarrow; 948 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  947 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  954 &rightarrow; 955 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  954 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  957 &rightarrow; 958 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  957 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  963 &rightarrow; 964 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  963 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  967 &rightarrow; 968 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  967 &rightarrow; 1941 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  972 &rightarrow; 973 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  972 &rightarrow; 1945 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  982 &rightarrow; 983 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  982 &rightarrow; 1958 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  992 &rightarrow; 993 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  992 &rightarrow; 1962 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  997 &rightarrow; 998 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  997 &rightarrow; 1966 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1002 &rightarrow; 1003 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1002 &rightarrow; 1970 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1012 &rightarrow; 1013 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1012 &rightarrow; 1983 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1023 &rightarrow; 1024 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1023 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1028 &rightarrow; 1029 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1028 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1033 &rightarrow; 1034 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1033 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1039 &rightarrow; 1040 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1039 &rightarrow; 2000 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1051 &rightarrow; 1052 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1051 &rightarrow; 2011 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1068 &rightarrow; 1069 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1068 &rightarrow; 2024 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1085 &rightarrow; 1086 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1085 &rightarrow; 2037 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1096 &rightarrow; 1097 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1096 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1102 &rightarrow; 1103 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1102 &rightarrow; 2050 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1116 &rightarrow; 1117 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1116 &rightarrow; 2061 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1130 &rightarrow; 1131 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1130 &rightarrow; 2072 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1139 &rightarrow; 1140 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1139 &rightarrow; 2168 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1146 &rightarrow; 1147 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1146 &rightarrow; 2087 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1159 &rightarrow; 1160 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1159 &rightarrow; 2100 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1173 &rightarrow; 1174 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1173 &rightarrow; 2111 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1187 &rightarrow; 1188 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1187 &rightarrow; 2122 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1201 &rightarrow; 1202 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1201 &rightarrow; 2133 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1215 &rightarrow; 1216 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1215 &rightarrow; 2144 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1229 &rightarrow; 1230 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1229 &rightarrow; 2155 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1243 &rightarrow; 1244 not taken.</div>
+              <div class="color-fg-danger">&cross; Branch  1243 &rightarrow; 2166 not taken.</div>
+            </div>
+          </details>
+        </td>
+        <td class="linecount uncoveredLine show_uncoveredLine pr-2 pl-2 color-fg-muted text-right">&cross;</td>
+        <td class="src uncoveredLine show_uncoveredLine"><span class="w">    </span><span class="n">Q_OBJECT</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L47" href="#L47">47</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="nf">Q_DISABLE_COPY_MOVE</span><span class="p">(</span><span class="n">AdvancedSettings</span><span class="p">)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L48" href="#L48">48</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L49" href="#L49">49</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">public</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L50" href="#L50">50</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">explicit</span><span class="w"> </span><span class="n">AdvancedSettings</span><span class="p">(</span><span class="n">IGUIApplication</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nullptr</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L51" href="#L51">51</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L52" href="#L52">52</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">public</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L53" href="#L53">53</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">showSpeedWidgetSetting</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L54" href="#L54">54</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">saveAdvancedSettings</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L55" href="#L55">55</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L56" href="#L56">56</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="nl">signals</span><span class="p">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L57" href="#L57">57</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">settingsChanged</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L58" href="#L58">58</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L59" href="#L59">59</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">private</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L60" href="#L60">60</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">updateInterfaceAddressCombo</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L61" href="#L61">61</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L62" href="#L62">62</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifndef QBT_USES_LIBTORRENT2</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L63" href="#L63">63</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">updateCacheSpinSuffix</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L64" href="#L64">64</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L65" href="#L65">65</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L66" href="#L66">66</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifdef QBT_USES_DBUS</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L67" href="#L67">67</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">updateNotificationTimeoutSuffix</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L68" href="#L68">68</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L69" href="#L69">69</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L70" href="#L70">70</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="n">private</span><span class="o">:</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L71" href="#L71">71</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">loadAdvancedSettings</span><span class="p">();</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L72" href="#L72">72</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">typename</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">addRow</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="n">widget</span><span class="p">);</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L73" href="#L73">73</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L74" href="#L74">74</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxSaveResumeDataInterval</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSaveStatisticsInterval</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxTorrentFileSizeLimit</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxBdecodeDepthLimit</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxBdecodeTokenLimit</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L75" href="#L75">75</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxAsyncIOThreads</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxFilePoolSize</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxCheckingMemUsage</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxDiskQueueSize</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L76" href="#L76">76</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxOutgoingPortsMin</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxOutgoingPortsMax</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxUPnPLeaseDuration</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxPeerDSCP</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxHostnameCacheTTL</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L77" href="#L77">77</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxListRefresh</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxTrackerPort</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSendBufferWatermark</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSendBufferLowWatermark</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L78" href="#L78">78</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxSendBufferWatermarkFactor</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxConnectionSpeed</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSocketSendBufferSize</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSocketReceiveBufferSize</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSocketBacklogSize</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L79" href="#L79">79</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxAnnouncePort</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxMaxConcurrentHTTPAnnounces</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxStopTrackerTimeout</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxSessionShutdownTimeout</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L80" href="#L80">80</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">             </span><span class="n">m_spinBoxSavePathHistoryLength</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxPeerTurnover</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxPeerTurnoverCutoff</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxPeerTurnoverInterval</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxRequestQueueSize</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxMaxOutstandingBlockRequests</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L81" href="#L81">81</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QCheckBox</span><span class="w"> </span><span class="n">m_checkBoxOsCache</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxRecheckCompleted</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxResolveCountries</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxResolveHosts</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L82" href="#L82">82</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_checkBoxProgramNotifications</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxTorrentAddedNotifications</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxReannounceWhenAddressChanged</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxTrackerFavicon</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxTrackerStatus</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L83" href="#L83">83</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_checkBoxTrackerPortForwarding</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxIgnoreSSLErrors</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxConfirmTorrentRecheck</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxConfirmRemoveAllTags</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxAnnounceAllTrackers</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L84" href="#L84">84</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_checkBoxAnnounceAllTiers</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxMultiConnectionsPerIp</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxMultiConnectionsPerPeerID</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxValidateHTTPSTrackerCertificate</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxSSRFMitigation</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxBlockPeersOnPrivilegedPorts</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L85" href="#L85">85</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_checkBoxPieceExtentAffinity</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxSuggestMode</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxSeedingOutgoingConnections</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxSpeedWidgetEnabled</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxIDNSupport</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L86" href="#L86">86</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_checkBoxConfirmRemoveTrackerFromAllTorrents</span><span class="p">,</span><span class="w"> </span><span class="n">m_checkBoxStartSessionPaused</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L87" href="#L87">87</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QComboBox</span><span class="w"> </span><span class="n">m_comboBoxInterface</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxInterfaceAddress</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxDiskIOReadMode</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxDiskIOWriteMode</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxUtpMixedMode</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxChokingAlgorithm</span><span class="p">,</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L88" href="#L88">88</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">              </span><span class="n">m_comboBoxSeedChokingAlgorithm</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxResumeDataStorage</span><span class="p">,</span><span class="w"> </span><span class="n">m_comboBoxTorrentContentRemoveOption</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L89" href="#L89">89</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QLineEdit</span><span class="w"> </span><span class="n">m_lineEditAppInstanceName</span><span class="p">,</span><span class="w"> </span><span class="n">m_lineEditAnnounceIP</span><span class="p">,</span><span class="w"> </span><span class="n">m_lineEditDHTBootstrapNodes</span><span class="p">,</span><span class="w"> </span><span class="n">m_lineEditWebTorrentSTUNServer</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L90" href="#L90">90</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">FileSystemPathLineEdit</span><span class="w"> </span><span class="n">m_pythonExecutablePath</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L91" href="#L91">91</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L92" href="#L92">92</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifndef QBT_USES_LIBTORRENT2</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L93" href="#L93">93</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxCache</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxCacheTTL</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L94" href="#L94">94</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QCheckBox</span><span class="w"> </span><span class="n">m_checkBoxCoalesceRW</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L95" href="#L95">95</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#else</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L96" href="#L96">96</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QComboBox</span><span class="w"> </span><span class="n">m_comboBoxDiskIOType</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L97" href="#L97">97</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxHashingThreads</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L98" href="#L98">98</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L99" href="#L99">99</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L100" href="#L100">100</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#if defined(QBT_USES_LIBTORRENT2) &amp;&amp; !defined(Q_OS_LINUX) &amp;&amp; !defined(Q_OS_MACOS)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L101" href="#L101">101</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxMemoryWorkingSetLimit</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L102" href="#L102">102</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L103" href="#L103">103</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L104" href="#L104">104</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#if defined(QBT_USES_LIBTORRENT2) &amp;&amp; TORRENT_USE_I2P</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L105" href="#L105">105</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxI2PInboundQuantity</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxI2POutboundQuantity</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxI2PInboundLength</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxI2POutboundLength</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L106" href="#L106">106</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#if LIBTORRENT_VERSION_NUM &gt;= 20012</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L107" href="#L107">107</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxI2PInboundLengthVariance</span><span class="p">,</span><span class="w"> </span><span class="n">m_spinBoxI2POutboundLengthVariance</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L108" href="#L108">108</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif </span><span class="c1">// LIBTORRENT_VERSION_NUM &gt;= 20012</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L109" href="#L109">109</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L110" href="#L110">110</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L111" href="#L111">111</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="c1">// OS dependent settings</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L112" href="#L112">112</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifdef Q_OS_WIN</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L113" href="#L113">113</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QComboBox</span><span class="w"> </span><span class="n">m_comboBoxOSMemoryPriority</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L114" href="#L114">114</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L115" href="#L115">115</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L116" href="#L116">116</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifndef Q_OS_MACOS</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L117" href="#L117">117</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QCheckBox</span><span class="w"> </span><span class="n">m_checkBoxIconsInMenusEnabled</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L118" href="#L118">118</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QCheckBox</span><span class="w"> </span><span class="n">m_checkBoxAttachedAddNewTorrentDialog</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L119" href="#L119">119</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L120" href="#L120">120</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L121" href="#L121">121</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L122" href="#L122">122</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QCheckBox</span><span class="w"> </span><span class="n">m_checkBoxMarkOfTheWeb</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L123" href="#L123">123</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif </span><span class="c1">// Q_OS_MACOS || Q_OS_WIN</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L124" href="#L124">124</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L125" href="#L125">125</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#ifdef QBT_USES_DBUS</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L126" href="#L126">126</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="w">    </span><span class="n">QSpinBox</span><span class="w"> </span><span class="n">m_spinBoxNotificationTimeout</span><span class="p">;</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L127" href="#L127">127</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="cp">#endif</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L128" href="#L128">128</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"><span class="p">};</span></td>
+      </tr>
+      <tr>
+        <td class="text-right src linenos"><a class="normal" id="L129" href="#L129">129</a></td>
+        <td class="text-right src linenos ws-unset">
+        </td>
+        <td class="linecount pr-2 pl-2 color-fg-muted text-right"></td>
+        <td class="src"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+        </main>
+        <hr class="block-separator"/>
+        <footer class="text-center">
+          Created using <a href="http://gcovr.com/en/8.9">GCOVR (Version 8.9)</a>
+          at 2026-12-04 17:21:37+00:00
+        </footer>
+      </div>
+    </div>
+  </body>
+
+</html>

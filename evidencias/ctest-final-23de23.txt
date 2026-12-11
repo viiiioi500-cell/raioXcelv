@@ -1,0 +1,51 @@
+Test project C:/Users/victh/OneDrive/Área de Trabalho/bliblioteca/Nova victhor/trabalhos facu/engenharia_3/trabalho/qBittorrent-release-5.3.1/build-cov/test
+      Start  1: testalgorithm
+ 1/23 Test  #1: testalgorithm .........................   Passed    0.08 sec
+      Start  2: testbittorrentpeeraddress
+ 2/23 Test  #2: testbittorrentpeeraddress .............   Passed    0.08 sec
+      Start  3: testbittorrenttorrentdescriptor
+ 3/23 Test  #3: testbittorrenttorrentdescriptor .......   Passed    0.27 sec
+      Start  4: testbittorrenttrackerentry
+ 4/23 Test  #4: testbittorrenttrackerentry ............   Passed    0.11 sec
+      Start  5: testconceptsexplicitlyconvertibleto
+ 5/23 Test  #5: testconceptsexplicitlyconvertibleto ...   Passed    0.10 sec
+      Start  6: testconceptsstringable
+ 6/23 Test  #6: testconceptsstringable ................   Passed    0.08 sec
+      Start  7: testglobal
+ 7/23 Test  #7: testglobal ............................   Passed    0.07 sec
+      Start  8: testhttprequestparser
+ 8/23 Test  #8: testhttprequestparser .................   Passed    0.10 sec
+      Start  9: testorderedset
+ 9/23 Test  #9: testorderedset ........................   Passed    0.07 sec
+      Start 10: testpath
+10/23 Test #10: testpath ..............................   Passed    0.09 sec
+      Start 11: testutilsbytearray
+11/23 Test #11: testutilsbytearray ....................   Passed    0.09 sec
+      Start 12: testutilscompare
+12/23 Test #12: testutilscompare ......................   Passed    0.08 sec
+      Start 13: testutilsdatetime
+13/23 Test #13: testutilsdatetime .....................   Passed    0.07 sec
+      Start 14: testutilsdict
+14/23 Test #14: testutilsdict .........................   Passed    0.07 sec
+      Start 15: testutilsfs
+15/23 Test #15: testutilsfs ...........................   Passed    0.06 sec
+      Start 16: testutilsgzip
+16/23 Test #16: testutilsgzip .........................   Passed    0.07 sec
+      Start 17: testutilshashvalue
+17/23 Test #17: testutilshashvalue ....................   Passed    0.07 sec
+      Start 18: testutilsio
+18/23 Test #18: testutilsio ...........................   Passed    0.09 sec
+      Start 19: testutilsmisc
+19/23 Test #19: testutilsmisc .........................   Passed    0.27 sec
+      Start 20: testutilsnet
+20/23 Test #20: testutilsnet ..........................   Passed    0.07 sec
+      Start 21: testutilsnumber
+21/23 Test #21: testutilsnumber .......................   Passed    0.06 sec
+      Start 22: testutilsstring
+22/23 Test #22: testutilsstring .......................   Passed    0.06 sec
+      Start 23: testutilsversion
+23/23 Test #23: testutilsversion ......................   Passed    0.06 sec
+
+100% tests passed out of 23
+
+Total Test time (real) =   2.27 sec

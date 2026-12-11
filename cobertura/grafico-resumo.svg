@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+<text x="16" y="30" font-size="17" font-weight="bold">Cobertura da suite de testes (src/)</text>
+<text x="16" y="91.28" font-size="13">C0 - comandos/linhas</text>
+<rect x="180" y="60" width="500" height="46" fill="#e8e8e8"/>
+<rect x="180" y="60" width="7.5" height="46" fill="#c62828"/>
+<text x="193.5" y="91.28" font-size="13" fill="#222">1.39% (742/53393)</text>
+<text x="16" y="155.28" font-size="13">C1 - branches</text>
+<rect x="180" y="124" width="500" height="46" fill="#e8e8e8"/>
+<rect x="180" y="124" width="4.3" height="46" fill="#c62828"/>
+<text x="190.3" y="155.28" font-size="13" fill="#222">0.80% (686/86029)</text>
+<text x="16" y="219.28" font-size="13">C1 - branches (sem throw)</text>
+<rect x="180" y="188" width="500" height="46" fill="#e8e8e8"/>
+<rect x="180" y="188" width="6.5" height="46" fill="#c62828"/>
+<text x="192.5" y="219.28" font-size="13" fill="#222">1.21% (686/56559)</text>
+<text x="16" y="283.28" font-size="13">C0 - com 3rdparty</text>
+<rect x="180" y="252" width="500" height="46" fill="#e8e8e8"/>
+<rect x="180" y="252" width="7.6" height="46" fill="#c62828"/>
+<text x="193.6" y="283.28" font-size="13" fill="#222">1.41% (783/55350)</text>
+<text x="16" y="347.28" font-size="13">C1 - com 3rdparty</text>
+<rect x="180" y="316" width="500" height="46" fill="#e8e8e8"/>
+<rect x="180" y="316" width="4.3" height="46" fill="#c62828"/>
+<text x="190.3" y="347.28" font-size="13" fill="#222">0.80% (706/88383)</text>
+</svg>

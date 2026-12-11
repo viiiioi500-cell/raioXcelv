@@ -35,6 +35,7 @@
 #include <string_view>
 
 #include <QChar>
+#include <QLocale>
 #include <QMetaEnum>
 #include <QString>
 #include <QtContainerFwd>
@@ -68,6 +69,7 @@ namespace Utils::String
     QStringList splitCommand(const QString &command);
 
     QString fromDouble(double n, int precision);
+    QString fromDouble(double n, int precision, const QLocale &locale);
     QString fromLatin1(std::string_view string);
     QString fromLocal8Bit(std::string_view string);
 

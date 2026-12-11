@@ -1,0 +1,17 @@
+{
+	"InstallScripts" : 
+	[
+		"Q:/build-cov/cmake_install.cmake",
+		"Q:/build-cov/src/cmake_install.cmake",
+		"Q:/build-cov/src/app/cmake_install.cmake",
+		"Q:/build-cov/src/base/cmake_install.cmake",
+		"Q:/build-cov/src/base/3rdparty/lua/cmake_install.cmake",
+		"Q:/build-cov/src/base/3rdparty/luabridge/cmake_install.cmake",
+		"Q:/build-cov/src/gui/cmake_install.cmake",
+		"Q:/build-cov/src/webui/cmake_install.cmake",
+		"Q:/build-cov/dist/cmake_install.cmake",
+		"Q:/build-cov/dist/windows/cmake_install.cmake",
+		"Q:/build-cov/test/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

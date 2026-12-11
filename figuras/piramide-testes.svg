@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="560" fill="#ffffff"/>
+  <text x="410" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2933">Pirâmide de testes do qBittorrent 5.3.1</text>
+  <text x="410" y="58" text-anchor="middle" font-size="13" fill="#52606d">23 arquivos em test/ · classificação por dependências e alvo do teste</text>
+
+  <!-- topo: sistema -->
+  <polygon points="410,80 462,168 358,168" fill="#c62828"/>
+  <text x="410" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">0</text>
+  <text x="410" y="152" text-anchor="middle" font-size="11" fill="#ffffff">sistema</text>
+  <text x="510" y="130" font-size="13" fill="#7b8794">Nenhum teste de sistema</text>
+
+  <!-- meio: integração -->
+  <polygon points="358,180 462,180 514,268 306,268" fill="#ef6c00"/>
+  <text x="410" y="220" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">4</text>
+  <text x="410" y="242" text-anchor="middle" font-size="12" fill="#ffffff">integração</text>
+  <text x="562" y="228" font-size="13" fill="#7b8794">Usam disco, rede ou 2+ módulos</text>
+
+  <!-- base: unidade -->
+  <polygon points="306,280 514,280 566,368 254,368" fill="#2e7d32"/>
+  <text x="410" y="318" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">19</text>
+  <text x="410" y="340" text-anchor="middle" font-size="12" fill="#ffffff">unidade</text>
+  <text x="614" y="318" font-size="13" fill="#7b8794">Uma classe/função isolada</text>
+
+  <rect x="120" y="392" width="580" height="140" rx="10" fill="#f5f7fa" stroke="#d9e2ec"/>
+  <text x="140" y="418" font-size="14" font-weight="700" fill="#1f2933">Critério de classificação (por arquivo em test/)</text>
+  <text x="140" y="442" font-size="12.5" fill="#323f4b">• Unidade: exercita uma classe ou função de src/base, com componentes reais,</text>
+  <text x="152" y="460" font-size="12.5" fill="#323f4b">sem acesso a disco, rede ou processo externo. Ex.: testutilsstring, testpath.</text>
+  <text x="140" y="484" font-size="12.5" fill="#323f4b">• Integração: usa disco, sockets locais, libtorrent, arquivos de testdata ou</text>
+  <text x="152" y="502" font-size="12.5" fill="#323f4b">mais de um módulo do projeto. Ex.: testutilsfs, testbittorrenttorrentdescriptor.</text>
+  <text x="140" y="526" font-size="12.5" fill="#323f4b">• Sistema: exigiria o binário qbittorrent completo (GUI/WebUI), com rede e usuário.</text>
+</svg>

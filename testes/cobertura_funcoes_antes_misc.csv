@@ -1,0 +1,19 @@
+funcao,linha_inicial,linha_final,execucoes,linhas_cobertas,linhas_total,linhas_pct,branches_cobertos,branches_total,branches_pct
+Utils::Misc::boostVersionString(),439,447,0,0,6,0.0,0,12,0.0
+"Utils::Misc::friendlyUnit(long long, bool, int)",106,115,0,0,7,0.0,0,10,0.0
+Utils::Misc::friendlyUnitCompact(long long),117,120,0,0,2,0.0,0,2,0.0
+Utils::Misc::friendlyUnitPrecision(Utils::Misc::SizeUnit),140,155,0,0,2,0.0,0,4,0.0
+Utils::Misc::isPreviewable(Path const&),164,220,0,0,8,0.0,0,18,0.0
+Utils::Misc::isTorrentLink(QStringView),222,228,0,0,5,0.0,0,10,0.0
+Utils::Misc::languageToLocalizedString(QStringView),271,364,0,0,79,0.0,0,86,0.0
+Utils::Misc::libtorrentVersionString(),449,454,0,0,3,0.0,0,10,0.0
+Utils::Misc::opensslVersionString(),456,462,0,0,4,0.0,0,12,0.0
+Utils::Misc::osName(),428,437,0,0,7,0.0,0,12,0.0
+Utils::Misc::parseHtmlLinks(QString const&),366,426,0,0,12,0.0,0,18,0.0
+Utils::Misc::qtVersionString(),464,469,0,0,3,0.0,0,8,0.0
+"Utils::Misc::sizeInBytes(double, Utils::Misc::SizeUnit)",157,162,0,0,4,0.0,0,2,0.0
+"Utils::Misc::userFriendlyDuration(long long, long long, Utils::Misc::TimeResolution)",230,269,0,0,25,0.0,0,42,0.0
+Utils::Misc::zlibVersionString(),471,476,0,0,3,0.0,0,10,0.0
+"Utils::Misc::unitString(Utils::Misc::SizeUnit, bool)",97,104,14,5,7,71.43,1,4,25.0
+"(anonymous namespace)::splitToFriendlyUnit(long long, int)",80,94,14,8,9,88.89,4,6,66.67
+"Utils::Misc::friendlyUnitCompact(long long, QLocale const&)",122,138,14,9,10,90.0,7,10,70.0

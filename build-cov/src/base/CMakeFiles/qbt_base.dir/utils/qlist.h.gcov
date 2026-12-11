@@ -1,0 +1,1212 @@
+        -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qlist.h
+        -:    0:Graph:net.cpp.gcno
+        -:    0:Data:net.cpp.gcda
+        -:    0:Runs:4
+        -:    1:// Copyright (C) 2020 The Qt Company Ltd.
+        -:    2:// Copyright (C) 2019 Intel Corporation
+        -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+        -:    4:// Qt-Security score:significant reason:default
+        -:    5:
+        -:    6:#ifndef QLIST_H
+        -:    7:#define QLIST_H
+        -:    8:
+        -:    9:#include <QtCore/qarraydatapointer.h>
+        -:   10:#include <QtCore/qcompare.h>
+        -:   11:#include <QtCore/qnamespace.h>
+        -:   12:#include <QtCore/qhashfunctions.h>
+        -:   13:#include <QtCore/qiterator.h>
+        -:   14:#include <QtCore/qcontainertools_impl.h>
+        -:   15:#include <QtCore/qnamespace.h>
+        -:   16:#include <QtCore/qscopeguard.h>
+        -:   17:#include <QtCore/qttypetraits.h>
+        -:   18:
+        -:   19:#include <functional>
+        -:   20:#include <limits>
+        -:   21:#include <initializer_list>
+        -:   22:#include <type_traits>
+        -:   23:
+        -:   24:class tst_QList;
+        -:   25:
+        -:   26:QT_BEGIN_NAMESPACE
+        -:   27:
+        -:   28:namespace QtPrivate {
+        -:   29:   template <typename V, typename U> qsizetype indexOf(const QList<V> &list, const U &u, qsizetype from) noexcept;
+        -:   30:   template <typename V, typename U> qsizetype lastIndexOf(const QList<V> &list, const U &u, qsizetype from) noexcept;
+        -:   31:}
+        -:   32:
+        -:   33:template <typename T> struct QListSpecialMethodsBase
+        -:   34:{
+        -:   35:protected:
+        -:   36:    QListSpecialMethodsBase() = default;
+        -:   37:    QT_DECLARE_RO5_SMF_AS_DEFAULTED(QListSpecialMethodsBase)
+        -:   38:
+        -:   39:    using Self = QList<T>;
+        -:   40:    Self *self() { return static_cast<Self *>(this); }
+        -:   41:    const Self *self() const { return static_cast<const Self *>(this); }
+        -:   42:
+        -:   43:public:
+        -:   44:    template <typename AT = T>
+        -:   45:    qsizetype indexOf(const AT &t, qsizetype from = 0) const noexcept;
+        -:   46:    template <typename AT = T>
+        -:   47:    qsizetype lastIndexOf(const AT &t, qsizetype from = -1) const noexcept;
+        -:   48:
+        -:   49:    template <typename AT = T>
+        -:   50:    bool contains(const AT &t) const noexcept
+        -:   51:    {
+        -:   52:        return self()->indexOf(t) != -1;
+        -:   53:    }
+        -:   54:};
+        -:   55:template <typename T> struct QListSpecialMethods : QListSpecialMethodsBase<T>
+        -:   56:{
+        -:   57:protected:
+        -:   58:    QListSpecialMethods() = default;
+        -:   59:    QT_DECLARE_RO5_SMF_AS_DEFAULTED(QListSpecialMethods)
+        -:   60:
+        -:   61:public:
+        -:   62:    using QListSpecialMethodsBase<T>::indexOf;
+        -:   63:    using QListSpecialMethodsBase<T>::lastIndexOf;
+        -:   64:    using QListSpecialMethodsBase<T>::contains;
+        -:   65:};
+        -:   66:template <> struct QListSpecialMethods<QByteArray>;
+        -:   67:template <> struct QListSpecialMethods<QString>;
+        -:   68:
+        -:   69:#if !defined(QT_STRICT_QLIST_ITERATORS) && (QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)) && !defined(Q_OS_WIN)
+        -:   70:#define QT_STRICT_QLIST_ITERATORS
+        -:   71:#endif
+        -:   72:
+        -:   73:#ifdef Q_QDOC // define QVector for QDoc
+        -:   74:template<typename T> class QVector : public QList<T> {};
+        -:   75:#endif
+        -:   76:
+        -:   77:template <typename T>
+      13*:   78:class QList
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+call    7 returned 13
+call    8 never executed
+call    9 never executed
+call   10 never executed
+        -:   79:#ifndef Q_QDOC
+        -:   80:    : public QListSpecialMethods<T>
+        -:   81:#endif
+        -:   82:{
+        -:   83:    using Data = QTypedArrayData<T>;
+        -:   84:    using DataOps = QArrayDataOps<T>;
+        -:   85:    using DataPointer = QArrayDataPointer<T>;
+        -:   86:    class DisableRValueRefs {};
+        -:   87:
+        -:   88:    friend class ::tst_QList;
+        -:   89:
+        -:   90:    DataPointer d;
+        -:   91:
+        -:   92:    template <typename V, typename U> friend qsizetype QtPrivate::indexOf(const QList<V> &list, const U &u, qsizetype from) noexcept;
+        -:   93:    template <typename V, typename U> friend qsizetype QtPrivate::lastIndexOf(const QList<V> &list, const U &u, qsizetype from) noexcept;
+        -:   94:    // This alias prevents the QtPrivate namespace from being exposed into the docs.
+        -:   95:    template <typename InputIterator>
+        -:   96:    using if_input_iterator = QtPrivate::IfIsInputIterator<InputIterator>;
+        -:   97:
+        -:   98:    template <typename InputIterator> explicit
+        -:   99:    QList(InputIterator i1, InputIterator i2, std::input_iterator_tag)
+        -:  100:    {
+        -:  101:        std::copy(i1, i2, std::back_inserter(*this));
+        -:  102:    }
+        -:  103:
+        -:  104:    template <typename ForwardIterator> explicit
+        -:  105:    QList(ForwardIterator i1, ForwardIterator i2, std::forward_iterator_tag)
+        -:  106:        : d(std::distance(i1, i2))
+        -:  107:    {
+        -:  108:        if (i1 != i2) {
+        -:  109:            // appendIteratorRange can deal with contiguous iterators on its own,
+        -:  110:            // this is an optimization for C++17 code.
+        -:  111:            Q_CHECK_PTR(d.data());
+        -:  112:            if constexpr (std::is_same_v<std::decay_t<ForwardIterator>, iterator> ||
+        -:  113:                          std::is_same_v<std::decay_t<ForwardIterator>, const_iterator>) {
+        -:  114:                d->copyAppend(i1.i, i2.i);
+        -:  115:            } else {
+        -:  116:                d->appendIteratorRange(i1, i2);
+        -:  117:            }
+        -:  118:        }
+        -:  119:    }
+        -:  120:
+        -:  121:public:
+        -:  122:    using Type = T;
+        -:  123:    using value_type = T;
+        -:  124:    using pointer = T *;
+        -:  125:    using const_pointer = const T *;
+        -:  126:    using reference = T &;
+        -:  127:    using const_reference = const T &;
+        -:  128:    using size_type = qsizetype;
+        -:  129:    using difference_type = qptrdiff;
+        -:  130:#ifndef Q_QDOC
+        -:  131:    using parameter_type = typename DataPointer::parameter_type;
+        -:  132:    using rvalue_ref = typename std::conditional<DataPointer::pass_parameter_by_value, DisableRValueRefs, T &&>::type;
+        -:  133:#else  // simplified aliases for QDoc
+        -:  134:    using parameter_type = const T &;
+        -:  135:    using rvalue_ref = T &&;
+        -:  136:#endif
+        -:  137:
+        -:  138:    DataPointer &data_ptr() &             { return d; }
+        -:  139:    const DataPointer &data_ptr() const & { return d; }
+        -:  140:    DataPointer &&data_ptr() &&           { return std::move(d); }
+        -:  141:    // No current use-case for a `const &&` overload
+        -:  142:
+        -:  143:    class const_iterator;
+        -:  144:    class iterator {
+        -:  145:        friend class QList<T>;
+        -:  146:        friend class const_iterator;
+        -:  147:        T *i = nullptr;
+        -:  148:#ifdef QT_STRICT_QLIST_ITERATORS
+        -:  149:        inline constexpr explicit iterator(T *n) : i(n) {}
+        -:  150:#endif
+        -:  151:
+        -:  152:    public:
+        -:  153:        using difference_type = qsizetype;
+        -:  154:        using value_type = T;
+        -:  155:#ifdef QT_COMPILER_HAS_LWG3346
+        -:  156:        using iterator_concept = std::contiguous_iterator_tag;
+        -:  157:#endif
+        -:  158:        using element_type = value_type;
+        -:  159:        using iterator_category = std::random_access_iterator_tag;
+        -:  160:        using pointer = T *;
+        -:  161:        using reference = T &;
+        -:  162:
+        -:  163:        inline constexpr iterator() = default;
+        -:  164:#ifndef QT_STRICT_QLIST_ITERATORS
+    #####:  165:        inline constexpr explicit iterator(T *n) : i(n) {}
+        -:  166:#endif
+    #####:  167:        inline T &operator*() const { return *i; }
+        -:  168:        inline T *operator->() const { return i; }
+        -:  169:        inline T &operator[](qsizetype j) const { return *(i + j); }
+        -:  170:#ifdef __cpp_lib_three_way_comparison
+        -:  171:        friend constexpr auto operator<=>(iterator, iterator) noexcept = default;
+        -:  172:        friend constexpr bool operator==(iterator, iterator) noexcept = default;
+        -:  173:#else
+        -:  174:        inline constexpr bool operator==(iterator o) const { return i == o.i; }
+        -:  175:        inline constexpr bool operator!=(iterator o) const { return i != o.i; }
+        -:  176:        inline constexpr bool operator<(iterator other) const { return i < other.i; }
+        -:  177:        inline constexpr bool operator<=(iterator other) const { return i <= other.i; }
+        -:  178:        inline constexpr bool operator>(iterator other) const { return i > other.i; }
+        -:  179:        inline constexpr bool operator>=(iterator other) const { return i >= other.i; }
+        -:  180:        inline constexpr bool operator==(const_iterator o) const { return i == o.i; }
+        -:  181:        inline constexpr bool operator!=(const_iterator o) const { return i != o.i; }
+        -:  182:        inline constexpr bool operator<(const_iterator other) const { return i < other.i; }
+        -:  183:        inline constexpr bool operator<=(const_iterator other) const { return i <= other.i; }
+        -:  184:        inline constexpr bool operator>(const_iterator other) const { return i > other.i; }
+        -:  185:        inline constexpr bool operator>=(const_iterator other) const { return i >= other.i; }
+        -:  186:#endif // __cpp_lib_three_way_comparison
+        -:  187:        inline constexpr bool operator==(pointer p) const { return i == p; }
+        -:  188:        inline constexpr bool operator!=(pointer p) const { return i != p; }
+        -:  189:        inline iterator &operator++() { ++i; return *this; }
+        -:  190:        inline iterator operator++(int) { auto copy = *this; ++*this; return copy; }
+        -:  191:        inline iterator &operator--() { --i; return *this; }
+        -:  192:        inline iterator operator--(int) { auto copy = *this; --*this; return copy; }
+        -:  193:        inline qsizetype operator-(iterator j) const { return i - j.i; }
+        -:  194:#if QT_DEPRECATED_SINCE(6, 3) && !defined(QT_STRICT_QLIST_ITERATORS)
+        -:  195:        QT_DEPRECATED_VERSION_X_6_3("Use operator* or operator-> rather than relying on "
+        -:  196:                                    "the implicit conversion between a QList/QVector::iterator "
+        -:  197:                                    "and a raw pointer")
+        -:  198:        inline operator T*() const { return i; }
+        -:  199:
+        -:  200:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, iterator>
+        -:  201:        &operator+=(Int j) { i+=j; return *this; }
+        -:  202:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, iterator>
+        -:  203:        &operator-=(Int j) { i-=j; return *this; }
+        -:  204:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, iterator>
+        -:  205:        operator+(Int j) const { return iterator(i+j); }
+        -:  206:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, iterator>
+        -:  207:        operator-(Int j) const { return iterator(i-j); }
+        -:  208:        template <typename Int> friend std::enable_if_t<std::is_integral_v<Int>, iterator>
+        -:  209:        operator+(Int j, iterator k) { return k + j; }
+        -:  210:#else
+        -:  211:        inline iterator &operator+=(qsizetype j) { i += j; return *this; }
+        -:  212:        inline iterator &operator-=(qsizetype j) { i -= j; return *this; }
+        -:  213:        inline iterator operator+(qsizetype j) const { return iterator(i + j); }
+    #####:  214:        inline iterator operator-(qsizetype j) const { return iterator(i - j); }
+        -:  215:        friend inline iterator operator+(qsizetype j, iterator k) { return k + j; }
+        -:  216:#endif
+        -:  217:    };
+        -:  218:
+        -:  219:    class const_iterator {
+        -:  220:        friend class QList<T>;
+        -:  221:        friend class iterator;
+        -:  222:        const T *i = nullptr;
+        -:  223:#ifdef QT_STRICT_QLIST_ITERATORS
+        -:  224:        inline constexpr explicit const_iterator(const T *n) : i(n) {}
+        -:  225:#endif
+        -:  226:
+        -:  227:    public:
+        -:  228:        using difference_type = qsizetype;
+        -:  229:        using value_type = T;
+        -:  230:#ifdef QT_COMPILER_HAS_LWG3346
+        -:  231:        using iterator_concept = std::contiguous_iterator_tag;
+        -:  232:#endif
+        -:  233:        using element_type = const value_type;
+        -:  234:        using iterator_category = std::random_access_iterator_tag;
+        -:  235:        using pointer = const T *;
+        -:  236:        using reference = const T &;
+        -:  237:
+        -:  238:        inline constexpr const_iterator() = default;
+        -:  239:#ifndef QT_STRICT_QLIST_ITERATORS
+      95*:  240:        inline constexpr explicit const_iterator(const T *n) : i(n) {}
+        -:  241:#endif
+        -:  242:        inline constexpr const_iterator(iterator o): i(o.i) {}
+        -:  243:        inline const T &operator*() const { return *i; }
+        -:  244:        inline const T *operator->() const { return i; }
+        -:  245:        inline const T &operator[](qsizetype j) const { return *(i + j); }
+        -:  246:#ifdef __cpp_lib_three_way_comparison
+        -:  247:        friend constexpr auto operator<=>(const_iterator, const_iterator) noexcept = default;
+        -:  248:        friend constexpr auto operator<=>(const_iterator a, iterator b) noexcept
+        -:  249:        { return a <=> const_iterator(b); }
+      71*:  250:        friend constexpr bool operator==(const_iterator, const_iterator) noexcept = default;
+branch  0 taken 41 (fallthrough)
+branch  1 taken 13
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 taken 1 (fallthrough)
+branch  5 taken 16
+branch  6 never executed (fallthrough)
+branch  7 never executed
+        -:  251:        friend constexpr bool operator==(const_iterator a, iterator b) noexcept
+        -:  252:        { return a == const_iterator(b); }
+        -:  253:#else
+        -:  254:        inline constexpr bool operator==(const_iterator o) const { return i == o.i; }
+        -:  255:        inline constexpr bool operator!=(const_iterator o) const { return i != o.i; }
+        -:  256:        inline constexpr bool operator<(const_iterator other) const { return i < other.i; }
+        -:  257:        inline constexpr bool operator<=(const_iterator other) const { return i <= other.i; }
+        -:  258:        inline constexpr bool operator>(const_iterator other) const { return i > other.i; }
+        -:  259:        inline constexpr bool operator>=(const_iterator other) const { return i >= other.i; }
+        -:  260:        inline constexpr bool operator==(iterator o) const { return i == o.i; }
+        -:  261:        inline constexpr bool operator!=(iterator o) const { return i != o.i; }
+        -:  262:        inline constexpr bool operator<(iterator other) const { return i < other.i; }
+        -:  263:        inline constexpr bool operator<=(iterator other) const { return i <= other.i; }
+        -:  264:        inline constexpr bool operator>(iterator other) const { return i > other.i; }
+        -:  265:        inline constexpr bool operator>=(iterator other) const { return i >= other.i; }
+        -:  266:#endif // __cpp_lib_three_way_comparison
+        -:  267:        inline constexpr bool operator==(pointer p) const { return i == p; }
+        -:  268:        inline constexpr bool operator!=(pointer p) const { return i != p; }
+      12*:  269:        inline const_iterator &operator++() { ++i; return *this; }
+        -:  270:        inline const_iterator operator++(int) { auto copy = *this; ++*this; return copy; }
+        6:  271:        inline const_iterator &operator--() { --i; return *this; }
+        -:  272:        inline const_iterator operator--(int) { auto copy = *this; --*this; return copy; }
+        -:  273:        inline qsizetype operator-(const_iterator j) const { return i - j.i; }
+        -:  274:#if QT_DEPRECATED_SINCE(6, 3) && !defined(QT_STRICT_QLIST_ITERATORS)
+        -:  275:        QT_DEPRECATED_VERSION_X_6_3("Use operator* or operator-> rather than relying on "
+        -:  276:                                    "the implicit conversion between a QList/QVector::const_iterator "
+        -:  277:                                    "and a raw pointer")
+        -:  278:        inline operator const T*() const { return i; }
+        -:  279:
+        -:  280:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, const_iterator>
+        -:  281:        &operator+=(Int j) { i+=j; return *this; }
+        -:  282:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, const_iterator>
+        -:  283:        &operator-=(Int j) { i-=j; return *this; }
+        -:  284:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, const_iterator>
+        -:  285:        operator+(Int j) const { return const_iterator(i+j); }
+        -:  286:        template <typename Int> std::enable_if_t<std::is_integral_v<Int>, const_iterator>
+        -:  287:        operator-(Int j) const { return const_iterator(i-j); }
+        -:  288:        template <typename Int> friend std::enable_if_t<std::is_integral_v<Int>, const_iterator>
+        -:  289:        operator+(Int j, const_iterator k) { return k + j; }
+        -:  290:#else
+        -:  291:        inline const_iterator &operator+=(qsizetype j) { i += j; return *this; }
+        -:  292:        inline const_iterator &operator-=(qsizetype j) { i -= j; return *this; }
+        -:  293:        inline const_iterator operator+(qsizetype j) const { return const_iterator(i + j); }
+        -:  294:        inline const_iterator operator-(qsizetype j) const { return const_iterator(i - j); }
+        -:  295:        friend inline const_iterator operator+(qsizetype j, const_iterator k) { return k + j; }
+        -:  296:#endif
+        -:  297:    };
+        -:  298:    using Iterator = iterator;
+        -:  299:    using ConstIterator = const_iterator;
+        -:  300:    using reverse_iterator = std::reverse_iterator<iterator>;
+        -:  301:    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+        -:  302:
+        -:  303:private:
+        -:  304:    void resize_internal(qsizetype i);
+        -:  305:    bool isValidIterator(const_iterator i) const
+        -:  306:    {
+        -:  307:        const std::less<const T*> less = {};
+        -:  308:        return !less(d.end(), i.i) && !less(i.i, d.begin());
+        -:  309:    }
+        -:  310:
+        -:  311:    void verify([[maybe_unused]] qsizetype pos = 0, [[maybe_unused]] qsizetype n = 1) const
+        -:  312:    {
+        -:  313:        Q_ASSERT(pos >= 0);
+        -:  314:        Q_ASSERT(pos <= size());
+        -:  315:        Q_ASSERT(n >= 0);
+        -:  316:        Q_ASSERT(n <= size() - pos);
+        -:  317:    }
+        -:  318:public:
+        -:  319:    QList(DataPointer dd) noexcept
+        -:  320:        : d(dd)
+        -:  321:    {
+        -:  322:    }
+        -:  323:
+        -:  324:public:
+        -:  325:    constexpr QList() noexcept = default;
+        -:  326:    explicit QList(qsizetype size)
+        -:  327:        : d(size)
+        -:  328:    {
+        -:  329:        if (size) {
+        -:  330:            Q_CHECK_PTR(d.data());
+        -:  331:            d.appendInitialize(size);
+        -:  332:        }
+        -:  333:    }
+        -:  334:    QList(qsizetype size, parameter_type t)
+        -:  335:        : d(size)
+        -:  336:    {
+        -:  337:        if (size) {
+        -:  338:            Q_CHECK_PTR(d.data());
+        -:  339:            d->copyAppend(size, t);
+        -:  340:        }
+        -:  341:    }
+        -:  342:
+        -:  343:    inline QList(std::initializer_list<T> args)
+        -:  344:        : d(qsizetype(args.size()))
+        -:  345:    {
+        -:  346:        if (args.size()) {
+        -:  347:            Q_CHECK_PTR(d.data());
+        -:  348:            d->copyAppend(args.begin(), args.end());
+        -:  349:        }
+        -:  350:    }
+        -:  351:
+        -:  352:    QList<T> &operator=(std::initializer_list<T> args)
+        -:  353:    {
+        -:  354:        return assign(args);
+        -:  355:    }
+        -:  356:
+        -:  357:    template <typename InputIterator, if_input_iterator<InputIterator> = true>
+        -:  358:    QList(InputIterator i1, InputIterator i2)
+        -:  359:        : QList(i1, i2, typename std::iterator_traits<InputIterator>::iterator_category{})
+        -:  360:    {
+        -:  361:    }
+        -:  362:
+        -:  363:    // This constructor is here for compatibility with QStringList in Qt 5, that has a QStringList(const QString &) constructor
+        -:  364:    template<typename String, typename = std::enable_if_t<std::is_same_v<T, QString> && std::is_convertible_v<String, QString>>>
+        -:  365:    inline explicit QList(const String &str)
+        -:  366:    { append(str); }
+        -:  367:
+        -:  368:    QList(qsizetype size, Qt::Initialization)
+        -:  369:        : d(size)
+        -:  370:    {
+        -:  371:        if (size) {
+        -:  372:            Q_CHECK_PTR(d.data());
+        -:  373:            d->appendUninitialized(size);
+        -:  374:        }
+        -:  375:    }
+        -:  376:
+        -:  377:    // compiler-generated special member functions are fine!
+        -:  378:
+        -:  379:    void swap(QList &other) noexcept { d.swap(other.d); }
+        -:  380:
+        -:  381:#ifndef Q_QDOC
+        -:  382:private:
+        -:  383:    template <typename U = T,
+        -:  384:              Qt::if_has_qt_compare_three_way<U, U> = true>
+        -:  385:    friend auto compareThreeWay(const QList &lhs, const QList &rhs)
+        -:  386:    {
+        -:  387:        return QtOrderingPrivate::lexicographicalCompareThreeWay(lhs.begin(), lhs.end(),
+        -:  388:                                                                 rhs.begin(), rhs.end());
+        -:  389:    }
+        -:  390:
+        -:  391:#if defined(__cpp_lib_three_way_comparison) && defined(__cpp_lib_concepts)
+        -:  392:    template <typename U = T,
+        -:  393:              QtOrderingPrivate::if_has_op_less_or_op_compare_three_way<QList, U> = true>
+        -:  394:    friend auto operator<=>(const QList &lhs, const QList &rhs)
+        -:  395:    {
+        -:  396:        return std::lexicographical_compare_three_way(lhs.begin(), lhs.end(),
+        -:  397:                                                      rhs.begin(), rhs.end(),
+        -:  398:                                                      QtOrderingPrivate::synthThreeWay);
+        -:  399:    }
+        -:  400:#endif // __cpp_lib_three_way_comparison && __cpp_lib_concepts
+        -:  401:
+        -:  402:public:
+        -:  403:    template <typename U = T>
+        -:  404:    QTypeTraits::compare_eq_result_container<QList, U> operator==(const QList &other) const
+        -:  405:    {
+        -:  406:        if (size() != other.size())
+        -:  407:            return false;
+        -:  408:        if (begin() == other.begin())
+        -:  409:            return true;
+        -:  410:
+        -:  411:        // do element-by-element comparison
+        -:  412:        return std::equal(begin(), end(), other.begin(), other.end());
+        -:  413:    }
+        -:  414:
+        -:  415:    template <typename U = T>
+        -:  416:    QTypeTraits::compare_eq_result_container<QList, U> operator!=(const QList &other) const
+        -:  417:    {
+        -:  418:        return !(*this == other);
+        -:  419:    }
+        -:  420:
+        -:  421:#ifndef __cpp_lib_three_way_comparison
+        -:  422:    template <typename U = T>
+        -:  423:    QTypeTraits::compare_lt_result_container<QList, U> operator<(const QList &other) const
+        -:  424:        noexcept(noexcept(std::lexicographical_compare<typename QList<U>::const_iterator,
+        -:  425:                                                       typename QList::const_iterator>(
+        -:  426:                            std::declval<QList<U>>().begin(), std::declval<QList<U>>().end(),
+        -:  427:                            other.begin(), other.end())))
+        -:  428:    {
+        -:  429:        return std::lexicographical_compare(begin(), end(),
+        -:  430:                                            other.begin(), other.end());
+        -:  431:    }
+        -:  432:
+        -:  433:    template <typename U = T>
+        -:  434:    QTypeTraits::compare_lt_result_container<QList, U> operator>(const QList &other) const
+        -:  435:        noexcept(noexcept(other < std::declval<QList<U>>()))
+        -:  436:    {
+        -:  437:        return other < *this;
+        -:  438:    }
+        -:  439:
+        -:  440:    template <typename U = T>
+        -:  441:    QTypeTraits::compare_lt_result_container<QList, U> operator<=(const QList &other) const
+        -:  442:        noexcept(noexcept(other < std::declval<QList<U>>()))
+        -:  443:    {
+        -:  444:        return !(other < *this);
+        -:  445:    }
+        -:  446:
+        -:  447:    template <typename U = T>
+        -:  448:    QTypeTraits::compare_lt_result_container<QList, U> operator>=(const QList &other) const
+        -:  449:        noexcept(noexcept(std::declval<QList<U>>() < other))
+        -:  450:    {
+        -:  451:        return !(*this < other);
+        -:  452:    }
+        -:  453:#endif // __cpp_lib_three_way_comparison
+        -:  454:#else
+        -:  455:    bool operator==(const QList &other) const;
+        -:  456:    bool operator!=(const QList &other) const;
+        -:  457:    bool operator<(const QList &other) const;
+        -:  458:    bool operator>(const QList &other) const;
+        -:  459:    bool operator<=(const QList &other) const;
+        -:  460:    bool operator>=(const QList &other) const;
+        -:  461:    friend auto operator<=>(const QList &lhs, const QList &rhs);
+        -:  462:#endif // Q_QDOC
+        -:  463:
+        -:  464:    static constexpr qsizetype maxSize() { return Data::maxSize(); }
+      13*:  465:    constexpr qsizetype size() const noexcept
+        -:  466:    {
+      13*:  467:        constexpr size_t MaxSize = maxSize();
+    #####:  468:        Q_PRESUME(size_t(d.size) <= MaxSize);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+branch  4 never executed
+branch  5 never executed
+call    6 never executed
+    #####:  469:        return d.size;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:  470:    }
+        -:  471:    constexpr qsizetype count() const noexcept { return size(); }
+        -:  472:    constexpr qsizetype length() const noexcept { return size(); }
+        -:  473:
+      13*:  474:    constexpr bool isEmpty() const noexcept { return size() == 0; }
+call    0 never executed
+call    1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 returned 13
+branch  6 taken 2 (fallthrough)
+branch  7 taken 11
+        -:  475:
+        -:  476:    void resize(qsizetype size)
+        -:  477:    {
+        -:  478:        resize_internal(size);
+        -:  479:        if (size > this->size())
+        -:  480:            d.appendInitialize(size);
+        -:  481:    }
+        -:  482:    void resize(qsizetype size, parameter_type c)
+        -:  483:    {
+        -:  484:        resize_internal(size);
+        -:  485:        if (size > this->size())
+        -:  486:            d->copyAppend(size - this->size(), c);
+        -:  487:    }
+        -:  488:    void resizeForOverwrite(qsizetype size)
+        -:  489:    {
+        -:  490:        resize_internal(size);
+        -:  491:        if (size > this->size())
+        -:  492:            d->appendUninitialized(size);
+        -:  493:    }
+        -:  494:
+        -:  495:    inline qsizetype capacity() const { return qsizetype(d.constAllocatedCapacity()); }
+        -:  496:    void reserve(qsizetype size);
+        -:  497:    inline void squeeze();
+        -:  498:
+    #####:  499:    void detach() { d.detach(); }
+        -:  500:    bool isDetached() const noexcept { return !d.isShared(); }
+        -:  501:
+        -:  502:    inline bool isSharedWith(const QList<T> &other) const { return d == other.d; }
+        -:  503:
+        -:  504:    pointer data() { detach(); return d.data(); }
+        -:  505:    const_pointer data() const noexcept { return d.data(); }
+        -:  506:    const_pointer constData() const noexcept { return d.data(); }
+        -:  507:    void clear() {
+        -:  508:        if (!size())
+        -:  509:            return;
+        -:  510:        if (d.needsDetach()) {
+        -:  511:            // must allocate memory
+        -:  512:            DataPointer detached(d.allocatedCapacity());
+        -:  513:            d.swap(detached);
+        -:  514:        } else {
+        -:  515:            d->truncate(0);
+        -:  516:        }
+        -:  517:    }
+        -:  518:
+        -:  519:    const_reference at(qsizetype i) const noexcept
+        -:  520:    {
+        -:  521:        Q_ASSERT_X(size_t(i) < size_t(d.size), "QList::at", "index out of range");
+        -:  522:        return data()[i];
+        -:  523:    }
+        -:  524:    reference operator[](qsizetype i)
+        -:  525:    {
+        -:  526:        Q_ASSERT_X(size_t(i) < size_t(d.size), "QList::operator[]", "index out of range");
+        -:  527:        // don't detach() here, we detach in data below:
+        -:  528:        return data()[i];
+        -:  529:    }
+        -:  530:    const_reference operator[](qsizetype i) const noexcept { return at(i); }
+        -:  531:    void append(parameter_type t) { emplaceBack(t); }
+        -:  532:    void append(const_iterator i1, const_iterator i2);
+        -:  533:    void append(rvalue_ref t)
+        -:  534:    {
+        -:  535:        if constexpr (DataPointer::pass_parameter_by_value) {
+        -:  536:            Q_UNUSED(t);
+        -:  537:        } else {
+        -:  538:            emplaceBack(std::move(t));
+        -:  539:        }
+        -:  540:    }
+        -:  541:    void append(const QList<T> &l)
+        -:  542:    {
+        -:  543:        append(l.constBegin(), l.constEnd());
+        -:  544:    }
+        -:  545:    void append(QList<T> &&l);
+        -:  546:    void prepend(rvalue_ref t) {
+        -:  547:        if constexpr (DataPointer::pass_parameter_by_value) {
+        -:  548:            Q_UNUSED(t);
+        -:  549:        } else {
+        -:  550:            emplaceFront(std::move(t));
+        -:  551:        }
+        -:  552:    }
+        -:  553:    void prepend(parameter_type t) { emplaceFront(t); }
+        -:  554:
+        -:  555:    template<typename... Args>
+        -:  556:    inline reference emplaceBack(Args &&... args);
+        -:  557:
+        -:  558:    template <typename ...Args>
+        -:  559:    inline reference emplaceFront(Args&&... args);
+        -:  560:
+        -:  561:    iterator insert(qsizetype i, parameter_type t)
+        -:  562:    { return emplace(i, t); }
+        -:  563:    iterator insert(qsizetype i, qsizetype n, parameter_type t);
+        -:  564:    iterator insert(const_iterator before, parameter_type t)
+        -:  565:    {
+        -:  566:        Q_ASSERT_X(isValidIterator(before),  "QList::insert", "The specified iterator argument 'before' is invalid");
+        -:  567:        return insert(before, 1, t);
+        -:  568:    }
+        -:  569:    iterator insert(const_iterator before, qsizetype n, parameter_type t)
+        -:  570:    {
+        -:  571:        Q_ASSERT_X(isValidIterator(before),  "QList::insert", "The specified iterator argument 'before' is invalid");
+        -:  572:        return insert(std::distance(constBegin(), before), n, t);
+        -:  573:    }
+        -:  574:    iterator insert(const_iterator before, rvalue_ref t)
+        -:  575:    {
+        -:  576:        Q_ASSERT_X(isValidIterator(before),  "QList::insert", "The specified iterator argument 'before' is invalid");
+        -:  577:        return insert(std::distance(constBegin(), before), std::move(t));
+        -:  578:    }
+        -:  579:    iterator insert(qsizetype i, rvalue_ref t) {
+        -:  580:        if constexpr (DataPointer::pass_parameter_by_value) {
+        -:  581:            Q_UNUSED(i);
+        -:  582:            Q_UNUSED(t);
+        -:  583:            return end();
+        -:  584:        } else {
+        -:  585:            return emplace(i, std::move(t));
+        -:  586:        }
+        -:  587:    }
+        -:  588:
+        -:  589:    QList &assign(qsizetype n, parameter_type t)
+        -:  590:    {
+        -:  591:        Q_ASSERT(n >= 0);
+        -:  592:        return fill(t, n);
+        -:  593:    }
+        -:  594:
+        -:  595:    template <typename InputIterator, if_input_iterator<InputIterator> = true>
+        -:  596:    QList &assign(InputIterator first, InputIterator last)
+        -:  597:    { d->assign(first, last); return *this; }
+        -:  598:
+        -:  599:    QList &assign(std::initializer_list<T> l)
+        -:  600:    {
+        -:  601:        if (l.size())
+        -:  602:            return assign(l.begin(), l.end());
+        -:  603:        clear();
+        -:  604:        return *this;
+        -:  605:    }
+        -:  606:
+        -:  607:    template <typename ...Args>
+        -:  608:    iterator emplace(const_iterator before, Args&&... args)
+        -:  609:    {
+        -:  610:        Q_ASSERT_X(isValidIterator(before),  "QList::emplace", "The specified iterator argument 'before' is invalid");
+        -:  611:        return emplace(std::distance(constBegin(), before), std::forward<Args>(args)...);
+        -:  612:    }
+        -:  613:
+        -:  614:    template <typename ...Args>
+        -:  615:    iterator emplace(qsizetype i, Args&&... args);
+        -:  616:#if 0
+        -:  617:    template< class InputIt >
+        -:  618:    iterator insert( const_iterator pos, InputIt first, InputIt last );
+        -:  619:    iterator insert( const_iterator pos, std::initializer_list<T> ilist );
+        -:  620:#endif
+        -:  621:    void replace(qsizetype i, parameter_type t)
+        -:  622:    {
+        -:  623:        Q_ASSERT_X(i >= 0 && i < d.size, "QList<T>::replace", "index out of range");
+        -:  624:        DataPointer oldData;
+        -:  625:        d.detach(&oldData);
+        -:  626:        d.data()[i] = t;
+        -:  627:    }
+        -:  628:    void replace(qsizetype i, rvalue_ref t)
+        -:  629:    {
+        -:  630:        if constexpr (DataPointer::pass_parameter_by_value) {
+        -:  631:            Q_UNUSED(i);
+        -:  632:            Q_UNUSED(t);
+        -:  633:        } else {
+        -:  634:            Q_ASSERT_X(i >= 0 && i < d.size, "QList<T>::replace", "index out of range");
+        -:  635:            DataPointer oldData;
+        -:  636:            d.detach(&oldData);
+        -:  637:            d.data()[i] = std::move(t);
+        -:  638:        }
+        -:  639:    }
+        -:  640:
+        -:  641:    void remove(qsizetype i, qsizetype n = 1);
+        -:  642:    void removeFirst() noexcept;
+        -:  643:    void removeLast() noexcept;
+        -:  644:    value_type takeFirst()
+        -:  645:    {
+        -:  646:        Q_ASSERT(!isEmpty());
+        -:  647:        const auto eraser = qScopeGuard([&] { d->eraseFirst(); });
+        -:  648:        return std::move(first());
+        -:  649:    }
+        -:  650:    value_type takeLast()
+        -:  651:    {
+        -:  652:        Q_ASSERT(!isEmpty());
+        -:  653:        const auto eraser = qScopeGuard([&] { d->eraseLast(); });
+        -:  654:        return std::move(last());
+        -:  655:    }
+        -:  656:
+        -:  657:    QList<T> &fill(parameter_type t, qsizetype size = -1);
+        -:  658:
+        -:  659:#ifndef Q_QDOC
+        -:  660:    using QListSpecialMethods<T>::contains;
+        -:  661:    using QListSpecialMethods<T>::indexOf;
+        -:  662:    using QListSpecialMethods<T>::lastIndexOf;
+        -:  663:#else
+        -:  664:    template <typename AT>
+        -:  665:    qsizetype indexOf(const AT &t, qsizetype from = 0) const noexcept;
+        -:  666:    template <typename AT>
+        -:  667:    qsizetype lastIndexOf(const AT &t, qsizetype from = -1) const noexcept;
+        -:  668:    template <typename AT>
+        -:  669:    bool contains(const AT &t) const noexcept;
+        -:  670:#endif
+        -:  671:
+        -:  672:    template <typename AT = T>
+        -:  673:    qsizetype count(const AT &t) const noexcept
+        -:  674:    {
+        -:  675:        return qsizetype(std::count(data(), data() + size(), t));
+        -:  676:    }
+        -:  677:
+        -:  678:    void removeAt(qsizetype i) { remove(i); }
+        -:  679:    template <typename AT = T>
+        -:  680:    qsizetype removeAll(const AT &t)
+        -:  681:    {
+        -:  682:        return QtPrivate::sequential_erase_with_copy(*this, t);
+        -:  683:    }
+        -:  684:
+        -:  685:    template <typename AT = T>
+        -:  686:    bool removeOne(const AT &t)
+        -:  687:    {
+        -:  688:        return QtPrivate::sequential_erase_one(*this, t);
+        -:  689:    }
+        -:  690:
+        -:  691:    template <typename Predicate>
+        -:  692:    qsizetype removeIf(Predicate pred)
+        -:  693:    {
+        -:  694:        return QtPrivate::sequential_erase_if(*this, pred);
+        -:  695:    }
+        -:  696:
+        -:  697:    T takeAt(qsizetype i)
+        -:  698:    {
+        -:  699:        T &t = (*this)[i]; // trigger assert, if any
+        -:  700:        const auto remover = qScopeGuard([&] { remove(i); });
+        -:  701:        return std::move(t);
+        -:  702:    }
+        -:  703:
+        -:  704:    void move(qsizetype from, qsizetype to)
+        -:  705:    {
+        -:  706:        Q_ASSERT_X(from >= 0 && from < size(), "QList::move(qsizetype, qsizetype)", "'from' is out-of-range");
+        -:  707:        Q_ASSERT_X(to >= 0 && to < size(), "QList::move(qsizetype, qsizetype)", "'to' is out-of-range");
+        -:  708:        if (from == to) // don't detach when no-op
+        -:  709:            return;
+        -:  710:        detach();
+        -:  711:        T * const b = d.begin();
+        -:  712:        if (from < to)
+        -:  713:            std::rotate(b + from, b + from + 1, b + to + 1);
+        -:  714:        else
+        -:  715:            std::rotate(b + to, b + from, b + from + 1);
+        -:  716:    }
+        -:  717:
+        -:  718:    // STL-style
+function _ZN5QListI11QStringViewE5beginEv called 0 returned 0% blocks executed 0%
+    #####:  719:    iterator begin() { detach(); return iterator(d.begin()); }
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+function _ZN5QListI11QStringViewE3endEv called 0 returned 0% blocks executed 0%
+    #####:  720:    iterator end() { detach(); return iterator(d.end()); }
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -:  721:
+     111*:  722:    const_iterator begin() const noexcept { return const_iterator(d.constBegin()); }
+branch  0 taken 41 (fallthrough)
+branch  1 taken 1
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+branch  6 taken 0 (fallthrough)
+branch  7 taken 11
+branch  8 taken 1 (fallthrough)
+branch  9 taken 16
+branch 10 never executed (fallthrough)
+branch 11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+     105*:  723:    const_iterator end() const noexcept { return const_iterator(d.constEnd()); }
+branch  0 taken 41 (fallthrough)
+branch  1 taken 1
+branch  2 taken 41 (fallthrough)
+branch  3 taken 1
+branch  4 never executed (fallthrough)
+branch  5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
+branch  8 taken 11 (fallthrough)
+branch  9 taken 0
+branch 10 taken 0 (fallthrough)
+branch 11 taken 11
+branch 12 never executed (fallthrough)
+branch 13 never executed
+        -:  724:    const_iterator cbegin() const noexcept { return const_iterator(d.constBegin()); }
+        -:  725:    const_iterator cend() const noexcept { return const_iterator(d.constEnd()); }
+        -:  726:    const_iterator constBegin() const noexcept { return const_iterator(d.constBegin()); }
+        -:  727:    const_iterator constEnd() const noexcept { return const_iterator(d.constEnd()); }
+        -:  728:    reverse_iterator rbegin() { return reverse_iterator(end()); }
+        -:  729:    reverse_iterator rend() { return reverse_iterator(begin()); }
+        -:  730:    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+        -:  731:    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+        -:  732:    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(end()); }
+        -:  733:    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(begin()); }
+        -:  734:
+        -:  735:    iterator erase(const_iterator begin, const_iterator end);
+        -:  736:    inline iterator erase(const_iterator pos) { return erase(pos, pos+1); }
+        -:  737:
+        -:  738:    // more Qt
+    #####:  739:    inline T& first() { Q_ASSERT(!isEmpty()); return *begin(); }
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+        -:  740:    inline const T &first() const noexcept { Q_ASSERT(!isEmpty()); return *begin(); }
+        -:  741:    inline const T &constFirst() const noexcept { Q_ASSERT(!isEmpty()); return *begin(); }
+    #####:  742:    inline T& last() { Q_ASSERT(!isEmpty()); return *(end()-1); }
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+        -:  743:    inline const T &last() const noexcept { Q_ASSERT(!isEmpty()); return *(end()-1); }
+        -:  744:    inline const T &constLast() const noexcept { Q_ASSERT(!isEmpty()); return *(end()-1); }
+        -:  745:    inline bool startsWith(parameter_type t) const { return !isEmpty() && first() == t; }
+        -:  746:    inline bool endsWith(parameter_type t) const { return !isEmpty() && last() == t; }
+        -:  747:    QList<T> mid(qsizetype pos, qsizetype len = -1) const;
+        -:  748:
+        -:  749:    QList<T> first(qsizetype n) const
+        -:  750:    { verify(0, n); return QList<T>(begin(), begin() + n); }
+        -:  751:    QList<T> last(qsizetype n) const
+        -:  752:    { verify(0, n); return QList<T>(end() - n, end()); }
+        -:  753:    QList<T> sliced(qsizetype pos) const
+        -:  754:    { verify(pos, 0); return QList<T>(begin() + pos, end()); }
+        -:  755:    QList<T> sliced(qsizetype pos, qsizetype n) const
+        -:  756:    { verify(pos, n); return QList<T>(begin() + pos, begin() + pos + n); }
+        -:  757:
+        -:  758:    T value(qsizetype i) const { return value(i, T()); }
+        -:  759:    T value(qsizetype i, parameter_type defaultValue) const;
+        -:  760:
+        -:  761:    void swapItemsAt(qsizetype i, qsizetype j) {
+        -:  762:        Q_ASSERT_X(i >= 0 && i < size() && j >= 0 && j < size(),
+        -:  763:                    "QList<T>::swap", "index out of range");
+        -:  764:        detach();
+        -:  765:        qSwap(d.begin()[i], d.begin()[j]);
+        -:  766:    }
+        -:  767:
+        -:  768:    // STL compatibility
+        -:  769:    inline void push_back(parameter_type t) { append(t); }
+        -:  770:    void push_back(rvalue_ref t) { append(std::move(t)); }
+        -:  771:    void push_front(rvalue_ref t) { prepend(std::move(t)); }
+        -:  772:    inline void push_front(parameter_type t) { prepend(t); }
+        -:  773:    void pop_back() noexcept { removeLast(); }
+        -:  774:    void pop_front() noexcept { removeFirst(); }
+        -:  775:
+        -:  776:    template <typename ...Args>
+        -:  777:    reference emplace_back(Args&&... args) { return emplaceBack(std::forward<Args>(args)...); }
+        -:  778:
+        -:  779:    inline bool empty() const noexcept
+        -:  780:    { return d.size == 0; }
+        -:  781:    inline reference front() { return first(); }
+        -:  782:    inline const_reference front() const noexcept { return first(); }
+        -:  783:    inline reference back() { return last(); }
+        -:  784:    inline const_reference back() const noexcept { return last(); }
+        -:  785:    void shrink_to_fit() { squeeze(); }
+        -:  786:    constexpr qsizetype max_size() const noexcept
+        -:  787:    {
+        -:  788:        return maxSize();
+        -:  789:    }
+        -:  790:
+        -:  791:    // comfort
+        -:  792:    QList<T> &operator+=(const QList<T> &l) { append(l); return *this; }
+        -:  793:    QList<T> &operator+=(QList<T> &&l) { append(std::move(l)); return *this; }
+        -:  794:    inline QList<T> operator+(const QList<T> &l) const &
+        -:  795:    { QList n = *this; n += l; return n; }
+        -:  796:    QList<T> operator+(const QList<T> &l) &&
+        -:  797:    { return std::move(*this += l); }
+        -:  798:    inline QList<T> operator+(QList<T> &&l) const &
+        -:  799:    { QList n = *this; n += std::move(l); return n; }
+        -:  800:    QList<T> operator+(QList<T> &&l) &&
+        -:  801:    { return std::move(*this += std::move(l)); }
+        -:  802:    inline QList<T> &operator+=(parameter_type t)
+        -:  803:    { append(t); return *this; }
+        -:  804:    inline QList<T> &operator<< (parameter_type t)
+        -:  805:    { append(t); return *this; }
+        -:  806:    inline QList<T> &operator<<(const QList<T> &l)
+        -:  807:    { *this += l; return *this; }
+        -:  808:    inline QList<T> &operator<<(QList<T> &&l)
+        -:  809:    { *this += std::move(l); return *this; }
+        -:  810:    inline QList<T> &operator+=(rvalue_ref t)
+        -:  811:    { append(std::move(t)); return *this; }
+        -:  812:    inline QList<T> &operator<<(rvalue_ref t)
+        -:  813:    { append(std::move(t)); return *this; }
+        -:  814:
+        -:  815:    // Consider deprecating in 6.4 or later
+        -:  816:    static QList<T> fromList(const QList<T> &list) noexcept { return list; }
+        -:  817:    QList<T> toList() const noexcept { return *this; }
+        -:  818:
+        -:  819:    static inline QList<T> fromVector(const QList<T> &vector) noexcept { return vector; }
+        -:  820:    inline QList<T> toVector() const noexcept { return *this; }
+        -:  821:
+        -:  822:    template<qsizetype N>
+        -:  823:    static QList<T> fromReadOnlyData(const T (&t)[N]) noexcept
+        -:  824:    {
+        -:  825:        return QList<T>({ nullptr, const_cast<T *>(t), N });
+        -:  826:    }
+        -:  827:};
+        -:  828:
+        -:  829:template <typename InputIterator,
+        -:  830:          typename ValueType = typename std::iterator_traits<InputIterator>::value_type,
+        -:  831:          QtPrivate::IfIsInputIterator<InputIterator> = true>
+        -:  832:QList(InputIterator, InputIterator) -> QList<ValueType>;
+        -:  833:
+        -:  834:template <typename T>
+        -:  835:inline void QList<T>::resize_internal(qsizetype newSize)
+        -:  836:{
+        -:  837:    Q_ASSERT(newSize >= 0);
+        -:  838:
+        -:  839:    if (d.needsDetach() || newSize > capacity() - d.freeSpaceAtBegin()) {
+        -:  840:        d.detachAndGrow(QArrayData::GrowsAtEnd, newSize - d.size, nullptr, nullptr);
+        -:  841:    } else if (newSize < size()) {
+        -:  842:        d->truncate(newSize);
+        -:  843:    }
+        -:  844:}
+        -:  845:
+        -:  846:template <typename T>
+        -:  847:void QList<T>::reserve(qsizetype asize)
+        -:  848:{
+        -:  849:    // capacity() == 0 for immutable data, so this will force a detaching below
+        -:  850:    if (asize <= capacity() - d.freeSpaceAtBegin()) {
+        -:  851:        if (d.flags() & Data::CapacityReserved)
+        -:  852:            return;  // already reserved, don't shrink
+        -:  853:        if (!d.isShared()) {
+        -:  854:            // accept current allocation, don't shrink
+        -:  855:            d.setFlag(Data::CapacityReserved);
+        -:  856:            return;
+        -:  857:        }
+        -:  858:    }
+        -:  859:
+        -:  860:    qsizetype newSize = qMax(asize, size());
+        -:  861:    DataPointer detached(newSize);
+        -:  862:    if (newSize)
+        -:  863:        Q_CHECK_PTR(detached.data());
+        -:  864:    detached->copyAppend(d.begin(), d.end());
+        -:  865:    if (detached.d_ptr())
+        -:  866:        detached.setFlag(Data::CapacityReserved);
+        -:  867:    d.swap(detached);
+        -:  868:}
+        -:  869:
+        -:  870:template <typename T>
+        -:  871:inline void QList<T>::squeeze()
+        -:  872:{
+        -:  873:    if (!d.isMutable())
+        -:  874:        return;
+        -:  875:    if (d.needsDetach() || size() < capacity()) {
+        -:  876:        // must allocate memory
+        -:  877:        DataPointer detached(size());
+        -:  878:        if (size()) {
+        -:  879:            Q_CHECK_PTR(detached.data());
+        -:  880:            if (d.needsDetach())
+        -:  881:                detached->copyAppend(d.data(), d.data() + d.size);
+        -:  882:            else
+        -:  883:                detached->moveAppend(d.data(), d.data() + d.size);
+        -:  884:        }
+        -:  885:        d.swap(detached);
+        -:  886:    }
+        -:  887:    // We're detached so this is fine
+        -:  888:    d.clearFlag(Data::CapacityReserved);
+        -:  889:}
+        -:  890:
+        -:  891:template <typename T>
+        -:  892:inline void QList<T>::remove(qsizetype i, qsizetype n)
+        -:  893:{
+        -:  894:    Q_ASSERT_X(size_t(i) + size_t(n) <= size_t(d.size), "QList::remove", "index out of range");
+        -:  895:    Q_ASSERT_X(n >= 0, "QList::remove", "invalid count");
+        -:  896:
+        -:  897:    if (n == 0)
+        -:  898:        return;
+        -:  899:
+        -:  900:    d.detach();
+        -:  901:    d->erase(d.begin() + i, n);
+        -:  902:}
+        -:  903:
+        -:  904:template <typename T>
+        -:  905:inline void QList<T>::removeFirst() noexcept
+        -:  906:{
+        -:  907:    Q_ASSERT(!isEmpty());
+        -:  908:    d.detach();
+        -:  909:    d->eraseFirst();
+        -:  910:}
+        -:  911:
+        -:  912:template <typename T>
+        -:  913:inline void QList<T>::removeLast() noexcept
+        -:  914:{
+        -:  915:    Q_ASSERT(!isEmpty());
+        -:  916:    d.detach();
+        -:  917:    d->eraseLast();
+        -:  918:}
+        -:  919:
+        -:  920:
+        -:  921:template<typename T>
+        -:  922:inline T QList<T>::value(qsizetype i, parameter_type defaultValue) const
+        -:  923:{
+        -:  924:    return size_t(i) < size_t(d.size) ? at(i) : defaultValue;
+        -:  925:}
+        -:  926:
+        -:  927:template <typename T>
+        -:  928:inline void QList<T>::append(const_iterator i1, const_iterator i2)
+        -:  929:{
+        -:  930:    d->growAppend(i1.i, i2.i);
+        -:  931:}
+        -:  932:
+        -:  933:template <typename T>
+        -:  934:inline void QList<T>::append(QList<T> &&other)
+        -:  935:{
+        -:  936:    Q_ASSERT(&other != this);
+        -:  937:    if (other.isEmpty())
+        -:  938:        return;
+        -:  939:    if (other.d.needsDetach() || !std::is_nothrow_move_constructible_v<T>)
+        -:  940:        return append(other);
+        -:  941:
+        -:  942:    // due to precondition &other != this, we can unconditionally modify 'this'
+        -:  943:    d.detachAndGrow(QArrayData::GrowsAtEnd, other.size(), nullptr, nullptr);
+        -:  944:    Q_ASSERT(d.freeSpaceAtEnd() >= other.size());
+        -:  945:    d->moveAppend(other.d.begin(), other.d.end());
+        -:  946:}
+        -:  947:
+        -:  948:template<typename T>
+        -:  949:template<typename... Args>
+        -:  950:inline typename QList<T>::reference QList<T>::emplaceFront(Args &&... args)
+        -:  951:{
+        -:  952:    d->emplace(0, std::forward<Args>(args)...);
+        -:  953:    return *d.begin();
+        -:  954:}
+        -:  955:
+        -:  956:
+        -:  957:template <typename T>
+        -:  958:inline typename QList<T>::iterator
+        -:  959:QList<T>::insert(qsizetype i, qsizetype n, parameter_type t)
+        -:  960:{
+        -:  961:    Q_ASSERT_X(size_t(i) <= size_t(d.size), "QList<T>::insert", "index out of range");
+        -:  962:    Q_ASSERT_X(n >= 0, "QList::insert", "invalid count");
+        -:  963:    if (Q_LIKELY(n))
+        -:  964:        d->insert(i, n, t);
+        -:  965:    return begin() + i;
+        -:  966:}
+        -:  967:
+        -:  968:template <typename T>
+        -:  969:template <typename ...Args>
+        -:  970:typename QList<T>::iterator
+        -:  971:QList<T>::emplace(qsizetype i, Args&&... args)
+        -:  972:{
+        -:  973:    Q_ASSERT_X(i >= 0 && i <= d.size, "QList<T>::insert", "index out of range");
+        -:  974:    d->emplace(i, std::forward<Args>(args)...);
+        -:  975:    return begin() + i;
+        -:  976:}
+        -:  977:
+        -:  978:template<typename T>
+        -:  979:template<typename... Args>
+        -:  980:inline typename QList<T>::reference QList<T>::emplaceBack(Args &&... args)
+        -:  981:{
+        -:  982:    d->emplace(d.size, std::forward<Args>(args)...);
+        -:  983:    return *(end() - 1);
+        -:  984:}
+        -:  985:
+        -:  986:template <typename T>
+        -:  987:typename QList<T>::iterator QList<T>::erase(const_iterator abegin, const_iterator aend)
+        -:  988:{
+        -:  989:    Q_ASSERT_X(isValidIterator(abegin), "QList::erase", "The specified iterator argument 'abegin' is invalid");
+        -:  990:    Q_ASSERT_X(isValidIterator(aend), "QList::erase", "The specified iterator argument 'aend' is invalid");
+        -:  991:    Q_ASSERT(aend >= abegin);
+        -:  992:
+        -:  993:    qsizetype i = std::distance(constBegin(), abegin);
+        -:  994:    qsizetype n = std::distance(abegin, aend);
+        -:  995:    remove(i, n);
+        -:  996:
+        -:  997:    return begin() + i;
+        -:  998:}
+        -:  999:
+        -: 1000:template <typename T>
+        -: 1001:inline QList<T> &QList<T>::fill(parameter_type t, qsizetype newSize)
+        -: 1002:{
+        -: 1003:    if (newSize == -1)
+        -: 1004:        newSize = size();
+        -: 1005:    if (d.needsDetach() || newSize > capacity()) {
+        -: 1006:        // must allocate memory
+        -: 1007:        DataPointer detached(d.detachCapacity(newSize));
+        -: 1008:        detached->copyAppend(newSize, t);
+        -: 1009:        d.swap(detached);
+        -: 1010:    } else {
+        -: 1011:        // we're detached
+        -: 1012:        const T copy(t);
+        -: 1013:        d->assign(d.begin(), d.begin() + qMin(size(), newSize), t);
+        -: 1014:        if (newSize > size()) {
+        -: 1015:            d->copyAppend(newSize - size(), copy);
+        -: 1016:        } else if (newSize < size()) {
+        -: 1017:            d->truncate(newSize);
+        -: 1018:        }
+        -: 1019:    }
+        -: 1020:    return *this;
+        -: 1021:}
+        -: 1022:
+        -: 1023:namespace QtPrivate {
+        -: 1024:template <typename T, typename U>
+        -: 1025:qsizetype indexOf(const QList<T> &vector, const U &u, qsizetype from) noexcept
+        -: 1026:{
+        -: 1027:    if (from < 0)
+        -: 1028:        from = qMax(from + vector.size(), qsizetype(0));
+        -: 1029:    if (from < vector.size()) {
+        -: 1030:        auto n = vector.begin() + from - 1;
+        -: 1031:        auto e = vector.end();
+        -: 1032:        while (++n != e)
+        -: 1033:            if (*n == u)
+        -: 1034:                return qsizetype(n - vector.begin());
+        -: 1035:    }
+        -: 1036:    return -1;
+        -: 1037:}
+        -: 1038:
+        -: 1039:template <typename T, typename U>
+        -: 1040:qsizetype lastIndexOf(const QList<T> &vector, const U &u, qsizetype from) noexcept
+        -: 1041:{
+        -: 1042:    if (from < 0)
+        -: 1043:        from += vector.d.size;
+        -: 1044:    else if (from >= vector.size())
+        -: 1045:        from = vector.size() - 1;
+        -: 1046:    if (from >= 0) {
+        -: 1047:        auto b = vector.begin();
+        -: 1048:        auto n = vector.begin() + from + 1;
+        -: 1049:        while (n != b) {
+        -: 1050:            if (*--n == u)
+        -: 1051:                return qsizetype(n - b);
+        -: 1052:        }
+        -: 1053:    }
+        -: 1054:    return -1;
+        -: 1055:}
+        -: 1056:}
+        -: 1057:
+        -: 1058:template <typename T>
+        -: 1059:template <typename AT>
+        -: 1060:qsizetype QListSpecialMethodsBase<T>::indexOf(const AT &t, qsizetype from) const noexcept
+        -: 1061:{
+        -: 1062:    return QtPrivate::indexOf(*self(), t, from);
+        -: 1063:}
+        -: 1064:
+        -: 1065:template <typename T>
+        -: 1066:template <typename AT>
+        -: 1067:qsizetype QListSpecialMethodsBase<T>::lastIndexOf(const AT &t, qsizetype from) const noexcept
+        -: 1068:{
+        -: 1069:    return QtPrivate::lastIndexOf(*self(), t, from);
+        -: 1070:}
+        -: 1071:
+        -: 1072:template <typename T>
+        -: 1073:inline QList<T> QList<T>::mid(qsizetype pos, qsizetype len) const
+        -: 1074:{
+        -: 1075:    qsizetype p = pos;
+        -: 1076:    qsizetype l = len;
+        -: 1077:    using namespace QtPrivate;
+        -: 1078:    switch (QContainerImplHelper::mid(d.size, &p, &l)) {
+        -: 1079:    case QContainerImplHelper::Null:
+        -: 1080:    case QContainerImplHelper::Empty:
+        -: 1081:        return QList();
+        -: 1082:    case QContainerImplHelper::Full:
+        -: 1083:        return *this;
+        -: 1084:    case QContainerImplHelper::Subset:
+        -: 1085:        break;
+        -: 1086:    }
+        -: 1087:
+        -: 1088:    // Allocate memory
+        -: 1089:    DataPointer copied(l);
+        -: 1090:    copied->copyAppend(data() + p, data() + p + l);
+        -: 1091:    return copied;
+        -: 1092:}
+        -: 1093:
+        -: 1094:Q_DECLARE_SEQUENTIAL_ITERATOR(List)
+        -: 1095:Q_DECLARE_MUTABLE_SEQUENTIAL_ITERATOR(List)
+        -: 1096:
+        -: 1097:template <typename T>
+        -: 1098:size_t qHash(const QList<T> &key, size_t seed = 0)
+        -: 1099:    noexcept(noexcept(qHashRange(key.cbegin(), key.cend(), seed)))
+        -: 1100:{
+        -: 1101:    return qHashRange(key.cbegin(), key.cend(), seed);
+        -: 1102:}
+        -: 1103:
+        -: 1104:template <typename T, typename AT>
+        -: 1105:qsizetype erase(QList<T> &list, const AT &t)
+        -: 1106:{
+        -: 1107:    return QtPrivate::sequential_erase(list, t);
+        -: 1108:}
+        -: 1109:
+        -: 1110:template <typename T, typename Predicate>
+        -: 1111:qsizetype erase_if(QList<T> &list, Predicate pred)
+        -: 1112:{
+        -: 1113:    return QtPrivate::sequential_erase_if(list, pred);
+        -: 1114:}
+        -: 1115:
+        -: 1116:// ### Qt 7 char32_t
+        -: 1117:QList<uint> QStringView::toUcs4() const { return QtPrivate::convertToUcs4(*this); }
+        -: 1118:
+        -: 1119:QT_END_NAMESPACE
+        -: 1120:
+        -: 1121:#include <QtCore/qbytearraylist.h>
+        -: 1122:#include <QtCore/qstringlist.h>
+        -: 1123:
+        -: 1124:#endif // QLIST_H
