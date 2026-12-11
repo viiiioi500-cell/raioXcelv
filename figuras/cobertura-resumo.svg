@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="400" fill="#ffffff"/>
+  <text x="410" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2933">Cobertura do qBittorrent 5.3.1 — src/ sem 3rdparty</text>
+  <text x="410" y="58" text-anchor="middle" font-size="12.5" fill="#52606d">634 arquivos · 53.393 linhas · 86.029 branches · eixo vertical ampliado até 5%</text>
+
+  <line x1="180" y1="90" x2="180" y2="330" stroke="#9aa5b1"/>
+  <g font-size="12" fill="#52606d" text-anchor="end">
+    <text x="170" y="96">5%</text>
+    <text x="170" y="156">3,75%</text>
+    <text x="170" y="216">2,5%</text>
+    <text x="170" y="276">1,25%</text>
+    <text x="170" y="336">0%</text>
+  </g>
+  <g stroke="#e4e7eb">
+    <line x1="180" y1="90" x2="780" y2="90"/>
+    <line x1="180" y1="150" x2="780" y2="150"/>
+    <line x1="180" y1="210" x2="780" y2="210"/>
+    <line x1="180" y1="270" x2="780" y2="270"/>
+    <line x1="180" y1="330" x2="780" y2="330"/>
+  </g>
+
+  <!-- escala: 48px por 1% -->
+  <rect x="240" y="263.3" width="110" height="66.7" fill="#2e7d32"/>
+  <rect x="430" y="291.6" width="110" height="38.4" fill="#ef6c00"/>
+  <rect x="620" y="271.9" width="110" height="58.1" fill="#1565c0"/>
+
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <text x="295" y="252" fill="#2e7d32">1,39%</text>
+    <text x="485" y="280" fill="#ef6c00">0,80%</text>
+    <text x="675" y="260" fill="#1565c0">1,21%</text>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#323f4b">
+    <text x="295" y="356">C0 — linhas</text>
+    <text x="295" y="372">742/53.393</text>
+    <text x="485" y="356">C1 — branches</text>
+    <text x="485" y="372">686/86.029</text>
+    <text x="675" y="356">C1 sem throw</text>
+    <text x="675" y="372">686/56.559</text>
+  </g>
+  <text x="410" y="392" text-anchor="middle" font-size="11.5" fill="#7b8794">35 dos 634 arquivos têm alguma execução; 599 não têm nenhuma linha executada.</text>
+</svg>

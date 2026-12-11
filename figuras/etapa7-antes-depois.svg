@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="430" fill="#ffffff"/>
+  <text x="410" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2933">Etapa 7 — cobertura de Utils::Misc::userFriendlyDuration</text>
+  <text x="410" y="54" text-anchor="middle" font-size="12.5" fill="#52606d">Antes e depois dos 21 casos novos, medidos com gcov -j -b -c</text>
+
+  <g font-size="12" fill="#52606d" text-anchor="end">
+    <text x="120" y="96">100%</text>
+    <text x="120" y="186">50%</text>
+    <text x="120" y="276">0%</text>
+  </g>
+  <g stroke="#e4e7eb">
+    <line x1="130" y1="90" x2="780" y2="90"/>
+    <line x1="130" y1="180" x2="780" y2="180"/>
+    <line x1="130" y1="270" x2="780" y2="270"/>
+  </g>
+  <line x1="130" y1="270" x2="780" y2="270" stroke="#9aa5b1"/>
+
+  <!-- linhas: 180px = 100% -->
+  <rect x="170" y="270" width="90" height="1" fill="#c62828"/>
+  <rect x="170" y="90" width="90" height="180" fill="#2e7d32"/>
+  <text x="215" y="262" text-anchor="middle" font-size="12" fill="#c62828">0/25</text>
+  <text x="215" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">25/25 (100%)</text>
+
+  <!-- branches: 42 = 180px -->
+  <rect x="350" y="270" width="90" height="1" fill="#c62828"/>
+  <rect x="350" y="145.7" width="90" height="124.3" fill="#1565c0"/>
+  <text x="395" y="262" text-anchor="middle" font-size="12" fill="#c62828">0/42</text>
+  <text x="395" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">29/42 (69,05%)</text>
+
+  <!-- parte nao coberta -->
+  <rect x="350" y="90" width="90" height="55.7" fill="#e3f2fd" stroke="#90caf9" stroke-dasharray="4 3"/>
+  <text x="395" y="122" text-anchor="middle" font-size="11" fill="#1565c0">13 branches</text>
+
+  <g font-size="13" fill="#323f4b" text-anchor="middle">
+    <text x="215" y="296">linhas (antes → depois)</text>
+    <text x="395" y="296">branches (antes → depois)</text>
+  </g>
+
+  <g font-size="12.5" fill="#323f4b">
+    <text x="480" y="140">Antes: 0% nas duas métricas.</text>
+    <text x="480" y="164">Depois: 25 de 25 linhas executadas.</text>
+    <text x="480" y="188">29 de 42 branches; os 13 restantes são</text>
+    <text x="480" y="212">branches de exceção (throw) gerados pelo</text>
+    <text x="480" y="236">compilador em QString/QChar temporários.</text>
+    <text x="480" y="260">Nenhuma decisão normal da função ficou</text>
+    <text x="480" y="284">sem cobertura.</text>
+  </g>
+
+  <text x="410" y="360" text-anchor="middle" font-size="12" fill="#7b8794">Fonte: testes/cobertura_funcoes_antes_misc.csv e testes/cobertura_funcoes_depois_misc.csv</text>
+  <text x="410" y="382" text-anchor="middle" font-size="12" fill="#7b8794">21 casos em testutilsmisc.cpp · suíte testutilsmisc: 25 passed</text>
+</svg>
