@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/c++/16.2.0/bit
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// <bit> -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2018-2026 Free Software Foundation, Inc.
@@ -91,7 +91,7 @@
         -:   87:  template<typename _To, typename _From>
         -:   88:    [[nodiscard]]
         -:   89:    constexpr _To
-        1:   90:    bit_cast(const _From& __from) noexcept
+        -:   90:    bit_cast(const _From& __from) noexcept
         -:   91:#ifdef __cpp_concepts
         -:   92:    requires (sizeof(_To) == sizeof(_From))
         -:   93:      && is_trivially_copyable_v<_To> && is_trivially_copyable_v<_From>
@@ -206,13 +206,13 @@
         -:  202:
         -:  203:  template<typename _Tp>
         -:  204:    constexpr int
-        -:  205:    __countl_zero(_Tp __x) noexcept
+    #####:  205:    __countl_zero(_Tp __x) noexcept
         -:  206:    {
         -:  207:      using __gnu_cxx::__int_traits;
-        -:  208:      constexpr auto _Nd = __int_traits<_Tp>::__digits;
+    #####:  208:      constexpr auto _Nd = __int_traits<_Tp>::__digits;
         -:  209:
         -:  210:#if _GLIBCXX_USE_BUILTIN_TRAIT(__builtin_clzg)
-        -:  211:      return __builtin_clzg(__x, _Nd);
+    #####:  211:      return __builtin_clzg(__x, _Nd);
         -:  212:#else
         -:  213:      if (__x == 0)
         -:  214:        return _Nd;
@@ -423,8 +423,14 @@
         -:  419:  /// The number of contiguous zero bits, starting from the highest bit.
         -:  420:  template<__unsigned_integer _Tp>
         -:  421:    constexpr int
-        -:  422:    countl_zero(_Tp __x) noexcept
-        -:  423:    { return std::__countl_zero(__x); }
+    #####:  422:    countl_zero(_Tp __x) noexcept
+    #####:  423:    { return std::__countl_zero(__x); }
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
         -:  424:
         -:  425:  /// The number of contiguous one bits, starting from the highest bit.
         -:  426:  template<__unsigned_integer _Tp>

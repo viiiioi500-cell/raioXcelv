@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/c++/16.2.0/optional
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// <optional> -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2013-2026 Free Software Foundation, Inc.
@@ -139,14 +139,13 @@
         -:  135:      using _Stored_type = remove_const_t<_Tp>;
         -:  136:
         -:  137:      _Optional_payload_base() = default;
-    #####:  138:      ~_Optional_payload_base() = default;
+        -:  138:      ~_Optional_payload_base() = default;
         -:  139:
         -:  140:      template<typename... _Args>
         -:  141:	constexpr
-       6*:  142:	_Optional_payload_base(in_place_t __tag, _Args&&... __args)
-      12*:  143:	: _M_payload(__tag, std::forward<_Args>(__args)...),
-    #####:  144:	  _M_engaged(true)
-call    0 never executed
+       14:  142:	_Optional_payload_base(in_place_t __tag, _Args&&... __args)
+       14:  143:	: _M_payload(__tag, std::forward<_Args>(__args)...),
+       14:  144:	  _M_engaged(true)
         -:  145:	{ }
         -:  146:
         -:  147:      template<typename _Up, typename... _Args>
@@ -232,8 +231,8 @@ call    0 never executed
         -:  227:
         -:  228:	  template<typename... _Args>
         -:  229:	    constexpr
-       6*:  230:	    _Storage(in_place_t, _Args&&... __args)
-      12*:  231:	    : _M_value(std::forward<_Args>(__args)...)
+       14:  230:	    _Storage(in_place_t, _Args&&... __args)
+       14:  231:	    : _M_value(std::forward<_Args>(__args)...)
         -:  232:	    { }
         -:  233:
         -:  234:	  template<typename _Vp, typename... _Args>
@@ -256,7 +255,7 @@ call    0 never executed
         -:  251:
         -:  252:	  // User-provided destructor is needed when _Up has non-trivial dtor.
         -:  253:	  _GLIBCXX20_CONSTEXPR
-    #####:  254:	  ~_Storage() requires (!is_trivially_destructible_v<_Up>)
+        -:  254:	  ~_Storage() requires (!is_trivially_destructible_v<_Up>)
         -:  255:	  { }
         -:  256:
         -:  257:	  _Storage(const _Storage&) = default;
@@ -324,11 +323,10 @@ call    0 never executed
         -:  319:	}
         -:  320:
         -:  321:      constexpr void
-    #####:  322:      _M_destroy() noexcept
+        -:  322:      _M_destroy() noexcept
         -:  323:      {
-    #####:  324:	_M_engaged = false;
-    #####:  325:	_M_payload._M_value.~_Stored_type();
-call    0 never executed
+        -:  324:	_M_engaged = false;
+        -:  325:	_M_payload._M_value.~_Stored_type();
         -:  326:#if defined(__clang__) && __cpp_lib_optional >= 202106L // full constexpr support
         -:  327:	if (std::is_constant_evaluated())
         -:  328:	  // Work around PR124910 for Clang.
@@ -356,21 +354,18 @@ call    0 never executed
         -:  350:      { return this->_M_payload._M_value; }
         -:  351:
         -:  352:      constexpr const _Tp&
-    #####:  353:      _M_get() const noexcept
+        -:  353:      _M_get() const noexcept
         -:  354:      { return this->_M_payload._M_value; }
         -:  355:
         -:  356:      // _M_reset is a 'safe' operation with no precondition.
         -:  357:      constexpr void
-function _ZNSt22_Optional_payload_baseISt4pairI12QHostAddressiEE8_M_resetEv called 0 returned 0% blocks executed 0%
-    #####:  358:      _M_reset() noexcept
+        -:  358:      _M_reset() noexcept
         -:  359:      {
-    #####:  360:	if (this->_M_engaged)
-branch  0 never executed (fallthrough)
-branch  1 never executed
-    #####:  361:	  _M_destroy();
+        -:  360:	if (this->_M_engaged)
+        -:  361:	  _M_destroy();
         -:  362:	else // This seems redundant but improves codegen, see PR 112480.
-    #####:  363:	  this->_M_engaged = false;
-    #####:  364:      }
+        -:  363:	  this->_M_engaged = false;
+        -:  364:      }
         -:  365:    };
         -:  366:
         -:  367:  // Class template that manages the payload for optionals.
@@ -390,7 +385,7 @@ branch  1 never executed
         -:  381:    struct _Optional_payload<_Tp, true, true, true>
         -:  382:    : _Optional_payload_base<_Tp>
         -:  383:    {
-        -:  384:      using _Optional_payload_base<_Tp>::_Optional_payload_base;
+       14:  384:      using _Optional_payload_base<_Tp>::_Optional_payload_base;
         -:  385:
         -:  386:      _Optional_payload() = default;
         -:  387:    };
@@ -448,10 +443,10 @@ branch  1 never executed
         -:  439:    struct _Optional_payload<_Tp, true, false, false>
         -:  440:    : _Optional_payload_base<_Tp>
         -:  441:    {
-      12*:  442:      using _Optional_payload_base<_Tp>::_Optional_payload_base;
+        -:  442:      using _Optional_payload_base<_Tp>::_Optional_payload_base;
         -:  443:
         -:  444:      _Optional_payload() = default;
-    #####:  445:      ~_Optional_payload() = default;
+        -:  445:      ~_Optional_payload() = default;
         -:  446:      _Optional_payload(const _Optional_payload&) = default;
         -:  447:      _Optional_payload(_Optional_payload&&) = default;
         -:  448:
@@ -482,7 +477,7 @@ branch  1 never executed
         -:  473:    : _Optional_payload<_Tp, true, false, false>
         -:  474:    {
         -:  475:      // Base class implements all the constructors and assignment operators:
-      12*:  476:      using _Optional_payload<_Tp, true, false, false>::_Optional_payload;
+        -:  476:      using _Optional_payload<_Tp, true, false, false>::_Optional_payload;
         -:  477:      _Optional_payload() = default;
         -:  478:      _Optional_payload(const _Optional_payload&) = default;
         -:  479:      _Optional_payload(_Optional_payload&&) = default;
@@ -490,7 +485,7 @@ branch  1 never executed
         -:  481:      _Optional_payload& operator=(_Optional_payload&&) = default;
         -:  482:
         -:  483:      // Destructor needs to destroy the contained value:
-    #####:  484:      _GLIBCXX20_CONSTEXPR ~_Optional_payload() { this->_M_reset(); }
+        -:  484:      _GLIBCXX20_CONSTEXPR ~_Optional_payload() { this->_M_reset(); }
         -:  485:    };
         -:  486:
         -:  487:  /**
@@ -514,7 +509,7 @@ branch  1 never executed
         -:  505:  template<typename _Tp,
         -:  506:	   bool = is_trivially_copy_constructible_v<_Tp>,
         -:  507:	   bool = is_trivially_move_constructible_v<_Tp>>
-    #####:  508:    struct _Optional_base
+        -:  508:    struct _Optional_base
         -:  509:    {
         -:  510:      // Constructors for disengaged optionals.
         -:  511:      constexpr _Optional_base() = default;
@@ -523,8 +518,8 @@ branch  1 never executed
         -:  514:      template<typename... _Args,
         -:  515:	       enable_if_t<is_constructible_v<_Tp, _Args...>, bool> = false>
         -:  516:	constexpr explicit
-       6*:  517:	_Optional_base(in_place_t, _Args&&... __args)
-      12*:  518:	: _M_payload(in_place, std::forward<_Args>(__args)...)
+       14:  517:	_Optional_base(in_place_t, _Args&&... __args)
+       14:  518:	: _M_payload(in_place, std::forward<_Args>(__args)...)
         -:  519:	{ }
         -:  520:
         -:  521:      template<typename _Up, typename... _Args,
@@ -591,8 +586,8 @@ branch  1 never executed
         -:  582:      _M_reset() noexcept
         -:  583:      { _M_payload._M_reset(); }
         -:  584:
-    #####:  585:      constexpr bool _M_is_engaged() const noexcept
-    #####:  586:      { return _M_payload._M_engaged; }
+      14*:  585:      constexpr bool _M_is_engaged() const noexcept
+      14*:  586:      { return _M_payload._M_engaged; }
         -:  587:
         -:  588:      // The _M_get operations have _M_engaged as a precondition.
         -:  589:      constexpr _Tp&
@@ -600,8 +595,8 @@ branch  1 never executed
         -:  591:      { return _M_payload._M_get(); }
         -:  592:
         -:  593:      constexpr const _Tp&
-    #####:  594:      _M_get() const noexcept
-    #####:  595:      { return _M_payload._M_get(); }
+        -:  594:      _M_get() const noexcept
+      49*:  595:      { return _M_payload._M_get(); }
         -:  596:    };
         -:  597:
         -:  598:#if __cpp_concepts < 202002L
@@ -818,10 +813,7 @@ branch  1 never executed
         -:  809:    * @brief Class template for optional values.
         -:  810:    */
         -:  811:  template<typename _Tp>
-    #####:  812:    class optional
-call    0 never executed
-call    1 never executed
-call    2 never executed
+        -:  812:    class optional
         -:  813:    : private _Optional_base<_Tp>,
         -:  814:      private _Enable_copy_move<
         -:  815:	// Copy constructor.
@@ -919,13 +911,9 @@ call    2 never executed
         -:  907:	  && is_constructible_v<_Tp, _Up>
         -:  908:	  && __not_constructing_bool_from_optional<_Up>
         -:  909:	constexpr explicit(!is_convertible_v<_Up, _Tp>)
-       6*:  910:	optional(_Up&& __t)
+       14:  910:	optional(_Up&& __t)
         -:  911:	noexcept(is_nothrow_constructible_v<_Tp, _Up>)
-       6*:  912:	: _Base(std::in_place, std::forward<_Up>(__t)) { }
-call    0 never executed
-call    1 returned 6
-branch  2 taken 6 (fallthrough)
-branch  3 taken 0 (throw)
+       14:  912:	: _Base(std::in_place, std::forward<_Up>(__t)) { }
         -:  913:
         -:  914:      template<typename _Up>
         -:  915:	requires (!is_same_v<_Tp, _Up>)
@@ -1244,7 +1232,21 @@ branch  3 taken 0 (throw)
         -: 1228:      operator->() const noexcept
         -: 1229:      {
         -: 1230:	__glibcxx_assert(this->_M_is_engaged());
-        -: 1231:	return std::__addressof(this->_M_get());
+      31*: 1231:	return std::__addressof(this->_M_get());
+branch  0 taken 7 (fallthrough)
+branch  1 taken 7
+branch  2 taken 3 (fallthrough)
+branch  3 taken 4
+call    4 returned 14
+call    5 returned 14
+branch  6 taken 14 (fallthrough)
+branch  7 taken 0 (throw)
+branch  8 never executed (fallthrough)
+branch  9 never executed
+call   10 never executed
+call   11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed (throw)
         -: 1232:      }
         -: 1233:
         -: 1234:      constexpr _Tp*
@@ -1282,22 +1284,21 @@ branch  3 taken 0 (throw)
         -: 1266:	return std::move(this->_M_get());
         -: 1267:      }
         -: 1268:
-    #####: 1269:      constexpr explicit operator bool() const noexcept
-    #####: 1270:      { return this->_M_is_engaged(); }
-branch  0 never executed (fallthrough)
-branch  1 never executed
+      14*: 1269:      constexpr explicit operator bool() const noexcept
+      14*: 1270:      { return this->_M_is_engaged(); }
+branch  0 taken 0 (fallthrough)
+branch  1 taken 14
+branch  2 never executed (fallthrough)
+branch  3 never executed
         -: 1271:
         -: 1272:      constexpr bool has_value() const noexcept
         -: 1273:      { return this->_M_is_engaged(); }
         -: 1274:
         -: 1275:      constexpr const _Tp&
-    #####: 1276:      value() const&
+        -: 1276:      value() const&
         -: 1277:      {
-    #####: 1278:	if (this->_M_is_engaged())
-    #####: 1279:	  return this->_M_get();
-call    0 never executed
-branch  1 never executed (fallthrough)
-branch  2 never executed (throw)
+        -: 1278:	if (this->_M_is_engaged())
+        -: 1279:	  return this->_M_get();
         -: 1280:	__throw_bad_optional_access();
         -: 1281:      }
         -: 1282:

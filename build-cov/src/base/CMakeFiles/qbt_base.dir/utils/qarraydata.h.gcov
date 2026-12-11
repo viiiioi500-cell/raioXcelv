@@ -1,7 +1,7 @@
         -:    0:Source:C:/msys64/ucrt64/include/qt6/QtCore/qarraydata.h
-        -:    0:Graph:net.cpp.gcno
-        -:    0:Data:net.cpp.gcda
-        -:    0:Runs:4
+        -:    0:Graph:misc.cpp.gcno
+        -:    0:Data:misc.cpp.gcda
+        -:    0:Runs:1
         -:    1:// Copyright (C) 2020 The Qt Company Ltd.
         -:    2:// Copyright (C) 2019 Intel Corporation.
         -:    3:// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
@@ -67,26 +67,11 @@
         -:   63:        return a;
         -:   64:    }
         -:   65:
-    #####:   66:    qsizetype constAllocatedCapacity() const noexcept
+        -:   66:    qsizetype constAllocatedCapacity() const noexcept
         -:   67:    {
-    #####:   68:        qsizetype a = alloc;
-    #####:   69:        Q_PRESUME(a > 0);
-branch  0 never executed (fallthrough)
-branch  1 never executed
-call    2 never executed
-branch  3 never executed (fallthrough)
-branch  4 never executed
-call    5 never executed
-branch  6 never executed (fallthrough)
-branch  7 never executed
-call    8 never executed
-branch  9 never executed (fallthrough)
-branch 10 never executed
-call   11 never executed
-branch 12 never executed (fallthrough)
-branch 13 never executed
-call   14 never executed
-    #####:   70:        return a;
+        -:   68:        qsizetype a = alloc;
+        -:   69:        Q_PRESUME(a > 0);
+        -:   70:        return a;
         -:   71:    }
         -:   72:
         -:   73:    /// Returns true if sharing took place
@@ -97,15 +82,11 @@ call   14 never executed
         -:   78:    }
         -:   79:
         -:   80:    /// Returns false if deallocation is necessary
-      26*:   81:    bool deref() noexcept
+       28:   81:    bool deref() noexcept
         -:   82:    {
-      26*:   83:        return ref_.deref();
-branch  0 never executed (fallthrough)
-branch  1 never executed
-branch  2 taken 0 (fallthrough)
-branch  3 taken 11
-branch  4 taken 0 (fallthrough)
-branch  5 taken 15
+       28:   83:        return ref_.deref();
+branch  0 taken 0 (fallthrough)
+branch  1 taken 28
         -:   84:    }
         -:   85:
         -:   86:    bool isShared() const noexcept
@@ -116,18 +97,16 @@ branch  5 taken 15
         -:   91:    // Returns true if a detach is necessary before modifying the data
         -:   92:    // This method is intentionally not const: if you want to know whether
         -:   93:    // detaching is necessary, you should be in a non-const function already
-    #####:   94:    bool needsDetach() noexcept
+       14:   94:    bool needsDetach() noexcept
         -:   95:    {
-    #####:   96:        return ref_.loadRelaxed() > 1;
-branch  0 never executed (fallthrough)
-branch  1 never executed
+       14:   96:        return ref_.loadRelaxed() > 1;
+branch  0 taken 0 (fallthrough)
+branch  1 taken 14
         -:   97:    }
         -:   98:
-    #####:   99:    qsizetype detachCapacity(qsizetype newSize) const noexcept
+        -:   99:    qsizetype detachCapacity(qsizetype newSize) const noexcept
         -:  100:    {
-    #####:  101:        if (flags & CapacityReserved && newSize < constAllocatedCapacity())
-branch  0 never executed (fallthrough)
-branch  1 never executed
+        -:  101:        if (flags & CapacityReserved && newSize < constAllocatedCapacity())
         -:  102:            return constAllocatedCapacity();
         -:  103:        return newSize;
         -:  104:    }
@@ -173,8 +152,7 @@ branch  1 never executed
         -:  144:    struct AlignmentDummy { QtPrivate::AlignedQArrayData header; T data; };
         -:  145:
         -:  146:    [[nodiscard]] static QTypedArrayAllocationResult<T>
-function _ZN15QTypedArrayDataI11QStringViewE8allocateExN10QArrayData16AllocationOptionE called 0 returned 0% blocks executed 0%
-    #####:  147:    allocate(qsizetype capacity, AllocationOption option = QArrayData::KeepSize)
+        -:  147:    allocate(qsizetype capacity, AllocationOption option = QArrayData::KeepSize)
         -:  148:    {
         -:  149:        static_assert(sizeof(QTypedArrayData) == sizeof(QArrayData));
         -:  150:        Q_DECL_UNINITIALIZED
@@ -187,42 +165,37 @@ function _ZN15QTypedArrayDataI11QStringViewE8allocateExN10QArrayData16Allocation
         -:  157:            // alignof(T) may be 1, but that makes no difference
         -:  158:            result = allocate2(&d, capacity, option);
         -:  159:        } else {
-    #####:  160:            result = QArrayData::allocate(&d, sizeof(T), alignof(AlignmentDummy), capacity, option);
-call    0 never executed
+        -:  160:            result = QArrayData::allocate(&d, sizeof(T), alignof(AlignmentDummy), capacity, option);
         -:  161:        }
         -:  162:#if __has_builtin(__builtin_assume_aligned)
         -:  163:        // and yet we do offer results that have stricter alignment
-    #####:  164:        result = __builtin_assume_aligned(result, Q_ALIGNOF(AlignmentDummy));
+        -:  164:        result = __builtin_assume_aligned(result, Q_ALIGNOF(AlignmentDummy));
         -:  165:#endif
-    #####:  166:        return {static_cast<QTypedArrayData *>(d), static_cast<T *>(result)};
+        -:  166:        return {static_cast<QTypedArrayData *>(d), static_cast<T *>(result)};
         -:  167:    }
         -:  168:
         -:  169:    static QTypedArrayAllocationResult<T>
-function _ZN15QTypedArrayDataI11QStringViewE19reallocateUnalignedEPS1_PS0_xN10QArrayData16AllocationOptionE called 0 returned 0% blocks executed 0%
-    #####:  170:    reallocateUnaligned(QTypedArrayData *data, T *dataPointer, qsizetype capacity, AllocationOption option)
+        -:  170:    reallocateUnaligned(QTypedArrayData *data, T *dataPointer, qsizetype capacity, AllocationOption option)
         -:  171:    {
         -:  172:        static_assert(sizeof(QTypedArrayData) == sizeof(QArrayData));
-    #####:  173:        std::pair<QArrayData *, void *> pair =
-    #####:  174:                QArrayData::reallocateUnaligned(data, dataPointer, sizeof(T), capacity, option);
-call    0 never executed
-    #####:  175:        return {static_cast<QTypedArrayData *>(pair.first), static_cast<T *>(pair.second)};
+        -:  173:        std::pair<QArrayData *, void *> pair =
+        -:  174:                QArrayData::reallocateUnaligned(data, dataPointer, sizeof(T), capacity, option);
+        -:  175:        return {static_cast<QTypedArrayData *>(pair.first), static_cast<T *>(pair.second)};
         -:  176:    }
         -:  177:
-      26*:  178:    static void deallocate(QArrayData *data) noexcept
+       28:  178:    static void deallocate(QArrayData *data) noexcept
         -:  179:    {
         -:  180:        static_assert(sizeof(QTypedArrayData) == sizeof(QArrayData));
-      26*:  181:        QArrayData::deallocate(data, sizeof(T), alignof(AlignmentDummy));
-call    0 never executed
-call    1 returned 11
-call    2 returned 15
+       28:  181:        QArrayData::deallocate(data, sizeof(T), alignof(AlignmentDummy));
+call    0 returned 28
         -:  182:    }
         -:  183:
-    #####:  184:    static T *dataStart(QArrayData *data, qsizetype alignment) noexcept
+        -:  184:    static T *dataStart(QArrayData *data, qsizetype alignment) noexcept
         -:  185:    {
         -:  186:        // Alignment is a power of two
         -:  187:        Q_ASSERT(alignment >= qsizetype(alignof(QArrayData)) && !(alignment & (alignment - 1)));
-    #####:  188:        void *start = reinterpret_cast<void *>((quintptr(data) + sizeof(QArrayData) + alignment - 1)
-    #####:  189:                                               & ~quintptr(alignment - 1));
+        -:  188:        void *start = reinterpret_cast<void *>((quintptr(data) + sizeof(QArrayData) + alignment - 1)
+        -:  189:                                               & ~quintptr(alignment - 1));
         -:  190:        return static_cast<T *>(start);
         -:  191:    }
         -:  192:
